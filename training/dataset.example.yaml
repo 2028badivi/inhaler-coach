@@ -1,0 +1,11 @@
+# Example Ultralytics dataset file for Inhaler Coach.
+# Copy to your dataset folder, edit the paths, and keep the test split untouched
+# until the final evaluation. Split by participant, not by frame.
+path: training/datasets/inhaler
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: inhaler_body   # plastic body and mouthpiece
+  1: canister_top   # metal canister and top cap

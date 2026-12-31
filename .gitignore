@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+training/runs
+training/datasets
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/

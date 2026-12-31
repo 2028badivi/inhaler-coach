@@ -1,0 +1,14 @@
+{
+  "name": "inhaler-detector",
+  "modelVersion": "0.0.0-placeholder",
+  "status": "placeholder",
+  "trainedAt": null,
+  "modelFile": "/models/inhaler-detector.onnx",
+  "inputSize": 640,
+  "classes": ["inhaler_body", "canister_top"],
+  "confidenceThreshold": 0.35,
+  "iouThreshold": 0.45,
+  "hasObjectness": false,
+  "metrics": null,
+  "notes": "Placeholder graph with zero detections. The live loop falls back to hand landmarks. Replace public/models/inhaler-detector.onnx with fine-tuned weights and update this manifest with metrics measured by training/evaluate.py."
+}
