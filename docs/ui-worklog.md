@@ -516,3 +516,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spots: the deck had no visible "slide count" cue beyond the `01 / 03` text; the bottom-right corner felt a little bare on desktop.
 - (b) Idea 4 from the menu: three 18×3px bars beside the counter (`.story-foot`, `.story-prog`, active bar in ink), matching the hero's `.hero-prog`, per slide.
 - (c) Keep: the bars read as a slide deck cue and fit in the existing footer row at 1440, 900, 390, 320 with no overflow or overlap.
+
+### Round 4
+- (a) Weak spots: at the end of the vortex the new slide landed flat; the swap to the new graphic had no small settle.
+- (b) Idea 3 from the menu: `story-settle` 220ms scale 0.96 → 1 on the active `.story-figure`, matched only when `.story-card` is not running a vortex and the user has no reduced-motion preference. Checked: starts right after `data-vortex` clears, ends at scale 1, zero animations under reduced motion.
+- (c) Keep: the settle; subtle, starts under the clearing canvas and reads as the new slide arriving.
