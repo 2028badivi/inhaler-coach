@@ -110,7 +110,7 @@ export function DissolveTransition({
       w: side,
       h: side,
     };
-    const count = window.innerWidth < 900 ? 170 : 320;
+    const count = window.innerWidth < 900 ? 150 : 270;
     const field = buildDustField({
       w: canvasRect.width,
       h: canvasRect.height,

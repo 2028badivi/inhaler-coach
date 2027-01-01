@@ -581,3 +581,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spot: random left/right drift made the dust read as a flat scatter rather than a light liftoff.
 - (b) Idea 3 from the menu: a gentle upward-right draught — sideways speed `4–22 px/s` to the right, same lift and curl.
 - (c) Keep: the ash now drifts like it is in still air; 1440 frames show a soft plume lifting up and to the right without busy motion.
+
+### Round 5
+- (a) Weak spot: the cloud was still a little even and starfield-like across the card, especially on the 1440 frames at the swap.
+- (b) Idea (brief §3.2 count floor): reduce the dust count to 270 desktop / 150 phone, keeping the same mix, size and drift.
+- (c) Keep: the thinner cloud reads as quiet ash, leaves the dark card visible under it, and is cheaper to draw.
