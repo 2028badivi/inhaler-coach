@@ -256,7 +256,12 @@ export function HomeHero({ onStart }: { onStart: () => void }) {
             <HeroFallback />
           </svg>
           <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+          <div className="hero-grid" aria-hidden="true" />
           <div className="hero-fade" aria-hidden="true" />
+          <div className="hero-plate" aria-hidden="true" />
+          <p className="hero-plate-label" aria-hidden="true">
+            Inhaler Coach / 01
+          </p>
 
           <div className="hero-copy">
             <p className="mono-label inline-flex items-center gap-2">

@@ -386,3 +386,16 @@ Will NOT copy: San Francisco street canvas and photo frames, earthquake content,
 - Pass 5: final Home structure — `01 — What it checks` (ruled tables + facts strip), `02 — One try, step by step` (six steps with glyphs + `See how the checks work` disclosure), `03 — What it cannot check`, `04 — Safety` (SafetyNotice always visible), new `HomeCta.tsx` (START kicker, `Start with one breath.` with Instrument Serif, both buttons, closing ring, privacy line). Commit `Finish Home sections and the closing call to action`.
 - Pass 6 checks (production server on 3001, headless Chrome via CDP scripts in `/tmp`): heading DOM text equals visible text for all five RevealHeadings; `SAFETY_TEXT` innerText equals word for word on Home (388 chars), Setup and Notes; no horizontal overflow at 320/390/640/768/1024/1280/1440; keyboard walk visits nav links, header CTA, hero buttons, closing buttons, disclosure and footer with a 3px `--focus` ring on every stop; canvas DPR ratio 1 (cap 2), `aria-hidden="true"`; reduced motion: `.hero-pano` height auto, pin static, story stage static, chars full ink, all text present; no JS: h1 in ink, fallback SVG visible; stage captions change at each quarter (`Step 1 of 6 · Shake the inhaler.` … `Step 4 of 6 · Press and breathe in slowly.`); story active index follows scenes 0/1/2. Screenshots saved in `/tmp/home-shots/`.
 - Commit `Harden Home motion, accessibility, and performance`.
+
+## Home rebuild — Pass 7 sanity
+
+- Production server on 3001 (headless Chrome 1440 and 390): Setup, Practice step 1 (guided), Notes and full guided walk to Review. No font fallback, contrast or clipping spillover from the new fonts/tokens. Guided walk made 0 `getUserMedia` calls; `SAFETY_TEXT` innerText equals word for word on Review. No files changed; no commit.
+
+## Home rebuild — Pass 8 taste rounds
+
+### Home taste round 1
+
+(a) Still cheap: (1) the `CANISTER` label overlapped the cap outline and ring ticks in the hero; (2) on 390 the hero scene crowded the privacy line and the bubble; (3) the story frame read small in its 480px column.
+(b) New idea: hairline plate frame with a mono `INHALER COACH / 01` corner label on the hero card (idea 6), a masked dotted grid at 5% ink inside the hero card (idea 9), and the verdict chip tick drawing on when scene 3 is active (idea 10).
+(c) Kept: the Geist + Instrument Serif heading mix, the char reveal, the sticky story stage on mobile.
+Fixes: moved `CANISTER` outside the ring with a leader line; mobile hero scale `w*0.58` and centre `0.70h`; story frame `max-width: 520px`; CTA line to `clamp(44px,8vw,110px)`. Checked at 900/1100/1280/1440 and 390; no overflow. Commit `Home taste round 1: plate frame, dotted grid, and verdict tick`.

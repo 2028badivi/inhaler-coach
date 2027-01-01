@@ -352,6 +352,39 @@
     background: linear-gradient(90deg, #0d1414 0%, #0d1414 30%, transparent 52%);
   }
 
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(234, 242, 238, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 50%, black 0%, transparent 68%);
+    mask-image: radial-gradient(ellipse at 70% 50%, black 0%, transparent 68%);
+  }
+
+  .hero-plate {
+    position: absolute;
+    inset: 10px;
+    z-index: 4;
+    border: 1px solid rgba(51, 71, 71, 0.7);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .hero-plate-label {
+    position: absolute;
+    z-index: 4;
+    bottom: 24px;
+    left: 32px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
   .hero-copy {
     position: absolute;
     z-index: 2;
@@ -458,13 +491,23 @@
   .story-frame {
     position: relative;
     width: 100%;
-    max-width: 460px;
+    max-width: 520px;
     max-height: 100%;
     aspect-ratio: 1 / 1;
     border-radius: 20px;
     border: 1px solid var(--line2);
     background: #0d1414;
     overflow: hidden;
+  }
+
+  .verdict-tick {
+    stroke-dasharray: 18;
+    stroke-dashoffset: 18;
+    transition: stroke-dashoffset 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+
+  .story-frame[data-active="2"] .verdict-tick {
+    stroke-dashoffset: 0;
   }
 
   .story-layer {
@@ -533,6 +576,20 @@
 
     .hero-bub-text {
       font-size: 16px;
+    }
+
+    .hero-plate {
+      inset: 6px;
+      border-radius: 20px;
+    }
+
+    .hero-plate-label {
+      display: none;
+    }
+
+    .hero-grid {
+      -webkit-mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
+      mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
     }
   }
 
@@ -620,6 +677,11 @@
     }
 
     .story-layer {
+      transition: none !important;
+    }
+
+    .verdict-tick {
+      stroke-dashoffset: 0 !important;
       transition: none !important;
     }
 

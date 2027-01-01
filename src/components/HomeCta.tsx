@@ -50,7 +50,7 @@ export function HomeCta({ onStart }: { onStart: () => void }) {
           </p>
           <h2
             id="home-cta-title"
-            className="mt-5 text-[clamp(44px,8vw,100px)] font-medium leading-[0.98] tracking-[-0.04em] text-ink"
+            className="mt-5 text-[clamp(44px,8vw,110px)] font-medium leading-[0.98] tracking-[-0.04em] text-ink"
           >
             Start with{" "}
             <em className="display-em">one breath.</em>

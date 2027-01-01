@@ -345,14 +345,14 @@ function drawLabels(
     ctx.globalAlpha = labelsAlpha;
     ctx.fillStyle = C.mute;
     ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
-    const canLabelX = x + 50 * k;
-    const canLabelY = y - 132 * k;
+    const canLabelX = x + 158 * k;
+    const canLabelY = y - 118 * k;
     ctx.fillText("CANISTER", canLabelX, canLabelY);
     ctx.strokeStyle = C.line2;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x + 28 * k, y - 136 * k);
-    ctx.lineTo(canLabelX - 5 * k, canLabelY);
+    ctx.moveTo(x + 30 * k, y - 138 * k);
+    ctx.lineTo(canLabelX - 6 * k, canLabelY - 2 * k);
     ctx.stroke();
 
     const mouthLabelX = x + 46 * k;
@@ -421,7 +421,7 @@ export function drawHeroScene(
 
   const cx = mobile ? w * 0.5 : w * 0.7;
   const cy = mobile ? h * 0.7 : h * 0.5;
-  const k = Math.min(mobile ? w * 0.62 : w * 0.3, (mobile ? h * 0.36 : h * 0.62)) / 320;
+  const k = Math.min(mobile ? w * 0.58 : w * 0.3, (mobile ? h * 0.36 : h * 0.62)) / 320;
   if (k <= 0) return;
 
   drawFloor(ctx, cx, cy, k);

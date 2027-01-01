@@ -116,6 +116,7 @@ function StageVerdict() {
         strokeWidth="1"
       />
       <path
+        className="verdict-tick"
         d="M110 166l5 5 10-11"
         fill="none"
         stroke="var(--teal-bright)"
