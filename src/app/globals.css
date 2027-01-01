@@ -332,10 +332,17 @@
 
   .hero-fallback {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 70%;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: min(42%, 420px);
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .stix-em {
+    font-family: var(--font-stix);
+    font-style: italic;
   }
 
   .hero-fade {
@@ -501,6 +508,12 @@
       width: auto;
     }
 
+    .hero-fallback {
+      top: 68%;
+      left: 50%;
+      width: 66%;
+    }
+
     .hero-bub {
       top: auto;
       left: 12px;
@@ -560,7 +573,23 @@
     }
 
     .hero-card {
-      min-height: 560px;
+      min-height: 620px;
+    }
+
+    .hero-copy {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      width: auto;
+      max-width: 640px;
+      padding: 48px 40px 180px;
+    }
+
+    @media (max-width: 767px) {
+      .hero-copy {
+        padding: 28px 20px 190px;
+      }
     }
 
     .rv-head .ch {
