@@ -154,6 +154,31 @@ Order: Home -> Notes -> Setup -> Practice -> Review.
 - Structure: one `h1` per screen, one `main`; `header` on Home/Setup/Review/Notes, `footer` on Home/Setup/Review/Notes (added `AppFooter` to Setup); Practice is a focused flow with `main` and a `nav` step rail with `aria-current="step"`; live region `role=status aria-live=polite` on Practice and Review; camera canvas and strips `aria-hidden`; all controls have accessible names (mic switch uses `aria-labelledby`/`aria-describedby`).
 - Gate: typecheck + lint pass. Commit `Fix keyboard access, contrast, and responsive layout`.
 
+## Pass F — Bug sweep and regression
+
+Checks: `npm test` 22/22 pass, `npm run typecheck` pass, `npm run lint` pass, `npm run build` pass. Greps clean: no gradients, blur, purple, `dark:`, uppercase tracking, emoji, banned fonts, shadow, icon libraries; no score words (only CSS `%` positions); no `console.log`, TODO, dev query params or `/tmp` references in `src/` (the only `variant=` hits are the `Button` prop). Safety text rendered identically on Landing, Setup, Notes and Review (DOM `innerText` equals `SAFETY_TEXT` word for word).
+
+Regression list (section 8):
+
+1. Landing `Start practice` -> Setup: checked by click and by keyboard Enter. Practice `Exit` -> Home: checked in browser after guided start. Camera stop on exit: checked by code path (`InhalerCoach.handleExitPractice` calls `live.stop()`).
+2. Setup: inhaler choice, spacer `Later`, mic switch, `Start camera`, four checks, stable hold, guided button: seen in browser. Camera-denied fallback and mic-denied handling: code path read; not exercised in headless (camera models never finish loading). UNVERIFIED in browser.
+3. Guided mode makes no camera or mic call: checked with a `navigator.mediaDevices.getUserMedia` counter across the full six-step guided walk: 0 calls.
+4. Camera-mode engine (quality gate, landmarks, worker fallback, audio, trackers): `src/lib/**` and `useLiveEngine.ts` untouched; checked by diff and code read. Live camera mode UNVERIFIED in browser.
+5. Snapshots and metrics from engine: checked by code read; no threshold constants added in components (only `COACH_CONFIG` reads).
+6. Step 0 skip -> Not checked (seen), steps 1 and 5 self-check (seen), step 4 goal 10 s / pass 5 s (seen at 6.0 s pass and 2.4 s retry). Step 3 press timing is engine-side; guided timer fallback seen; camera check UNVERIFIED.
+7. Camera overlays re-skinned only: diff shows colour/token changes only in `CameraStage.tsx`; live overlay UNVERIFIED.
+8. Auto-advance 1100 ms and green hold: guided walk advanced after the hold; `COACH_CONFIG` unchanged (diff).
+9. `TimelineStrip` after a Press & breathe miss: component exists in Practice and Review; could not produce a camera press miss in headless. UNVERIFIED in browser; wiring read.
+10. Review: `Try again` first miss, `See the correct steps`, `Clear history` confirm, history key `inhaler-coach.history.v1`, `Camera checks passed: X of 4`: checked in browser/tests (history key unchanged, only `HISTORY_KEY` used).
+11. Safety notice on Landing, Setup before camera start, Review, and Notes: seen in screenshots and DOM.
+12. `LABEL_NOTE` on Practice: seen in DOM and screenshots.
+13. Mic off/denied/noisy fallback to timer + self-check chip `You check this`: code path read; UNVERIFIED in browser.
+14. ONNX missing fallback: worker/analyzer untouched; UNVERIFIED (would need to rename a public file, which is forbidden).
+15. No network other than local files: Network domain during guided walk recorded only `http://127.0.0.1:3000`; no external URLs.
+16. No new localStorage key: only `inhaler-coach.history.v1`.
+17. `SAFETY_TEXT` name kept: grep.
+18. `/dev/replay` loads in dev: checked in browser (`Dev replay`, `Development only`); build keeps the route.
+
 ## Pass log
 
 - Pass A (audit): complete. Gate A green.
@@ -161,3 +186,4 @@ Order: Home -> Notes -> Setup -> Practice -> Review.
 - Pass C (screens): complete. Gate C green.
 - Pass D (states and motion): complete. Gate D green.
 - Pass E (accessibility, contrast, layout): complete. Gate E green.
+- Pass F (bug sweep and regression): complete. Gate F green.
