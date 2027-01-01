@@ -7,6 +7,15 @@ import { RevealHeading } from "./RevealHeading";
 const MONO = 'var(--font-mono), "Geist Mono", monospace';
 const SANS = 'var(--font-sans), "Geist", sans-serif';
 
+const CAMERA_CHECKS = ["Shake", "Mouthpiece at your lips", "A breath while you press", "Hold time"];
+
+const STATS = [
+  { value: "0.5 s", label: "Press window" },
+  { value: "3 s", label: "Breath" },
+  { value: "5 s", label: "Hold pass" },
+  { value: "10 s", label: "Hold goal" },
+];
+
 function StageCamera() {
   return (
     <svg viewBox="0 0 460 460" className="h-full w-full" aria-hidden="true" focusable="false">
@@ -146,161 +155,179 @@ function StageVerdict() {
 
 export function HomeStory() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
+  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-scene]"));
-    if (scenes.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const index = Number((entry.target as HTMLElement).dataset.scene ?? "0");
-            if (Number.isFinite(index)) setActive(index);
-          }
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    scenes.forEach((scene) => observer.observe(scene));
-    return () => observer.disconnect();
+
+    root.classList.add("armed");
+
+    let sectionTop = 0;
+    let sectionHeight = 1;
+    let rafId = 0;
+    let stopped = false;
+
+    const measure = () => {
+      const rect = root.getBoundingClientRect();
+      sectionTop = rect.top + window.scrollY;
+      sectionHeight = rect.height;
+    };
+
+    const update = () => {
+      rafId = 0;
+      if (stopped) return;
+      const scrollable = sectionHeight - window.innerHeight;
+      const p =
+        scrollable > 0
+          ? Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollable))
+          : 0;
+      const next = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
+      if (next !== activeRef.current) {
+        activeRef.current = next;
+        setActive(next);
+        setCycle((value) => value + 1);
+      }
+    };
+
+    const schedule = () => {
+      if (stopped || rafId) return;
+      rafId = requestAnimationFrame(update);
+    };
+
+    const onResize = () => {
+      measure();
+      schedule();
+    };
+
+    measure();
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      stopped = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return (
     <div ref={rootRef} className="home-story" aria-label="How a try works">
-      <div className="story-scenes">
-        <article className="story-scene" data-scene="0">
-          <div className="min-w-0">
-            <p className="mono-label inline-flex items-center gap-2">
-              <span>01</span>
-              <span className="text-mute">— What the camera sees</span>
-            </p>
-            <RevealHeading
-              as="h2"
-              accent="not your lungs."
-              className="mt-4 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-            >
-              {"Face the camera,\nnot your lungs."}
-            </RevealHeading>
-            <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              Your child faces the camera while they practise. It checks four things a camera can
-              see.
-            </p>
-            <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.5] text-faint">
-              Stay in view and guide them if they need help.
-            </p>
-            <div className="mt-6 overflow-hidden rounded-[14px] border border-line">
-              <div className="flex items-center justify-between bg-box px-4 py-2.5 font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
-                <span>The camera checks</span>
-                <span className="text-teal">4</span>
-              </div>
-              <ul>
-                {["Shake", "Mouthpiece at your lips", "A breath while you press", "Hold time"].map(
-                  (item) => (
-                    <li
-                      key={item}
-                      className="flex items-baseline gap-3 border-t border-line bg-surface px-4 py-3 text-[15px] leading-[1.5] text-body"
-                    >
-                      <span aria-hidden="true" className="shrink-0 font-mono text-[13px] text-teal">
-                        ✓
-                      </span>
-                      {item}
-                    </li>
-                  ),
-                )}
+      <div className="story-pin">
+        <div className="story-card">
+          <article className="story-slide" data-scene="0" data-active={active === 0 ? "true" : undefined}>
+            <div className="story-figure">
+              <StageCamera />
+            </div>
+            <div className="story-copy">
+              <p className="mono-label story-kicker inline-flex items-center gap-2">
+                <span>01</span>
+                <span className="text-mute">— What the camera sees</span>
+              </p>
+              <RevealHeading
+                as="h2"
+                accent="not your lungs."
+                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
+                key={`0-${active === 0 ? cycle : "off"}`}
+              >
+                {"Face the camera,\nnot your lungs."}
+              </RevealHeading>
+              <p className="story-para">
+                Your child faces the camera while they practise. It checks four things a camera
+                can see.
+              </p>
+              <p className="story-helper">Stay in view and guide them if they need help.</p>
+              <ul className="story-ticks story-data" aria-label="The camera checks">
+                {CAMERA_CHECKS.map((item) => (
+                  <li key={item} className="story-tick">
+                    <span aria-hidden="true" className="story-tick-mark">
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
-        </article>
-
-        <article className="story-scene" data-scene="1">
-          <div className="min-w-0">
-            <p className="mono-label inline-flex items-center gap-2">
-              <span>02</span>
-              <span className="text-mute">— What it hears</span>
-            </p>
-            <RevealHeading
-              as="h2"
-              accent="then hold."
-              className="mt-4 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-            >
-              {"Press as you breathe in,\nthen hold."}
-            </RevealHeading>
-            <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              The microphone hears the breath and times the press. These starting values decide a
-              pass.
-            </p>
-            <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.5] text-faint">
-              Count out loud with your child.
-            </p>
-            <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4">
-              {[
-                { value: "0.5 s", label: "Press window" },
-                { value: "3 s", label: "Breath" },
-                { value: "5 s", label: "Hold pass" },
-                { value: "10 s", label: "Hold goal" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-surface px-4 py-3">
-                  <dt className="font-mono text-[11px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 font-mono text-[22px] font-medium leading-none tracking-[-0.02em] text-ink tabular-nums">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </article>
-
-        <article className="story-scene" data-scene="2">
-          <div className="min-w-0">
-            <p className="mono-label inline-flex items-center gap-2">
-              <span>03</span>
-              <span className="text-mute">— One clear fix</span>
-            </p>
-            <RevealHeading
-              as="h2"
-              accent="one fix at a time."
-              className="mt-4 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-            >
-              {"Every step gets a verdict,\none fix at a time."}
-            </RevealHeading>
-            <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              After each try, you and your child see what passed and what needs practice. Pick one
-              fix for the next try, not all of them.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <Chip tone="teal">Pass</Chip>
-              <Chip tone="amber">Retry</Chip>
-              <Chip tone="neutral">Not checked</Chip>
-              <Chip tone="neutral">You check this</Chip>
+            <div className="story-counter" aria-hidden="true">
+              01 / 03
             </div>
-          </div>
-        </article>
-      </div>
+          </article>
 
-      <div className="story-stage">
-        <div className="story-frame" data-active={active}>
-          <div className="story-layer" data-layer="0">
-            <StageCamera />
-          </div>
-          <div className="story-layer" data-layer="1">
-            <StageTimer />
-          </div>
-          <div className="story-layer" data-layer="2">
-            <StageVerdict />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute bottom-3 right-4 font-mono text-[11px] tracking-[0.08em] text-mute"
-          >
-            {String(active + 1).padStart(2, "0")} / 03
-          </div>
+          <article className="story-slide" data-scene="1" data-active={active === 1 ? "true" : undefined}>
+            <div className="story-figure">
+              <StageTimer />
+            </div>
+            <div className="story-copy">
+              <p className="mono-label story-kicker inline-flex items-center gap-2">
+                <span>02</span>
+                <span className="text-mute">— What it hears</span>
+              </p>
+              <RevealHeading
+                as="h2"
+                accent="then hold."
+                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
+                key={`1-${active === 1 ? cycle : "off"}`}
+              >
+                {"Press as you breathe in,\nthen hold."}
+              </RevealHeading>
+              <p className="story-para">
+                The microphone hears the breath and times the press. These starting values decide
+                a pass.
+              </p>
+              <p className="story-helper">Count out loud with your child.</p>
+              <dl className="story-stats story-data">
+                {STATS.map((stat) => (
+                  <div key={stat.label} className="story-stat">
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="story-counter" aria-hidden="true">
+              02 / 03
+            </div>
+          </article>
+
+          <article className="story-slide" data-scene="2" data-active={active === 2 ? "true" : undefined}>
+            <div className="story-figure">
+              <StageVerdict />
+            </div>
+            <div className="story-copy">
+              <p className="mono-label story-kicker inline-flex items-center gap-2">
+                <span>03</span>
+                <span className="text-mute">— One clear fix</span>
+              </p>
+              <RevealHeading
+                as="h2"
+                accent="one fix at a time."
+                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
+                key={`2-${active === 2 ? cycle : "off"}`}
+              >
+                {"Every step gets a verdict,\none fix at a time."}
+              </RevealHeading>
+              <p className="story-para">
+                After each try, you and your child see what passed and what needs practice. Pick
+                one fix for the next try, not all of them.
+              </p>
+              <div className="story-verdicts story-data">
+                <Chip tone="teal">Pass</Chip>
+                <Chip tone="amber">Retry</Chip>
+                <Chip tone="neutral">Not checked</Chip>
+                <Chip tone="neutral">You check this</Chip>
+              </div>
+            </div>
+            <div className="story-counter" aria-hidden="true">
+              03 / 03
+            </div>
+          </article>
+
+          <canvas className="story-vortex" aria-hidden="true" />
         </div>
       </div>
     </div>

@@ -472,3 +472,12 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - `ReviewScreen.tsx`: "Read the one fix together before the next try."
 - `steps.ts`: `summary` lines only, parent-facing, numbers unchanged.
 - Checks: typecheck, lint, 22 tests, build green. `SAFETY_TEXT` exact on Home, Setup, Review, Notes. No overflow at 320/390 on Home, Notes, Setup, Practice, Review. Guided walk makes 0 `getUserMedia` calls.
+
+## Family focus — Pass 2 story slide deck
+
+- `HomeStory.tsx` rebuilt: `.home-story` → `.story-pin` → `.story-card` with three `.story-slide` articles (SVG figure centred in row 1, copy column at the bottom in row 2, `01 / 03` counter row 3 right-aligned) and the `.story-vortex` canvas.
+- Base CSS is the static stacked fallback (no JS and reduced motion): auto height, centered figure above copy, hairline divider, all three slides visible, headings full ink. JS adds `.armed` for the 320vh pinned deck, sticky pin (`top: 72px`, `height: calc(100vh - 84px)`, `min-height: 560px`), rounded `#0d1414` card and absolute slides that swap on `data-active` (opacity + 8px/0.985 transform, .45s). Active slide comes from a passive scroll listener + rAF throttle on a cached section rect; heading remounts with the active cycle so `RevealHeading` replays.
+- Data rows: scene 1 inline tick chips (four camera checks exact); scene 2 four mono stat cells (2×2 on phones); scene 3 the four verdict chips.
+- Phone: pin `top: 64px`, `height: calc(100svh - 76px)`, `min-height: 500px`; figure `min(42vh, 68vw)`; paragraph 15px max 44ch; stats 2×2. Short screens (max-width 767px, max-height 720px): tighter padding, 20px heading, 13px paragraph, hidden helper, smaller chips/stats.
+- Old `.story-scenes`, `.story-scene`, `.story-stage`, `.story-frame`, `.story-layer` CSS removed. `verdict-tick` now keyed to `.story-slide[data-active="true"]`.
+- Checks (1440, 1280, 1100, 900, 768, 390, 360, 320 and 320×640, 1280×720, 1440×900): no overlap between figure and copy, counter inside the card, no card scrollbar, no page overflow. Reduced motion and no-JS: three static slides, SVG figures visible, headings ink, vortex hidden.
