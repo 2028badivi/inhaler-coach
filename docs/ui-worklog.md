@@ -271,3 +271,11 @@ User feedback: the light pass looked like plain white pages. Changes:
 - `CameraStage.tsx`: canvas reads `--teal`, `--amber`, `--line2`, `--surface`, `--ink`; fallbacks updated to the dark values. No drawing logic changed.
 - New: `Reveal.tsx` (IntersectionObserver fade/lift for Home only, off with reduced motion and without JS) and `Viewfinder.tsx` (teal corner brackets, camera-off framing guide).
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin the shared components to the dark teal theme`.
+
+## Dark re-skin — Pass 3 (Home)
+
+- `LandingScreen.tsx`: sticky glass nav (section links on md+, primary `Start practice` always), 24px hero panel (border `--line2`, allowed gradient + teal radial glow) with mono eyebrow, `See the step. Fix the step.` headline (`Fix the step.` in `--teal-bright`), STIX italic `one clear fix` in the existing hero paragraph, rectangle primary + secondary buttons, small print and privacy line with eye glyph.
+- Hero right: new flat inline SVG inhaler (teal body, dark cap, red canister band, dotted timer ring, three breath arcs, mono ticks), `aria-hidden`; two glass bubbles (one hidden below `sm`): pulse glyph + `Step 4 of 6 · Press & breathe`, and `Pass · Breath lasted 3.4 s` in teal.
+- Under hero: stat strip (6 steps / 4 camera checks / 0 uploads with teal `0`) and the six steps as mono ticks `01 Shake — …` using `railName`.
+- Numbered sections with `Reveal` (Home only): `01 — What it checks` ruled tables `The camera checks` / `It cannot check`; `02 — How a try works` with bordered `See how the checks work` disclosure (six step rows, mono numbers); `03 — Limits and safety` with the full `SafetyNotice`.
+- Gate: typecheck, lint, build pass. Commit `Re-skin Home to the dark teal hero layout`.
