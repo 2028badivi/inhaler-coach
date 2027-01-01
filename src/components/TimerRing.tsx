@@ -51,7 +51,7 @@ export function TimerRing({
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 120 120" aria-hidden="true" className="h-full w-full -rotate-90">
-        <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="var(--line)" strokeWidth="8" />
+        <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="var(--line)" strokeWidth="10" />
         {clamped > 0 && (
           <circle
             cx="60"
@@ -59,7 +59,7 @@ export function TimerRing({
             r={RADIUS}
             fill="none"
             stroke={fill}
-            strokeWidth="8"
+            strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={CIRC}
             strokeDashoffset={CIRC * (1 - clamped)}

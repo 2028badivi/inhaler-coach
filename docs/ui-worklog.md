@@ -237,3 +237,13 @@ Verified: guided mode end to end (all six steps, pass, retry, not-checked, self-
 Not verified in browser: live camera mode (model loading never finishes in headless Chrome and there is no real inhaler in view): camera-live strips, camera pass/retry, press not-checked, camera denied, mic denied/off fallback, model error, camera overlays, and `TimelineStrip` after a camera Press & breathe miss. These were checked by code reading only; `src/lib/**` and `useLiveEngine.ts` were not modified.
 
 Not done: skills `design-html`, `design-motion`, `design-taste`, `unslop`, `design-shotgun`, `plan-design-review` and `browse` were not loaded in this harness; their intent was applied by hand (CDP scripts drove Chrome for screenshots and checks).
+
+## Visual upgrade after user review (after Pass I)
+
+User feedback: the light pass looked like plain white pages. Changes:
+
+- Foundation: headings moved to Instrument Sans (`--font-display`, layout.tsx), body stays Atkinson Hyperlegible. Added shadow tokens (`--shadow-card`, `--shadow-lift`), `pass-bright` and `paper-deep` tokens, and a `light` Button variant for dark bands.
+- Home: dark ink hero band with an accent headline, a decorative product preview card (step 4, ring, two check bars, Pass block), a 6 / 4 / 0 facts strip, cards with shadow in `What it checks`.
+- Setup: camera box is now a dark viewfinder panel with light text and pills.
+- Practice: guided placeholder is a slim ink bar, demo card has depth and a larger drawing, ring is 240px with a thicker stroke and visible track, verdict block drops its empty 184px height when idle.
+- Checks: typecheck, lint, test (22/22), build all pass. Screens checked in the browser at 1280 and 390: Home, Setup, Practice step 1.

@@ -313,16 +313,16 @@ export function SetupScreen({
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:items-start">
           {/* Camera preview */}
           <section aria-label="Camera setup preview" className="min-w-0">
-            <div className="rounded-3xl border border-line bg-card p-3">
+            <div className="rounded-[28px] bg-ink p-3 shadow-lift">
               <CameraStage
                 live={live}
                 overlayMode="setup"
-                className="aspect-[4/5] w-full max-w-[420px] rounded-3xl sm:mx-auto"
+                className="aspect-[4/5] w-full max-w-[420px] rounded-[20px] bg-ink sm:mx-auto"
               >
                 {status === "idle" && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pb-4 text-center">
-                    <p className="text-[20px] font-bold leading-[1.3] text-ink">Camera off</p>
-                    <p className="mt-2 max-w-[22rem] text-[18px] leading-[1.5] text-body">
+                    <p className="text-[22px] font-bold leading-[1.3] text-paper">Camera off</p>
+                    <p className="mt-2 max-w-[22rem] text-[18px] leading-[1.5] text-paper/70">
                       Start the camera to check your framing, light, inhaler, and room noise.
                     </p>
                   </div>
@@ -334,10 +334,10 @@ export function SetupScreen({
                     aria-live="polite"
                     className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
                   >
-                    <p className="text-[20px] font-bold leading-[1.3] text-ink">
+                    <p className="text-[20px] font-bold leading-[1.3] text-paper">
                       Loading the camera checks…
                     </p>
-                    <div aria-hidden="true" className="mt-3 h-[2px] w-48 bg-line" />
+                    <div aria-hidden="true" className="mt-3 h-[2px] w-48 bg-white/20" />
                   </div>
                 )}
 
@@ -346,22 +346,22 @@ export function SetupScreen({
                     role="alert"
                     className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
                   >
-                    <p className="text-[20px] font-bold leading-[1.3] text-ink">
+                    <p className="text-[20px] font-bold leading-[1.3] text-paper">
                       Camera not available
                     </p>
-                    <p className="mt-2 max-w-[22rem] text-[18px] leading-[1.5] text-body">
+                    <p className="mt-2 max-w-[22rem] text-[18px] leading-[1.5] text-paper/70">
                       {live.error}
                     </p>
                   </div>
                 )}
 
                 {status === "streaming" && (
-                  <div className="absolute right-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
+                  <div className="absolute right-4 top-4 rounded-full border border-white/20 bg-ink/70 px-3 py-1 text-[14px] leading-[1.4] text-paper">
                     {micOn ? "Mic on" : "Mic off"}
                   </div>
                 )}
 
-                <div className="absolute left-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
+                <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-ink/70 px-3 py-1 text-[14px] leading-[1.4] text-paper">
                   Preview stays on this device
                 </div>
               </CameraStage>

@@ -19,6 +19,12 @@
   --emergency: #b3141f;
   --focus: #2d3fb8;
 
+  /* Depth and dark-band accents */
+  --pass-bright: #86d3ad;
+  --paper-deep: #e9ede4;
+  --shadow-card: 0 1px 2px rgba(19, 33, 28, 0.05), 0 12px 32px -16px rgba(19, 33, 28, 0.22);
+  --shadow-lift: 0 2px 4px rgba(19, 33, 28, 0.08), 0 28px 60px -24px rgba(19, 33, 28, 0.45);
+
   --ease-out: ease-out;
   --dur-fast: 180ms;
   --dur-slow: 240ms;
@@ -26,7 +32,7 @@
 
 @theme inline {
   --font-sans: var(--font-atkinson), "Public Sans", Arial, sans-serif;
-  --font-display: var(--font-atkinson), "Public Sans", Arial, sans-serif;
+  --font-display: var(--font-instrument), "Public Sans", Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", monospace;
 
   /* New tokens */
@@ -46,6 +52,10 @@
   --color-error-soft: var(--error-soft);
   --color-emergency: var(--emergency);
   --color-focus: var(--focus);
+  --color-pass-bright: var(--pass-bright);
+  --color-paper-deep: var(--paper-deep);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
 
 }
 
@@ -76,10 +86,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-weight: 700;
     color: var(--ink);
-    letter-spacing: normal;
+    letter-spacing: -0.02em;
   }
 
   a {
@@ -190,6 +200,11 @@
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
   }
 }
 

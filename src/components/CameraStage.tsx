@@ -303,7 +303,7 @@ export function CameraStage({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-card ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
       <video
         ref={videoRef}

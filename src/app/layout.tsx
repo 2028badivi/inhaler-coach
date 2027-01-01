@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible } from "next/font/google";
+import { Atkinson_Hyperlegible, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
@@ -31,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${atkinson.variable} font-sans`}>{children}</body>
+      <body className={`${atkinson.variable} ${instrument.variable} font-sans`}>{children}</body>
     </html>
   );
 }

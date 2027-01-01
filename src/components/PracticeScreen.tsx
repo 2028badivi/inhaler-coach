@@ -752,13 +752,13 @@ export function PracticeScreen({
                 )}
               </CameraStage>
             ) : (
-              <div className="relative flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-3xl border border-line bg-card px-6 pb-5 pt-12">
-                <div className="absolute left-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
-                  Preview stays on this device
-                </div>
-                <p className="text-center text-[20px] font-bold leading-[1.3] text-ink">
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-ink px-5 py-3.5 text-paper">
+                <p className="text-[18px] font-bold leading-[1.3]">
                   Guided mode. No camera.
                 </p>
+                <span className="rounded-full border border-white/20 px-3 py-1 text-[14px] leading-[1.4] text-paper/70">
+                  Preview stays on this device
+                </span>
               </div>
             )}
             {cameraCheck && step.cannotCheck && (stepIndex === 0 || stepIndex === 2) && (
@@ -769,9 +769,9 @@ export function PracticeScreen({
           </section>
 
           {/* Demo */}
-          <figure className="mt-4 rounded-2xl border border-line bg-card p-4">
+          <figure className="mt-4 rounded-3xl border border-line bg-card p-5 shadow-card">
             <figcaption className="text-[16px] leading-[1.4] text-muted">Demonstration</figcaption>
-            <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[360px]" />
+            <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[400px]" />
           </figure>
 
           <div key={`body-${stepIndex}`} className="step-enter">
@@ -803,7 +803,7 @@ export function PracticeScreen({
                   label={ringLabel}
                   tone={ringTone}
                   ariaLabel={ringAria}
-                  size={220}
+                  size={240}
                 />
                 {ringNote && (
                   <p className="mt-2 text-[16px] leading-[1.5] text-muted">{ringNote}</p>
