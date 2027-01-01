@@ -213,3 +213,27 @@ Round 3:
 - Pass F (bug sweep and regression): complete. Gate F green.
 - Pass G (taste review): complete. Gate G green.
 - Pass H (content and copy proof): complete. Gate H green.
+- Pass I (final gate): complete. Gate I green.
+
+## Pass I — Final gate
+
+Commands (last lines):
+- `npm run typecheck`: `tsc --noEmit`, exit 0.
+- `npm run lint`: `eslint .`, exit 0.
+- `npm test`: `tests 22`, `pass 22`, `fail 0`, exit 0.
+- `npm run build`: routes `/`, `/_not-found`, `/dev/replay`, `/notes` static, exit 0.
+- Production server: `npx next start --hostname 127.0.0.1 --port 3000` (left running). `/` 200, `/notes` 200, `/dev/replay` 404 (`This page could not be found.`).
+- Production browser pass: Home -> Setup -> guided 6 steps -> Review reached; safety notice present on Home, Setup, Review; Network hosts only `http://127.0.0.1:3000`; console errors `[]`.
+- Final screenshots in `/tmp/inhaler-ui-shots/final/` (`home`, `notes`, `setup` at 390/1280; `p1`-`p7` at 390/1280).
+- `git status` clean before this log edit; owned files only (`src/app/**`, `src/components/**`, `docs/ui-worklog.md`, `docs/ui-direction.md`).
+- Final commit: `Finish the UI: measuring-instrument direction, all screens and states`.
+
+## Section 12 — Final report
+
+Changed: light measuring-instrument theme (tokens from 6.2, Atkinson Hyperlegible 400/700), shared primitives (`Button`, `Chip`, `VerdictBlock`, `Header`, `Footer`, `glyphs`, `SafetyNotice`), re-skinned Home, Setup, Practice, Review, new `/notes` page, new `MeasurementStrip` and rebuilt `TimerRing`, `TimelineStrip`, `StepRail`, `CameraStage` colours, re-coloured `StepDemo`/`illustration`, deleted old `Icons.tsx` and unused `CameraGuide.tsx`, updated `DevReplay` to tokens, motion and reduced-motion rules, accessibility fixes (focus return on Clear history, Setup footer, single-row rail), plus `docs/ui-direction.md` and this log.
+
+Verified: guided mode end to end (all six steps, pass, retry, not-checked, self-check, Review, Try again, See the correct steps, Clear history confirm, Escape), no `getUserMedia` in guided mode, keyboard walk and focus rings, contrast pairs (all pass), widths 320/390/640/768/1280, exact safety text, verbatim limits, network local only, `/dev/replay` dev 200 / prod 404, 22 tests, typecheck, lint, build.
+
+Not verified in browser: live camera mode (model loading never finishes in headless Chrome and there is no real inhaler in view): camera-live strips, camera pass/retry, press not-checked, camera denied, mic denied/off fallback, model error, camera overlays, and `TimelineStrip` after a camera Press & breathe miss. These were checked by code reading only; `src/lib/**` and `useLiveEngine.ts` were not modified.
+
+Not done: skills `design-html`, `design-motion`, `design-taste`, `unslop`, `design-shotgun`, `plan-design-review` and `browse` were not loaded in this harness; their intent was applied by hand (CDP scripts drove Chrome for screenshots and checks).
