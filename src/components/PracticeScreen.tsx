@@ -20,27 +20,26 @@ import type {
   StepResults,
 } from "../lib/types";
 import { statusForOutcome } from "../lib/types";
-import { Brand } from "./Brand";
+import { Button } from "./Button";
 import { CameraStage, type OverlayMode } from "./CameraStage";
+import { Chip } from "./Chip";
+import { EyeIcon, HandIcon, SoundIcon } from "./glyphs";
 import {
-  Alert,
-  ArrowRight,
-  Check,
-  Clock,
-  EyeOff,
-  Info,
-  Mic,
-  MicOff,
-  RotateCcw,
-} from "./Icons";
+  PositionStrip,
+  PressBreatheStrip,
+  ShakeStrip,
+} from "./MeasurementStrip";
 import { StepDemo } from "./StepDemo";
 import { StepRail } from "./StepRail";
 import { TimelineStrip } from "./TimelineStrip";
 import { TimerRing } from "./TimerRing";
+import { VerdictBlock, type VerdictTone } from "./VerdictBlock";
+import { ViewfinderCorners } from "./Viewfinder";
 
 type UiPhase = "watching" | "passed" | "failed" | "unchecked" | "self";
 type TimerStatus = "idle" | "running" | "done";
 type HintTone = "neutral" | "good" | "warn";
+type PressState = "detected" | "unsure" | "none";
 
 interface TimerRuntime {
   startedAt: number;
@@ -104,53 +103,11 @@ function overlayForStep(stepId: StepId): OverlayMode {
   return "none";
 }
 
-function defaultHint(
-  stepId: StepId,
-  mode: Mode,
-  timerStep: boolean,
-  timerStatus: TimerStatus,
-): string {
-  if (timerStep) {
-    if (timerStatus === "done") return "Timer done. Tap I did it.";
-    if (stepId === 4) {
-      return timerStatus === "running"
-        ? "Hold your breath. Keep still."
-        : "Hold your breath and keep still. Start the hold timer.";
-    }
-    if (timerStatus === "running") return "Follow the demo. Keep going.";
-    if (mode === "guided") return "Follow the demo. Start the timer when you are ready.";
-    return "Press as the breath starts. Timing is not checked.";
-  }
-  if (mode === "guided") {
-    if (stepId === 1) return "Breathe out gently, away from the inhaler. Then tap I did it.";
-    if (stepId === 5) return "Breathe out. Rinse and spit for a preventer. Then tap I did it.";
-    return "Watch the demo, then tap I did it.";
-  }
-  if (stepId === 3) return "Press once as you start a slow, deep breath.";
-  if (stepId === 4) return "The timer starts now. Hold your breath and keep still.";
-  return "Watching…";
-}
-
-function Chip({
-  children,
-  tone = "neutral",
-}: {
-  children: React.ReactNode;
-  tone?: "neutral" | "good" | "warn";
-}) {
-  const classes =
-    tone === "good"
-      ? "border-line bg-card text-ink"
-      : tone === "warn"
-        ? "border-amber/30 bg-amber-soft/80 text-amber"
-        : "border-line bg-card text-ink-soft";
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[0.95rem] font-medium ${classes}`}
-    >
-      {children}
-    </span>
-  );
+function ChipGlyph({ kind }: { kind: "eye" | "sound" | "hand" | null }) {
+  if (kind === "eye") return <EyeIcon className="h-4 w-4 shrink-0" />;
+  if (kind === "sound") return <SoundIcon className="h-4 w-4 shrink-0" />;
+  if (kind === "hand") return <HandIcon className="h-4 w-4 shrink-0" />;
+  return null;
 }
 
 export function PracticeScreen({
@@ -178,6 +135,9 @@ export function PracticeScreen({
   const [hintTone, setHintTone] = useState<HintTone>("neutral");
   const [progress, setProgress] = useState(0);
   const [timerUi, setTimerUi] = useState<TimerUi>({ status: "idle", elapsedMs: 0 });
+  const [shakeChanges, setShakeChanges] = useState(0);
+  const [pressState, setPressState] = useState<PressState>("none");
+  const [pressAt, setPressAt] = useState<number | undefined>(undefined);
 
   const phaseRef = useRef<UiPhase>("watching");
   const resultsRef = useRef<Partial<StepResults>>(initialResults);
@@ -192,6 +152,7 @@ export function PracticeScreen({
   const retryRef = useRef<HTMLButtonElement | null>(null);
   const startTimerRef = useRef<HTMLButtonElement | null>(null);
   const refocusStartRef = useRef(false);
+  const advancingRef = useRef(false);
 
   const step = STEPS[stepIndex];
   const micUsable =
@@ -244,6 +205,7 @@ export function PracticeScreen({
       positionRef.current.reset();
       pressRef.current.reset();
       lastHintAtRef.current = -Infinity;
+      advancingRef.current = false;
       resetAudioTracking();
       phaseRef.current = "watching";
       setPhase("watching");
@@ -252,14 +214,13 @@ export function PracticeScreen({
       setHintTone("neutral");
       setProgress(0);
       setTimerUi({ status: "idle", elapsedMs: 0 });
+      setShakeChanges(0);
+      setPressState("none");
+      setPressAt(undefined);
     },
     [now, resetAudioTracking],
   );
 
-  // A pass, self-check, or unchecked step turns green for a beat, then advances.
-  // Failed steps wait for the Try again button.
-  // Keep the latest values in refs: live camera updates re-render the parent and
-  // hand down a new onFinish, which must not restart this timer.
   const onFinishRef = useRef(onFinish);
   const modeRef = useRef(mode);
   const micUsableRef = useRef(micUsable);
@@ -273,22 +234,32 @@ export function PracticeScreen({
     micUsableRef.current = micUsable;
   }, [micUsable]);
 
+  const advanceStep = useCallback(() => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
+    if (stepIndex >= 5) {
+      const complete = resultsRef.current as StepResults;
+      if (Object.keys(complete).length === 6) {
+        onFinishRef.current(complete, modeRef.current === "camera" && micUsableRef.current);
+      } else {
+        advancingRef.current = false;
+      }
+      return;
+    }
+    const next = (stepIndex + 1) as StepId;
+    setStepIndex(next);
+    beginStep(next);
+  }, [beginStep, stepIndex]);
+
+  // A pass, self-check, or unchecked step turns green for a beat, then advances.
+  // Failed steps wait for the Try again button. The Next button can advance at once.
   useEffect(() => {
     if (phase === "watching" || phase === "failed") return;
     const timer = window.setTimeout(() => {
-      if (stepIndex >= 5) {
-        const complete = resultsRef.current as StepResults;
-        if (Object.keys(complete).length === 6) {
-          onFinishRef.current(complete, modeRef.current === "camera" && micUsableRef.current);
-        }
-        return;
-      }
-      const next = (stepIndex + 1) as StepId;
-      setStepIndex(next);
-      beginStep(next);
+      advanceStep();
     }, COACH_CONFIG.ui.autoAdvanceMs);
     return () => window.clearTimeout(timer);
-  }, [beginStep, phase, stepIndex]);
+  }, [advanceStep, phase, stepIndex]);
 
   // Fresh trackers already exist on mount. Clear any audio state from setup.
   useEffect(() => {
@@ -342,6 +313,7 @@ export function PracticeScreen({
         const changes = tracker.changesInWindow(t);
         const uprightFor = tracker.uprightForMs(t);
         const uprightNow = tracker.uprightNow(device);
+        setShakeChanges((prev) => (prev === changes ? prev : changes));
 
         if (elapsed + 1 >= COACH_CONFIG.shake.windowMs + COACH_CONFIG.shake.evaluateGraceMs) {
           const evaluation = evaluateShake({
@@ -402,6 +374,8 @@ export function PracticeScreen({
       if (stepIndex === 3) {
         pressRef.current.push(t, device);
         const pressOutcome = pressRef.current.getOutcome();
+        setPressState((prev) => (prev === pressOutcome.state ? prev : pressOutcome.state));
+        setPressAt((prev) => (prev === pressOutcome.pressAt ? prev : pressOutcome.pressAt));
         const evaluation = evaluatePressAndBreathe({
           micAvailable: micUsable,
           press: pressOutcome,
@@ -564,8 +538,6 @@ export function PracticeScreen({
   // Display values
   // -------------------------------------------------------------------------
 
-  // The live handler updates progress from the same hold timer that drives the rules.
-  // Deriving the displayed seconds from it keeps render free of ref reads.
   const autoHoldElapsed =
     mode === "camera" && stepIndex === 4 && !timerStep && phase === "watching"
       ? Math.min(HOLD_GOAL_MS, progress * HOLD_GOAL_MS)
@@ -575,13 +547,14 @@ export function PracticeScreen({
   let ringValue = "";
   let ringLabel = "";
   let ringProgress = 0;
-  let ringTone: "good" | "amber" = "good";
+  let ringTone: "good" | "amber" = "amber";
   let ringNote = "";
   if (timerStep) {
     const duration = timerDurationFor(stepIndex);
     if (timerKind === "countdown") {
       ringProgress = Math.min(1, timerUi.elapsedMs / duration);
       ringLabel = "step timer";
+      ringTone = "good";
       if (timerUi.status === "idle") {
         ringValue = `${(duration / 1000).toFixed(0)} s`;
       } else if (timerUi.status === "running") {
@@ -614,437 +587,394 @@ export function PracticeScreen({
         ? "Step timer done."
         : `Step timer: ${ringValue} left.`;
 
-  const showBar = phase === "watching" && !ringTimer && (stepIndex === 0 || stepIndex === 2);
-  const currentHint = liveHint || defaultHint(stepIndex, mode, timerStep, timerUi.status);
   const liveOverlay = overlayForStep(stepIndex);
 
   const device = snapshot?.device;
   const deviceUpright = device ? device.deviationDeg <= COACH_CONFIG.shake.uprightToleranceDeg : false;
   const micOn = mode === "camera" && audio.enabled && audio.calibrated && audio.quiet === true;
 
+  // Live press/breath values for the Press & breathe strip come from the engine.
+  const audioState = snapshot?.audio;
+  let breathStartAt: number | undefined;
+  let breathEndAt: number | undefined;
+  if (audioState) {
+    if (audioState.currentStartAt !== null) {
+      breathStartAt = audioState.currentStartAt;
+      breathEndAt = snapshot?.t ?? audioState.currentStartAt;
+    } else if (audioState.breaths.length > 0) {
+      const last = audioState.breaths[audioState.breaths.length - 1];
+      breathStartAt = last.startAt;
+      breathEndAt = last.endAt;
+    }
+  }
+
+  // One status chip per step: who checks it.
+  let chipLabel: string;
+  let chipGlyph: "eye" | "sound" | "hand" | null;
+  if (phase !== "watching" && feedback?.outcome === "unchecked") {
+    chipLabel = "Not checked";
+    chipGlyph = null;
+  } else if (stepIndex === 0 || stepIndex === 2) {
+    chipLabel = cameraCheck ? "Camera checks this" : "You check this";
+    chipGlyph = cameraCheck ? "eye" : "hand";
+  } else if (stepIndex === 3) {
+    chipLabel = cameraCheck ? "Camera and mic check this" : "You check this";
+    chipGlyph = cameraCheck ? "sound" : "hand";
+  } else if (stepIndex === 4) {
+    chipLabel = cameraCheck ? "Timer and mic check this" : "You check this";
+    chipGlyph = cameraCheck ? "sound" : "hand";
+  } else {
+    chipLabel = "You check this";
+    chipGlyph = "hand";
+  }
+
+  // Waiting line before a result. Static per state so the live region does not chatter.
+  let waitingLine = "";
+  if (timerStep) {
+    if (timerKind === "hold") {
+      waitingLine =
+        timerUi.status === "idle"
+          ? "Start the hold timer when you are ready."
+          : "Hold your breath and keep still.";
+    } else {
+      waitingLine =
+        timerUi.status === "idle"
+          ? "Start the timer when you are ready."
+          : timerUi.status === "running"
+            ? "Timer running."
+            : "Timer done. Tap I did it.";
+    }
+  } else if (mode === "guided" || stepIndex === 1 || stepIndex === 5) {
+    waitingLine = "Do the step, then tap I did it.";
+  } else if (stepIndex === 0 || stepIndex === 2) {
+    waitingLine = "Waiting for the camera.";
+  } else if (stepIndex === 3) {
+    waitingLine = "Waiting for the check.";
+  } else {
+    waitingLine = "Hold your breath and keep still.";
+  }
+
+  let verdictWord: string | null = null;
+  let verdictTone: VerdictTone = "idle";
+  let verdictFix: string | null = null;
+  let verdictDetail: string | null = null;
+  if (phase === "passed") {
+    verdictWord = "Pass";
+    verdictTone = "pass";
+    verdictDetail = feedback?.detail ?? null;
+  } else if (phase === "failed") {
+    verdictWord = "Retry";
+    verdictTone = "retry";
+    verdictFix = feedback?.correction ?? null;
+    verdictDetail = feedback?.detail ?? null;
+  } else if (phase === "unchecked") {
+    verdictWord = "Not checked";
+    verdictTone = "unchecked";
+    verdictDetail = feedback?.detail ?? null;
+  } else if (phase === "self") {
+    verdictWord = "You check this";
+    verdictTone = "you-checked";
+    verdictDetail = feedback?.detail ?? null;
+  }
+
   const handleExit = () => {
     onExit();
   };
 
   return (
-    <div className="min-h-dvh pb-10 lg:pb-16">
-      <header className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-3 px-5 py-6 sm:px-8">
-        <button
-          type="button"
-          onClick={handleExit}
-          className="rounded-[16px]"
-          aria-label="Exit practice and return to the home screen"
-        >
-          <Brand />
-        </button>
-        <div className="flex items-center gap-3 sm:gap-4">
-          <span className="hidden text-[1rem] font-medium text-ink-soft md:inline">
-            {mode === "guided" ? "Guided mode" : "Camera and microphone checks"}
-          </span>
-          <button
-            type="button"
-            onClick={handleExit}
-            className="text-[1rem] font-medium text-ink-soft underline decoration-line-strong underline-offset-[6px] hover:text-ink"
-          >
+    <div className="min-h-dvh pb-16">
+      <div className="mx-auto w-full max-w-[560px] px-5 pt-4">
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-3">
+          <button type="button" onClick={handleExit} className="btn btn-quiet">
             Exit
           </button>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
-        <div className="rounded-[24px] border border-line bg-card px-4 py-4 sm:px-5">
-          <StepRail currentStep={stepIndex} results={results} />
+          <span className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
+            Step {stepIndex + 1} of {STEPS.length}
+          </span>
         </div>
 
-        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-stretch">
-          {/* Left: live camera or guided stage */}
-          {mode === "camera" ? (
-            <section aria-label="Live camera and overlays" className="min-w-0">
-              <div className="overflow-hidden rounded-[24px] border border-line bg-card">
+        <StepRail currentStep={stepIndex} results={results} />
+
+        <main className="mt-6">
+          {/* Instruction */}
+          <div key={stepIndex} className="step-enter">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-[clamp(32px,4.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink focus:outline-none"
+          >
+            {step.instruction}
+          </h1>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Chip>
+              <ChipGlyph kind={chipGlyph} />
+              {chipLabel}
+            </Chip>
+            {mode === "camera" && (stepIndex === 0 || stepIndex === 2) && (
+              <span
+                className={`font-mono text-[12px] leading-[1.3] tabular-nums ${
+                  device ? (deviceUpright ? "text-teal" : "text-amber-text") : "text-mute"
+                }`}
+              >
+                {device
+                  ? `${deviceUpright ? "Upright" : "Tilted"} · ${Math.round(device.deviationDeg)}°`
+                  : "Inhaler not in view"}
+              </span>
+            )}
+          </div>
+          </div>
+
+          {/* Stage or slim guided bar */}
+          <section aria-label="Camera preview" className="mt-5">
+            {mode === "camera" ? (
+              <div className="viewfinder w-full">
                 <CameraStage
                   live={live}
                   overlayMode={liveOverlay}
-                  className="aspect-[4/5] w-full sm:aspect-[4/3]"
+                  className="viewfinder-inner relative aspect-[4/5] w-full"
                 >
-                  <div className="absolute left-4 top-4 rounded-full border border-white/10 bg-paper/85 px-3.5 py-2 text-[1rem] font-medium text-ink">
-                    Live check
+                  <ViewfinderCorners />
+                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
+                    Preview stays on this device
                   </div>
-                  <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-paper/85 px-3.5 py-2 text-[1rem] font-medium text-ink">
-                    {micOn ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
-                    {micOn ? "Mic listening" : "Mic off · timers only"}
-                  </div>
+                  {live.status === "streaming" ? (
+                    <div className="absolute right-4 top-4 z-20 rounded-[6px] border border-line2 bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-body">
+                      {micOn ? "Mic on" : "Mic off"}
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center px-6 text-center">
+                      <p className="text-[18px] font-semibold leading-[1.3] text-ink">
+                        Camera off. You will check this step yourself.
+                      </p>
+                    </div>
+                  )}
                 </CameraStage>
               </div>
-
-              <div className="mt-3 flex flex-wrap items-center gap-2 px-1">
-                {device ? (
-                  <Chip tone={deviceUpright ? "good" : "warn"}>
-                    {deviceUpright ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      <Alert className="h-4 w-4" />
-                    )}
-                    {deviceUpright ? "Upright" : "Tilted"} · {Math.round(device.deviationDeg)}°
-                  </Chip>
-                ) : (
-                  <Chip tone="warn">
-                    <Alert className="h-4 w-4" />
-                    Inhaler not in view
-                  </Chip>
-                )}
-                <Chip tone={device ? "good" : "neutral"}>
-                  <Check className="h-4 w-4" />
-                  {device?.source === "detector"
-                    ? "Inhaler box from model"
-                    : device
-                      ? "Hand guide"
-                      : "Looking for the inhaler"}
-                </Chip>
-                <Chip tone={micOn ? "good" : "neutral"}>
-                  {micOn ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
-                  {micOn ? "Breath timing on" : "Timing not checked"}
-                </Chip>
-              </div>
-              <p className="mt-2 px-1 text-[1rem] leading-snug text-ink-soft">
-                {LABEL_NOTE}
-              </p>
-            </section>
-          ) : (
-            <section aria-label="Guided demonstration" className="flex min-w-0 flex-col">
-              <div className="flex flex-1 flex-col overflow-hidden rounded-[24px] border border-line bg-card p-4 sm:p-5">
-                <p className="text-[1rem] font-medium text-ink-soft">Guided mode · No camera checks</p>
-                <div className="mt-3 flex flex-1 items-center justify-center rounded-[20px] border border-line bg-paper px-4 py-6 sm:px-8 sm:py-8">
-                  <StepDemo stepId={stepIndex} className="mx-auto h-auto w-full max-w-[560px]" />
-                </div>
-                <p className="mt-3 text-center text-[1rem] leading-snug text-ink-soft">{LABEL_NOTE}</p>
-              </div>
-            </section>
-          )}
-
-          {/* Right: coach card / mobile bottom sheet */}
-          <aside
-            aria-label={`Step ${stepIndex + 1}: ${step.name}`}
-            className="card relative z-10 -mt-5 rounded-b-none rounded-t-[24px] border-x-0 border-b-0 px-5 pb-8 pt-6 sm:mt-0 sm:rounded-[24px] sm:border sm:p-6 lg:p-7"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[1rem] font-medium text-ink-soft">
-                  Step {stepIndex + 1} of {STEPS.length}
+            ) : (
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[12px] border border-line bg-surface px-4 py-3">
+                <p className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-teal">
+                  Guided mode. No camera.
                 </p>
-                <h1
-                  ref={headingRef}
-                  tabIndex={-1}
-                  className="mt-1 text-[2.2rem] font-medium leading-[1.05] tracking-[-0.04em] text-ink focus:outline-none"
-                >
-                  {step.name}
-                </h1>
-              </div>
-            </div>
-
-            {mode === "camera" && (
-              <figure className="mt-4 rounded-[20px] border border-line bg-paper px-4 py-4">
-                <StepDemo stepId={stepIndex} className="mx-auto h-auto max-h-[190px] w-full" />
-              </figure>
-            )}
-
-            <p className="mt-4 text-[1.25rem] font-semibold leading-[1.45] tracking-[-0.015em] text-ink">
-              {step.instruction}
-            </p>
-
-            {stepIndex === 0 && phase === "watching" && (
-              <button
-                type="button"
-                onClick={skipShake}
-                className="btn btn-ghost mt-3 w-full text-[1rem]"
-              >
-                My label says not to shake
-              </button>
-            )}
-
-            {/* Live feedback while watching */}
-            {phase === "watching" && (
-              <div className="mt-4 rounded-[20px] border border-line bg-paper/70 p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-[1rem] font-medium text-ink-soft">
-                    {mode === "guided" || timerStep ? "Your turn" : "Live feedback"}
-                  </p>
-                  {mode === "camera" && !timerStep && (
-                    <span className="text-[1rem] font-medium text-ink-soft">
-                      {micOn ? "Mic listening" : "Camera only"}
-                    </span>
-                  )}
-                </div>
-
-                <div
-                  className={
-                    ringTimer
-                      ? "mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
-                      : "mt-1.5"
-                  }
-                >
-                  {ringTimer && (
-                    <TimerRing
-                      progress={ringProgress}
-                      value={ringValue}
-                      label={ringLabel}
-                      tone={ringTone}
-                      ariaLabel={ringAria}
-                      size={116}
-                    />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p
-                      className={`text-[1.12rem] font-semibold leading-snug ${
-                        hintTone === "warn"
-                          ? "text-amber"
-                          : hintTone === "good"
-                            ? "text-good"
-                            : "text-ink"
-                      }`}
-                    >
-                      {currentHint}
-                    </p>
-                    {ringNote && (
-                      <p className="mt-1.5 text-[1rem] leading-snug text-ink-soft">{ringNote}</p>
-                    )}
-                  </div>
-                </div>
-
-                {showBar && (
-                  <div
-                    className="mt-3 h-2 overflow-hidden rounded-full bg-line/70"
-                    role="progressbar"
-                    aria-label={stepIndex === 0 ? "Shake timer progress" : "Position hold progress"}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(progress * 100)}
-                  >
-                    <div
-                      className="h-full rounded-full bg-brand"
-                      style={{ width: `${Math.max(2, progress * 100)}%` }}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Final feedback for this try */}
-            {phase !== "watching" && feedback && (
-              <div
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-                className={`mt-4 rounded-[20px] border p-5 ${
-                  phase === "failed"
-                    ? "border-amber/30 bg-amber-soft/85"
-                    : phase === "unchecked"
-                      ? "border-line bg-surface"
-                      : "border-good/25 bg-good-soft/80"
-                }`}
-              >
-                <p
-                  className={`inline-flex items-center gap-2 text-[1rem] font-medium ${
-                    phase === "failed"
-                      ? "text-amber"
-                      : phase === "unchecked"
-                        ? "text-ink-soft"
-                        : "text-good"
-                  }`}
-                >
-                  {phase === "failed" ? (
-                    <Alert className="h-4 w-4" />
-                  ) : phase === "unchecked" ? (
-                    <Info className="h-4 w-4" />
-                  ) : (
-                    <Check className="h-4 w-4" />
-                  )}
-                  {phase === "failed"
-                    ? "Try again"
-                    : phase === "unchecked"
-                      ? "Not checked"
-                      : phase === "self"
-                        ? "You checked"
-                        : "Got it"}
-                </p>
-
-                {phase === "failed" && feedback.correction ? (
-                  <p className="mt-1.5 text-[1.24rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
-                    {feedback.correction}
-                  </p>
-                ) : (
-                  <p className="mt-1.5 text-[1.08rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
-                    {phase === "unchecked"
-                      ? "This part was not checked."
-                      : phase === "self"
-                        ? "Done. Moving on."
-                        : "Nice. That is the step."}
-                  </p>
-                )}
-
-                <p className="mt-1.5 text-[1.04rem] leading-relaxed text-ink">{feedback.detail}</p>
-
-                {(phase === "failed" || phase === "unchecked") &&
-                  feedback.metrics?.breathStartAt !== undefined &&
-                  feedback.metrics?.breathEndAt !== undefined && (
-                    <TimelineStrip
-                      className="mt-3 bg-card/85"
-                      pressAt={feedback.metrics.pressAt}
-                      breathStartAt={feedback.metrics.breathStartAt}
-                      breathEndAt={feedback.metrics.breathEndAt}
-                      syncDeltaMs={feedback.metrics.syncDeltaMs}
-                    />
-                  )}
-
-                {phase === "failed" ? (
-                  <>
-                    <button
-                      ref={retryRef}
-                      type="button"
-                      onClick={retryStep}
-                      className="btn btn-amber mt-4 w-full"
-                    >
-                      <RotateCcw className="h-5 w-5" />
-                      Try again
-                    </button>
-                    <p className="mt-2 text-center text-[1rem] text-ink-soft">
-                      Only this step repeats. {step.passRule}
-                    </p>
-                  </>
-                ) : (
-                  <p className="mt-3 text-[1rem] font-medium text-ink-soft">
-                    {stepIndex >= 5 ? "Opening your review…" : `Next up: ${STEPS[stepIndex + 1].name}`}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Actions while watching a step */}
-            {phase === "watching" && (
-              <div className="mt-4 flex flex-col gap-3">
-                {timerStep && timerKind === "countdown" && (
-                  <>
-                    {timerUi.status === "idle" && (
-                      <button
-                        ref={startTimerRef}
-                        type="button"
-                        onClick={startTimer}
-                        className="btn btn-primary w-full"
-                      >
-                        <Clock className="h-5 w-5" />
-                        Start timer
-                      </button>
-                    )}
-                    {timerUi.status === "running" && (
-                      <button type="button" className="btn btn-primary w-full" disabled>
-                        Timer running…
-                      </button>
-                    )}
-                    {timerUi.status === "done" && (
-                      <button type="button" onClick={markSelfDone} className="btn btn-primary w-full">
-                        <Check className="h-5 w-5" />
-                        I did it
-                        <ArrowRight className="h-5 w-5" />
-                      </button>
-                    )}
-                    {timerUi.status !== "idle" && (
-                      <button
-                        type="button"
-                        onClick={restartTimer}
-                        className="btn btn-ghost w-full"
-                      >
-                        <RotateCcw className="h-5 w-5" />
-                        Restart timer
-                      </button>
-                    )}
-                  </>
-                )}
-
-                {timerStep && timerKind === "hold" && (
-                  <>
-                    {timerUi.status === "idle" ? (
-                      <button
-                        ref={startTimerRef}
-                        type="button"
-                        onClick={startTimer}
-                        className="btn btn-primary w-full"
-                      >
-                        <Clock className="h-5 w-5" />
-                        Start hold timer
-                      </button>
-                    ) : (
-                      <button type="button" onClick={stopHold} className="btn btn-primary w-full">
-                        <Check className="h-5 w-5" />
-                        {timerUi.elapsedMs >= COACH_CONFIG.hold.passMs
-                          ? "Finish hold"
-                          : "Stop hold"}
-                      </button>
-                    )}
-                    {timerUi.status === "running" && (
-                      <button
-                        type="button"
-                        onClick={restartTimer}
-                        className="btn btn-ghost w-full"
-                      >
-                        <RotateCcw className="h-5 w-5" />
-                        Restart timer
-                      </button>
-                    )}
-                  </>
-                )}
-
-                {timerStep && timerKind === "hold" && timerUi.status === "running" && (
-                  <p className="text-center text-[1rem] leading-snug text-ink-soft">
-                    Stop before 5 s to retry. At 10 s the timer stops by itself.
-                  </p>
-                )}
-
-                {!timerStep && (stepIndex === 1 || stepIndex === 5) && (
-                  <button type="button" onClick={markSelfDone} className="btn btn-primary w-full">
-                    <Check className="h-5 w-5" />
-                    I did it
-                    <ArrowRight className="h-5 w-5" />
-                  </button>
-                )}
-
-                {!timerStep && mode === "camera" && stepIndex === 4 && (
-                  <button type="button" onClick={stopHold} className="btn btn-primary w-full">
-                    <Check className="h-5 w-5" />
-                    {autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
-                  </button>
-                )}
-
-                {cameraCheck && (
-                  <p className="text-[1rem] leading-snug text-ink-soft">
-                    {stepIndex === 4
-                      ? "The timer runs by itself. Stop early only if you need to."
-                      : "Keep the inhaler clear of your face."}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Honest limits */}
-            <div className="mt-5 space-y-2 border-t border-line pt-4 text-[1rem] leading-snug text-ink-soft">
-              <p className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                <span>
-                  <span className="font-semibold text-ink">The app checks: </span>
-                  {step.checkSummary}
+                <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
+                  Preview stays on this device
                 </span>
+              </div>
+            )}
+            {cameraCheck && step.cannotCheck && (stepIndex === 0 || stepIndex === 2) && (
+              <p className="mt-2 text-[13px] leading-[1.5] text-mute">
+                The camera cannot check: {step.cannotCheck}
               </p>
-              {step.cannotCheck && (
-                <p className="flex items-start gap-2">
-                  <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
-                  <span>
-                    <span className="font-semibold text-ink">Not checked: </span>
-                    {step.cannotCheck}
-                  </span>
-                </p>
+            )}
+          </section>
+
+          {/* Demo */}
+          <figure className="mt-5 rounded-[18px] border border-line bg-surface p-4 sm:p-5">
+            <figcaption className="mono-label mono-label-quiet">Demonstration</figcaption>
+            <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[400px]" />
+          </figure>
+
+          <div key={`body-${stepIndex}`} className="step-enter">
+          {/* Measurement strip, ring, or self-check line */}
+          <section aria-label="Measurement" className="mt-5">
+            {cameraCheck && stepIndex === 0 && (
+              <ShakeStrip changes={shakeChanges} waiting={!snapshot || !device} />
+            )}
+            {cameraCheck && stepIndex === 2 && (
+              <PositionStrip
+                valueSec={(progress * POSITION_REQUIRED_MS) / 1000}
+                waiting={!snapshot || !device || !snapshot.frame.face}
+              />
+            )}
+            {cameraCheck && stepIndex === 3 && (
+              <PressBreatheStrip
+                breathStartAt={breathStartAt}
+                breathEndAt={breathEndAt}
+                pressAt={pressState === "detected" ? pressAt : undefined}
+                pressNotChecked={pressState === "unsure"}
+                waiting={!snapshot || breathStartAt === undefined}
+              />
+            )}
+            {ringTimer && (
+              <div className="flex flex-col items-center py-2">
+                <TimerRing
+                  progress={ringProgress}
+                  value={ringValue}
+                  label={ringLabel}
+                  tone={ringTone}
+                  ariaLabel={ringAria}
+                  size={240}
+                />
+                {ringNote && (
+                  <p className="mt-3 text-[13px] leading-[1.5] text-mute">{ringNote}</p>
+                )}
+              </div>
+            )}
+            {(stepIndex === 1 || stepIndex === 5) && (
+              <p className="text-[13px] leading-[1.5] text-mute">
+                You check this step yourself.
+              </p>
+            )}
+            {phase === "watching" && hintTone === "warn" && liveHint ? (
+              <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-amber-text">{liveHint}</p>
+            ) : null}
+          </section>
+
+          {/* Verdict block */}
+          <VerdictBlock
+            className="mt-5"
+            word={verdictWord}
+            fix={verdictFix}
+            detail={verdictDetail}
+            waiting={waitingLine}
+            tone={verdictTone}
+          />
+
+          {/* Shared press/breath timing strip after a miss */}
+          {phase !== "watching" &&
+            feedback &&
+            (phase === "failed" || phase === "unchecked") &&
+            stepIndex === 3 &&
+            feedback.metrics?.breathStartAt !== undefined &&
+            feedback.metrics?.breathEndAt !== undefined && (
+              <TimelineStrip
+                className="mt-3"
+                pressAt={feedback.metrics.pressAt}
+                breathStartAt={feedback.metrics.breathStartAt}
+                breathEndAt={feedback.metrics.breathEndAt}
+                syncDeltaMs={feedback.metrics.syncDeltaMs}
+                pressNotChecked={feedback.outcome === "unchecked"}
+              />
+            )}
+
+          {/* Actions */}
+          {phase === "watching" && (
+            <div className="mt-4 flex flex-col gap-3">
+              {stepIndex === 0 && (
+                <button type="button" onClick={skipShake} className="btn btn-quiet">
+                  My label says not to shake
+                </button>
+              )}
+
+              {timerStep && timerKind === "countdown" && (
+                <>
+                  {timerUi.status === "idle" && (
+                    <Button
+                      ref={startTimerRef}
+                      variant="primary"
+                      size="lg"
+                      className="w-full"
+                      onClick={startTimer}
+                    >
+                      Start timer
+                    </Button>
+                  )}
+                  {timerUi.status === "running" && (
+                    <Button variant="primary" size="lg" className="w-full" disabled>
+                      Timer running…
+                    </Button>
+                  )}
+                  {timerUi.status === "done" && (
+                    <Button variant="primary" size="lg" className="w-full" onClick={markSelfDone}>
+                      I did it
+                    </Button>
+                  )}
+                  {timerUi.status !== "idle" && (
+                    <Button variant="quiet" onClick={restartTimer}>
+                      Restart timer
+                    </Button>
+                  )}
+                </>
+              )}
+
+              {timerStep && timerKind === "hold" && (
+                <>
+                  {timerUi.status === "idle" ? (
+                    <Button
+                      ref={startTimerRef}
+                      variant="primary"
+                      size="lg"
+                      className="w-full"
+                      onClick={startTimer}
+                    >
+                      Start hold timer
+                    </Button>
+                  ) : (
+                    <Button variant="primary" size="lg" className="w-full" onClick={stopHold}>
+                      {timerUi.elapsedMs >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
+                    </Button>
+                  )}
+                  {timerUi.status === "running" && (
+                    <Button variant="quiet" onClick={restartTimer}>
+                      Restart timer
+                    </Button>
+                  )}
+                  {timerUi.status === "running" && (
+                    <p className="text-center text-[13px] leading-[1.5] text-mute">
+                      Stop before 5 s to retry. At 10 s the timer stops by itself.
+                    </p>
+                  )}
+                </>
+              )}
+
+              {!timerStep && (stepIndex === 1 || stepIndex === 5) && (
+                <Button variant="secondary" size="lg" className="w-full" onClick={markSelfDone}>
+                  I did it
+                </Button>
+              )}
+
+              {!timerStep && mode === "camera" && stepIndex === 4 && (
+                <>
+                  <Button variant="primary" size="lg" className="w-full" onClick={stopHold}>
+                    {autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
+                  </Button>
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
+                    The timer runs by itself. Stop early only if you need to.
+                  </p>
+                </>
               )}
             </div>
-          </aside>
-        </div>
-      </main>
+          )}
+
+          {phase !== "watching" && (
+            <div className="mt-4 flex flex-col gap-2">
+              {phase === "failed" ? (
+                <>
+                  <Button
+                    ref={retryRef}
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    onClick={retryStep}
+                  >
+                    Try again
+                  </Button>
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
+                    Only this step repeats.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Button variant="primary" size="lg" className="w-full" onClick={advanceStep}>
+                    Next
+                  </Button>
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
+                    {stepIndex >= 5
+                      ? "Opening your review…"
+                      : `Next up: ${STEPS[stepIndex + 1].name}`}
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+
+          <p className="mt-8 border-t border-line pt-5 font-mono text-[12px] leading-[1.6] text-mute">
+            {LABEL_NOTE}
+          </p>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

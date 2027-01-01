@@ -6,15 +6,19 @@ import { COACH_CONFIG } from "../config/coach";
 
 export type OverlayMode = "setup" | "shake" | "position" | "press" | "hold" | "none";
 
-const COLOR = {
-  box: "#8ee394",
-  boxFill: "rgba(142, 227, 148, 0.10)",
-  good: "#8ee394",
-  amber: "#f0b35e",
-  mouth: "#f0b35e",
-  pillBg: "rgba(8, 10, 9, 0.82)",
-  pillFg: "#f2f4f1",
-};
+/** Read the colour tokens from the page so the canvas matches the CSS theme. */
+function readColors(canvas: HTMLCanvasElement) {
+  const style = getComputedStyle(canvas);
+  const value = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
+  return {
+    pass: value("--teal", "#2ED3C2"),
+    retry: value("--amber", "#FBB315"),
+    lineStrong: value("--line2", "#334747"),
+    card: value("--surface", "#101616"),
+    ink: value("--ink", "#EAF2EE"),
+    fontFamily: style.fontFamily || "Arial, sans-serif",
+  };
+}
 
 function roundRect(
   ctx: CanvasRenderingContext2D,
@@ -41,9 +45,10 @@ function drawPill(
   y: number,
   width: number,
   height: number,
+  colors: { card: string; ink: string; fontFamily: string },
   align: "left" | "right" = "left",
 ): void {
-  ctx.font = "600 13.5px Geist, system-ui, sans-serif";
+  ctx.font = `700 13.5px ${colors.fontFamily}`;
   const textWidth = ctx.measureText(text).width;
   const pillW = textWidth + 16;
   const pillH = 24;
@@ -51,10 +56,10 @@ function drawPill(
   let py = y - pillH;
   px = Math.max(6, Math.min(width - pillW - 6, px));
   py = Math.max(6, Math.min(height - pillH - 6, py));
-  ctx.fillStyle = COLOR.pillBg;
+  ctx.fillStyle = colors.card;
   roundRect(ctx, px, py, pillW, pillH, 8);
   ctx.fill();
-  ctx.fillStyle = COLOR.pillFg;
+  ctx.fillStyle = colors.ink;
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   ctx.fillText(text, px + 8, py + pillH / 2 + 0.5);
@@ -78,6 +83,7 @@ function drawOverlay(
   }
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  const colors = readColors(canvas);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
   if (!snapshot || mode === "none" || !video.videoWidth || !video.videoHeight) return;
@@ -114,13 +120,13 @@ function drawOverlay(
     }
     ctx.save();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = atMouth ? COLOR.good : COLOR.mouth;
+    ctx.strokeStyle = atMouth ? colors.pass : colors.lineStrong;
     ctx.setLineDash(atMouth ? [] : [5, 5]);
     ctx.beginPath();
     ctx.arc(mx, my, radius, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = atMouth ? COLOR.good : COLOR.mouth;
+    ctx.fillStyle = atMouth ? colors.pass : colors.lineStrong;
     ctx.beginPath();
     ctx.arc(mx, my, 3, 0, Math.PI * 2);
     ctx.fill();
@@ -145,7 +151,7 @@ function drawOverlay(
   const centerX = left + boxWidth / 2;
   const centerY = top + boxHeight / 2;
   const upright = device.deviationDeg <= cfg.shake.uprightToleranceDeg;
-  const guideColor = upright ? COLOR.good : COLOR.amber;
+  const guideColor = upright ? colors.pass : colors.retry;
 
   // Upright guide line.
   ctx.save();
@@ -167,11 +173,13 @@ function drawOverlay(
 
   // Inhaler body box.
   ctx.save();
-  ctx.fillStyle = COLOR.boxFill;
-  ctx.strokeStyle = COLOR.box;
-  ctx.lineWidth = 2.5;
+  ctx.fillStyle = colors.pass;
+  ctx.globalAlpha = 0.12;
   roundRect(ctx, left, top, boxWidth, boxHeight, Math.min(14, boxWidth * 0.28));
   ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = colors.pass;
+  ctx.lineWidth = 2.5;
   ctx.stroke();
   ctx.restore();
 
@@ -182,14 +190,16 @@ function drawOverlay(
     const cy = ty(c.y + c.h / 2);
     const radius = Math.max(9, Math.min(18, c.w * dw * 0.45));
     ctx.save();
-    ctx.strokeStyle = COLOR.amber;
-    ctx.fillStyle = "rgba(240, 179, 94, 0.16)";
+    ctx.strokeStyle = colors.retry;
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = colors.retry;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.fill();
+    ctx.globalAlpha = 1;
     ctx.stroke();
-    ctx.fillStyle = COLOR.amber;
+    ctx.fillStyle = colors.retry;
     ctx.beginPath();
     ctx.arc(cx, cy, 3, 0, Math.PI * 2);
     ctx.fill();
@@ -203,8 +213,8 @@ function drawOverlay(
     const topY = centerY - half;
     const bottomY = centerY + half;
     ctx.save();
-    ctx.strokeStyle = COLOR.good;
-    ctx.fillStyle = COLOR.good;
+    ctx.strokeStyle = colors.pass;
+    ctx.fillStyle = colors.pass;
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -228,11 +238,10 @@ function drawOverlay(
   // Small labels, clamped inside the preview.
   if (boxHeight > 26) {
     if (device.canister) {
-      drawPill(ctx, "Canister top", left + boxWidth, top, cw, ch, "left");
+      drawPill(ctx, "Canister top", left + boxWidth, top, cw, ch, colors, "left");
     }
-    ctx.font = "600 13.5px Geist, system-ui, sans-serif";
     const inhalerLabelY = device.canister ? top + 28 : top;
-    drawPill(ctx, "Inhaler", left, inhalerLabelY, cw, ch, "left");
+    drawPill(ctx, "Inhaler", left, inhalerLabelY, cw, ch, colors, "left");
   }
 }
 
@@ -294,7 +303,7 @@ export function CameraStage({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-card ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
       <video
         ref={videoRef}

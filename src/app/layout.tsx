@@ -1,17 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-geist",
   display: "swap",
 });
 
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const stix = STIX_Two_Text({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-stix",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Inhaler Coach — See the step. Fix the step.",
+  title: "Inhaler Coach",
   description:
-    "A browser practice coach that uses your camera and microphone to check press-and-breathe inhaler technique and gives one clear correction per try.",
+    "See the step. Fix the step. A browser coach that checks your inhaler technique and gives one clear fix per try.",
   applicationName: "Inhaler Coach",
 };
 
@@ -19,7 +43,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#080a09",
+  themeColor: "#070A0A",
 };
 
 export default function RootLayout({
@@ -28,8 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geist.variable} font-sans antialiased`}>{children}</body>
+    <html lang="en" className="bg-bg">
+      <body
+        className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${stix.variable} font-sans`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

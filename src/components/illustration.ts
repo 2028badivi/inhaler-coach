@@ -1,22 +1,22 @@
-/** Shared palette for the flat SVG step drawings and the camera guide. */
+/** Shared palette for the flat SVG step drawings, mapped to the dark tokens. */
 export const ILLUSTRATION_COLORS = {
-  ink: "#ecefec",
-  soft: "#aeb6b0",
-  green: "#86cb8f",
-  greenDeep: "#5f9e6e",
-  mint: "#18241c",
-  amber: "#dda85a",
-  amberSoft: "#241c12",
-  canister: "#b9c2bc",
-  canisterTop: "#ecefec",
-  skin: "#c9b6a4",
-  shirt: "#1c2a22",
-  good: "#8ed095",
-  goodSoft: "#16241a",
-  paper: "#0d100f",
-  line: "#242a27",
-  lineStrong: "#343c38",
-  water: "#5d8f6d",
+  ink: "var(--ink)",
+  soft: "var(--mute)",
+  green: "var(--teal)",
+  greenDeep: "#1F8578",
+  mint: "var(--box)",
+  amber: "var(--amber)",
+  amberSoft: "var(--amber-bg)",
+  canister: "var(--line2)",
+  canisterTop: "var(--box)",
+  skin: "#C9B79C",
+  shirt: "var(--line2)",
+  good: "var(--teal)",
+  goodSoft: "var(--teal-bg)",
+  paper: "var(--box)",
+  line: "var(--line)",
+  lineStrong: "var(--line2)",
+  water: "#1F8578",
 } as const;
 
-export const ILLUSTRATION_FONT = "var(--font-geist), system-ui, sans-serif";
+export const ILLUSTRATION_FONT = "var(--font-sans)";

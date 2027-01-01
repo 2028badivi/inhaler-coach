@@ -6,115 +6,105 @@ export interface TimelineProps {
   breathStartAt?: number;
   breathEndAt?: number;
   syncDeltaMs?: number;
+  pressNotChecked?: boolean;
   className?: string;
 }
 
 /**
- * One shared strip for the press tick and the breath bar. The shaded band is
- * the ±0.5 s window for the press relative to the start of the breath.
+ * Two-lane press/breath strip on one shared time axis, from -0.5 s to 4 s after
+ * breath start. Breath band: 3 s to 4 s. Press window: ±0.5 s around breath start.
  */
 export function TimelineStrip({
   pressAt,
   breathStartAt,
   breathEndAt,
   syncDeltaMs,
+  pressNotChecked = false,
   className = "",
 }: TimelineProps) {
   if (breathStartAt === undefined || breathEndAt === undefined) return null;
   const tolerance = COACH_CONFIG.press.syncToleranceMs;
-  const rangeStart = breathStartAt - tolerance - 400;
-  const rangeEnd = Math.max(breathEndAt, breathStartAt + 3000) + 500;
-  const span = Math.max(1, rangeEnd - rangeStart);
-  const pct = (value: number) => `${Math.min(100, Math.max(0, ((value - rangeStart) / span) * 100))}%`;
-  const widthPct = (from: number, to: number) =>
-    `${Math.max(0, Math.min(100, ((to - from) / span) * 100))}%`;
+  const minBreathMs = COACH_CONFIG.press.minBreathMs;
+  const rangeStart = -tolerance;
+  const rangeEnd = 4000;
+  const span = rangeEnd - rangeStart;
+  const pct = (ms: number) => Math.max(0, Math.min(100, ((ms - rangeStart) / span) * 100));
 
-  const bandLeft = pct(breathStartAt - tolerance);
-  const bandWidth = widthPct(breathStartAt - tolerance, breathStartAt + tolerance);
-  const breathLeft = pct(breathStartAt);
-  const breathWidth = widthPct(breathStartAt, breathEndAt);
   const durationMs = breathEndAt - breathStartAt;
-
+  const breathPassed = durationMs >= minBreathMs;
   const delta = syncDeltaMs ?? (pressAt !== undefined ? pressAt - breathStartAt : undefined);
   const summary =
     pressAt !== undefined && delta !== undefined
       ? `Press came ${formatSyncDelta(delta)} the breath started. Breath lasted ${seconds(durationMs)}.`
-      : `No press tick was seen. Breath lasted ${seconds(durationMs)}.`;
+      : pressNotChecked
+        ? `Press timing was not checked. Breath lasted ${seconds(durationMs)}.`
+        : `No press tick was seen. Breath lasted ${seconds(durationMs)}.`;
+
+  const pressMarkerPct = pressAt !== undefined ? pct(pressAt - breathStartAt) : null;
 
   return (
     <figure
-      className={`rounded-[16px] border border-line p-4 ${className}`}
+      className={`rounded-[14px] border border-line bg-surface p-4 ${className}`}
       role="img"
       aria-label={`Press and breath timing. ${summary}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-        <figcaption className="text-[1rem] font-medium text-ink-soft">Press and breath timing</figcaption>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.95rem] font-medium text-ink-soft">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-3 w-[3px] rounded-full bg-amber" />
-            Press
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-5 rounded-full bg-brand" />
-            Breath
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-3 w-4 rounded-[8px] border border-amber/40 bg-amber-soft" />
-            ±0.5 s window
-          </span>
-        </div>
+      <div className="flex items-baseline justify-between gap-3">
+        <figcaption className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
+          Press timing
+        </figcaption>
+        <span className="font-mono text-[12px] leading-[1.4] text-mute">Within 0.5 seconds</span>
       </div>
 
-      <div className="relative mt-7 h-[64px]" aria-hidden="true">
-        {/* Sync window */}
-        <div
-          className="absolute bottom-4 top-0 rounded-[12px] border border-amber/40 bg-amber-soft/70"
-          style={{ left: bandLeft, width: bandWidth }}
-        />
-        <span
-          className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-[0.9rem] font-medium text-amber"
-          style={{ left: pct(breathStartAt) }}
-        >
-          ±0.5 s
+      <div className="mt-2 grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-2 gap-y-2" aria-hidden="true">
+        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
+          Breath
         </span>
-
-        {/* Baseline */}
-        <div className="absolute bottom-4 left-0 right-0 h-[2px] rounded-full bg-line-strong" />
-
-        {/* Breath bar */}
-        <div
-          className="absolute top-[27px] h-[19px] min-w-[4px] rounded-full bg-brand"
-          style={{ left: breathLeft, width: breathWidth }}
-        >
-          {parseFloat(breathWidth) > 22 && (
-            <span className="absolute inset-0 flex items-center justify-center text-[0.9rem] font-semibold leading-none text-accent-ink">
-              {seconds(durationMs)}
-            </span>
-          )}
-        </div>
-        {parseFloat(breathWidth) <= 22 && (
-          <span
-            className="absolute top-[16px] whitespace-nowrap text-[0.9rem] font-medium text-brand"
-            style={{ left: breathLeft }}
-          >
-            {seconds(durationMs)}
-          </span>
-        )}
-
-        {/* Press tick */}
-        {pressAt !== undefined && (
+        <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
           <div
-            className="absolute bottom-4 top-0 w-[3px] -translate-x-1/2 rounded-full bg-amber"
-            style={{ left: pct(pressAt) }}
-          >
-            <span className="absolute -left-[4.5px] -top-[1px] h-[10px] w-[10px] rounded-full border-2 border-paper bg-amber" />
+            className={`absolute inset-y-0 rounded-[6px] ${
+              breathPassed ? "bg-teal-bg" : "bg-amber-bg"
+            }`}
+            style={{ left: `${pct(minBreathMs)}%`, width: `${pct(4000) - pct(minBreathMs)}%` }}
+          />
+          <div
+            className={`absolute inset-y-0 rounded-[6px] ${breathPassed ? "bg-teal" : "bg-amber"}`}
+            style={{ left: `${pct(0)}%`, width: `${Math.max(0, pct(durationMs) - pct(0))}%` }}
+          />
+        </div>
+
+        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
+          Press
+        </span>
+        {pressNotChecked ? (
+          <span className="font-mono text-[12px] leading-[1.4] text-mute">Not checked</span>
+        ) : (
+          <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
+            <div
+              className="absolute inset-y-0 rounded-[6px] border border-line2 bg-box"
+              style={{ left: `${pct(-tolerance)}%`, width: `${pct(tolerance) - pct(-tolerance)}%` }}
+            />
+            {pressMarkerPct !== null && (
+              <span
+                className="absolute top-1/2 h-2.5 w-2 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-teal-bright"
+                style={{ left: `${pressMarkerPct}%` }}
+              />
+            )}
           </div>
         )}
       </div>
 
-      <p className="mt-2 text-[1.05rem] leading-snug text-ink" aria-hidden="true">
-        {summary}
-      </p>
+      <div className="relative mt-1 h-4 font-mono text-[11px] leading-[1.4] text-mute" aria-hidden="true">
+        <span className="absolute left-0">-0.5 s</span>
+        <span className="absolute" style={{ left: `${pct(0)}%`, transform: "translateX(-50%)" }}>
+          0 s
+        </span>
+        <span className="absolute" style={{ left: `${pct(minBreathMs)}%`, transform: "translateX(-50%)" }}>
+          3 s
+        </span>
+        <span className="absolute right-0">4 s</span>
+      </div>
+
+      <p className="mt-2 font-mono text-[12px] leading-[1.4] tabular-nums text-mute">{summary}</p>
     </figure>
   );
 }

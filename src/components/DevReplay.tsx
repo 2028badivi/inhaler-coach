@@ -342,23 +342,25 @@ export function DevReplay() {
       <div className="mx-auto w-full max-w-3xl">
         <Link
           href="/"
-          className="text-[1rem] font-medium text-ink-soft underline decoration-line-strong underline-offset-[6px] hover:text-ink"
+          className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
         >
           ← Inhaler Coach
         </Link>
-        <p className="mt-7 text-[1rem] font-medium text-amber">Development only</p>
-        <h1 className="mt-2 text-[clamp(2.2rem,5vw,3.2rem)] font-normal leading-[1.05] tracking-[-0.04em]">
+        <p className="mt-5 font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-amber-text">
+          Development only
+        </p>
+        <h1 className="mt-2 text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
           Dev replay
         </h1>
-        <p className="mt-3 max-w-[42rem] text-[1.05rem] leading-relaxed text-ink-soft">
+        <p className="mt-3 max-w-[42rem] text-[16px] leading-[1.55] text-body">
           Run a recorded clip through the same analyzer, detector worker, trackers, audio breath
           analysis, and rules engine as the live app. This route returns 404 in production. Never
           publish user recordings.
         </p>
 
-        <section className="card mt-6 rounded-[24px] p-5 sm:p-6">
+        <section className="card mt-6 rounded-[18px] p-5 sm:p-6">
           <label className="block">
-            <span className="text-[1.05rem] font-semibold">Recorded video file</span>
+            <span className="text-[15px] font-semibold text-ink">Recorded video file</span>
             <input
               type="file"
               accept="video/*"
@@ -369,20 +371,20 @@ export function DevReplay() {
                 setRunError(null);
                 setStatus("Choose a step and run the replay.");
               }}
-              className="mt-2 block w-full cursor-pointer rounded-[16px] border border-line bg-paper/70 p-3 text-[0.98rem] file:mr-4 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-[0.95rem] file:font-semibold file:text-paper"
+              className="mt-2 block w-full cursor-pointer rounded-[8px] border border-line bg-box p-3 text-[14px] text-body file:mr-4 file:rounded-[6px] file:border-0 file:bg-teal file:px-3.5 file:py-2 file:font-sans file:text-[13px] file:font-semibold file:text-teal-ink"
             />
           </label>
 
           <fieldset className="mt-5">
-            <legend className="text-[1.05rem] font-semibold">Step shown in the clip</legend>
+            <legend className="text-[15px] font-semibold text-ink">Step shown in the clip</legend>
             <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
               {STEP_CHOICES.map((choice) => (
                 <label
                   key={choice.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-[16px] border p-3.5 ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-[12px] border p-3.5 ${
                     step === choice.id
-                      ? "border-ink bg-surface"
-                      : "border-line bg-paper/50"
+                      ? "border-teal bg-teal-bg"
+                      : "border-line bg-box"
                   }`}
                 >
                   <input
@@ -392,11 +394,11 @@ export function DevReplay() {
                     checked={step === choice.id}
                     disabled={running}
                     onChange={() => setStep(choice.id)}
-                    className="mt-1 h-4 w-4 accent-[#8ee394]"
+                    className="mt-1 h-4 w-4 accent-[var(--teal)]"
                   />
                   <span>
-                    <span className="block text-[1.02rem] font-semibold">{choice.label}</span>
-                    <span className="mt-0.5 block text-[0.9rem] leading-snug text-ink-soft">
+                    <span className="block text-[14px] font-semibold text-ink">{choice.label}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-mute">
                       {choice.hint}
                     </span>
                   </span>
@@ -414,34 +416,34 @@ export function DevReplay() {
             >
               {running ? "Running replay…" : "Run replay"}
             </button>
-            <p role="status" aria-live="polite" className="text-[0.98rem] font-semibold text-ink-soft">
+            <p role="status" aria-live="polite" className="text-[14px] text-body">
               {status}
             </p>
           </div>
           {runError && (
             <p
               role="alert"
-              className="mt-3 rounded-[16px] border border-amber/30 bg-amber-soft/80 p-3.5 text-[0.98rem] font-semibold text-ink"
+              className="mt-3 rounded-[14px] border border-red bg-red-bg p-3.5 text-[14px] font-semibold text-red-text"
             >
               {runError}
             </p>
           )}
         </section>
 
-        <section className="mt-5 overflow-hidden rounded-[24px] border border-line bg-card">
+        <section className="mt-5 overflow-hidden rounded-[14px] border border-line bg-bg">
           <video
             ref={videoRef}
             playsInline
             muted
-            className="aspect-video w-full bg-black object-contain"
+            className="aspect-video w-full bg-bg object-contain"
             aria-label="Replay preview"
           />
         </section>
 
         {report && (
-          <section className="card mt-5 rounded-[24px] p-5 sm:p-6">
-            <p className="text-[1rem] font-medium text-ink-soft">Replay report</p>
-            <h2 className="mt-1.5 text-[1.6rem] font-medium tracking-[-0.03em]">
+          <section className="card mt-5 rounded-[18px] p-5 sm:p-6">
+            <p className="mono-label mono-label-quiet">Replay report</p>
+            <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
               {report.decision
                 ? report.decision.outcome === "pass"
                   ? "Pass"
@@ -451,16 +453,16 @@ export function DevReplay() {
                 : "No decision"}
             </h2>
             {report.decision ? (
-              <p className="mt-2 text-[1.05rem] leading-relaxed text-ink">
+              <p className="mt-2 text-[15px] leading-[1.55] text-ink">
                 {report.decision.correction ? `${report.decision.correction} ` : ""}
                 {report.decision.detail}
               </p>
             ) : (
-              <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              <p className="mt-2 text-[15px] leading-[1.55] text-body">
                 This clip did not produce a step decision.
               </p>
             )}
-            <pre className="mt-4 overflow-x-auto rounded-[16px] border border-line bg-paper/70 p-4 font-mono text-[0.82rem] leading-relaxed text-ink">
+            <pre className="mt-4 overflow-x-auto rounded-[12px] border border-line bg-box p-4 font-mono text-[12px] leading-relaxed text-body">
               {JSON.stringify(report, null, 2)}
             </pre>
           </section>
