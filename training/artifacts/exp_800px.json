@@ -1,0 +1,86 @@
+{
+  "description": "Higher input-size experiment: 3-epoch fine-tune of the clean 640 px checkpoint at 800 px on the same expanded dataset. Not selected for shipping because validation fitness stayed below the 640 px clean model.",
+  "runName": "inhaler_yolo_public_clean_800",
+  "startingCheckpoint": "training/runs/inhaler_yolo_public_clean/weights/best.pt",
+  "trainingSettings": {
+    "imgsz": 800,
+    "batch": 12,
+    "epochs": 3,
+    "patience": 2,
+    "seed": 0,
+    "cpu": true
+  },
+  "validationByEpoch": [
+    {
+      "epoch": 1,
+      "precision": 0.77666,
+      "recall": 0.58505,
+      "map50": 0.62736,
+      "map50_95": 0.43952,
+      "fitness": 0.4583
+    },
+    {
+      "epoch": 2,
+      "precision": 0.80269,
+      "recall": 0.67267,
+      "map50": 0.66436,
+      "map50_95": 0.44151,
+      "fitness": 0.4638
+    },
+    {
+      "epoch": 3,
+      "precision": 0.79641,
+      "recall": 0.62162,
+      "map50": 0.6219,
+      "map50_95": 0.44886,
+      "fitness": 0.4662
+    }
+  ],
+  "validationSelection": {
+    "metric": "Ultralytics detection fitness = 0.1 * mAP@50 + 0.9 * mAP@50-95 (mean over classes)",
+    "bestEpoch800": 3,
+    "bestFitness800": 0.46616,
+    "bestFitnessClean640": 0.49353,
+    "bestEpochClean640": 8,
+    "note": "Validation fitness of the 800 px fine-tune never reached the 640 px clean model (0.466 vs 0.494)."
+  },
+  "testMetricsAtExport": {
+    "precision": 0.5581,
+    "recall": 0.5155,
+    "map50": 0.5059,
+    "map50_95": 0.3813,
+    "testSplit": "test",
+    "testImages": 165,
+    "perClass": {
+      "inhaler_body": {
+        "precision": 0.8251,
+        "recall": 0.8242,
+        "map50": 0.9055,
+        "map50_95": 0.7419
+      },
+      "canister_top": {
+        "precision": 0.2912,
+        "recall": 0.2069,
+        "map50": 0.1064,
+        "map50_95": 0.0207
+      }
+    }
+  },
+  "onnxLatencyAt800": {
+    "model": "/tmp/inhaler-data/clean800/inhaler-detector-800.onnx",
+    "provider": "CPUExecutionProvider",
+    "device": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "inputSize": 800,
+    "warmupRuns": 5,
+    "measuredRuns": 30,
+    "imageCount": 165,
+    "latencyMeanMs": 71.42,
+    "latencyMedianMs": 69.865,
+    "latencyP95Ms": 83.134,
+    "fpsSingleStream": 14.0,
+    "note": "CPU ONNX Runtime numbers. Browser FPS also depends on the client and the worker schedule."
+  },
+  "decision": "not selected; public/models keeps the 640 px model inhaler-yolo11n-cdc-clean-20270101",
+  "note": "Test split was evaluated once at export for this candidate (training/train_yolo.py). Model file SHA-256: 309c9d0548cbdcdaaf888976fe8f3e4085664afc7c53cb385d4715dbe6b15e74."
+}

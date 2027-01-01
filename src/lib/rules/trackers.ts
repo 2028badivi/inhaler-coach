@@ -74,7 +74,9 @@ export class DeviceTracker {
 
     const dt = clamp(t - this.lastUpdateAt, 8, 200);
     const alpha = 1 - Math.exp(-dt / 70);
-    if (!this.body) {
+    const sourceChanged = this.body !== null && observation.source !== this.source;
+    if (!this.body || sourceChanged) {
+      // Do not blend a landmark guide box with a model box; snap to the new source.
       this.body = { ...observation.body };
       this.deviationDeg = observation.deviationDeg;
     } else {
@@ -84,10 +86,12 @@ export class DeviceTracker {
 
     this.source = observation.source;
     if (observation.canister) {
-      if (!this.canister || !this.canisterVisible) {
+      if (!this.canister || !this.canisterVisible || sourceChanged) {
         this.canister = { ...observation.canister };
       } else {
-        this.canister = smoothBox(this.canister, observation.canister, 0.5);
+        // A press lasts only a few frames, so follow the canister more closely than the body.
+        const canisterAlpha = 1 - Math.exp(-dt / 35);
+        this.canister = smoothBox(this.canister, observation.canister, canisterAlpha);
       }
       this.canisterVisible = true;
       this.canisterHidden = false;
@@ -295,13 +299,16 @@ export interface PressOutcome {
  * press would happen, the result becomes "unsure" instead of a failure.
  */
 export class PressTracker {
-  private history: Array<{ t: number; rel: number }> = [];
+  private history: Array<{ t: number; rel: number; bodyH: number }> = [];
   private active: { startAt: number; maxTravel: number } | null = null;
   private events: PressEvent[] = [];
   private totalSamples = 0;
   private bodySamples = 0;
   private canisterSamples = 0;
-  private hiddenSamples = 0;
+  private missingSamples = 0;
+  private lastTravel: number | null = null;
+  private maxTravel = 0;
+  private maxTravelAt: number | null = null;
 
   reset(): void {
     this.history = [];
@@ -310,12 +317,16 @@ export class PressTracker {
     this.totalSamples = 0;
     this.bodySamples = 0;
     this.canisterSamples = 0;
-    this.hiddenSamples = 0;
+    this.missingSamples = 0;
+    this.lastTravel = null;
+    this.maxTravel = 0;
+    this.maxTravelAt = null;
   }
 
   push(t: number, device: TrackedDevice | undefined): void {
     this.totalSamples += 1;
     if (!device) {
+      this.lastTravel = null;
       if (this.active && t - this.active.startAt > 140) {
         this.events.push({
           pressAt: this.active.startAt,
@@ -330,26 +341,38 @@ export class PressTracker {
     this.bodySamples += 1;
 
     if (!device.canister) {
-      if (device.canisterHidden) {
-        this.hiddenSamples += 1;
-        if (this.active) {
-          this.events.push({
-            pressAt: this.active.startAt,
-            travelRatio: this.active.maxTravel,
-            confidence: "unsure",
-          });
-          this.active = null;
-        }
+      // A missing canister box (hidden by a hand, dropped by the detector, or
+      // landmark-only fallback) can hide the press. Never report a clear "none"
+      // when part of the clip had no canister box.
+      this.lastTravel = null;
+      this.missingSamples += 1;
+      if (this.active) {
+        this.events.push({
+          pressAt: this.active.startAt,
+          travelRatio: this.active.maxTravel,
+          confidence: "unsure",
+        });
+        this.active = null;
       }
       return;
     }
 
     this.canisterSamples += 1;
     const bodyH = Math.max(device.body.h, 1e-4);
-    const rel = (boxCenter(device.canister).y - boxCenter(device.body).y) / bodyH;
+    const bodyBottom = device.body.y + device.body.h;
     const recent = this.history.filter((sample) => t - sample.t <= 1100);
+    // Use the body bottom as the fixed anchor. If the detector boxes the whole
+    // device, the top edge drops during a press; the largest recent body height
+    // keeps the travel ratio stable while the box shrinks.
+    const scaleH = Math.max(bodyH, ...recent.map((sample) => sample.bodyH));
+    const rel = (boxCenter(device.canister).y - bodyBottom) / Math.max(scaleH, 1e-4);
     const baseline = Math.min(rel, ...recent.map((sample) => sample.rel));
     const travel = rel - baseline;
+    this.lastTravel = travel;
+    if (travel > this.maxTravel) {
+      this.maxTravel = travel;
+      this.maxTravelAt = t;
+    }
 
     if (!this.active) {
       if (travel >= COACH_CONFIG.press.travelRatio) {
@@ -377,8 +400,13 @@ export class PressTracker {
 
     this.history = [
       ...recent,
-      { t, rel },
+      { t, rel, bodyH },
     ];
+  }
+
+  /** Raw travel signal since the last reset, for offline diagnostics only. */
+  getTravelSignal(): { lastTravel: number | null; maxTravel: number; maxTravelAt: number | null } {
+    return { lastTravel: this.lastTravel, maxTravel: this.maxTravel, maxTravelAt: this.maxTravelAt };
   }
 
   getOutcome(): PressOutcome {
@@ -391,7 +419,7 @@ export class PressTracker {
       this.totalSamples === 0 ||
       this.bodySamples === 0 ||
       this.canisterSamples === 0 ||
-      this.hiddenSamples >= 2;
+      this.missingSamples > 0;
     if (unsure) return { state: "unsure" };
     return { state: "none" };
   }

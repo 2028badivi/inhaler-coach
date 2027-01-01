@@ -8,6 +8,7 @@ import type {
 } from "@mediapipe/tasks-vision";
 import type { Box, DeviceObservation, DetectorBox, FaceInfo, Point, VisionFrame } from "../types";
 import { DetectorClient, type DetectorInfo } from "./detector";
+import { associateDetectorBoxes, canisterDeviationDeg } from "./geometry";
 
 type Delegate = "GPU" | "CPU";
 
@@ -37,16 +38,6 @@ function average(points: Point[]): Point {
 function deviationFromUpright(dx: number, dy: number): number {
   // Image y grows downward. A vector pointing up has dy < 0.
   return (Math.atan2(Math.abs(dx), -dy) * 180) / Math.PI;
-}
-
-function pickBox(boxes: DetectorBox[] | null, label: DetectorBox["label"]): DetectorBox | null {
-  if (!boxes || boxes.length === 0) return null;
-  let best: DetectorBox | null = null;
-  for (const box of boxes) {
-    if (box.label !== label) continue;
-    if (!best || box.score > best.score) best = box;
-  }
-  return best;
 }
 
 function toBox(box: DetectorBox): Box {
@@ -269,21 +260,18 @@ export class VisionAnalyzer {
 
     // Detector boxes (fresh only) take priority. Otherwise use the hand guide.
     const boxes = this.detector.currentBoxes(t);
-    const bodyBox = pickBox(boxes, "inhaler_body");
-    const canisterBox = pickBox(boxes, "canister_top");
+    const { body: bodyBox, canister: canisterBox } = associateDetectorBoxes(boxes, { hands, face });
     let device: DeviceObservation | null = null;
 
     if (bodyBox) {
       const body = toBox(bodyBox);
       if (canisterBox) {
         const canister = toBox(canisterBox);
-        const bc = { x: body.x + body.w / 2, y: body.y + body.h / 2 };
-        const cc = { x: canister.x + canister.w / 2, y: canister.y + canister.h / 2 };
         device = {
           body,
           canister,
           source: "detector",
-          deviationDeg: deviationFromUpright(cc.x - bc.x, cc.y - bc.y),
+          deviationDeg: canisterDeviationDeg(body, canister),
           canisterHidden: false,
         };
       } else {

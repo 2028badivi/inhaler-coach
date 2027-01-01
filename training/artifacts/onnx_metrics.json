@@ -1,0 +1,15 @@
+{
+  "model": "public/models/inhaler-detector.onnx",
+  "provider": "CPUExecutionProvider",
+  "device": "x86_64",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "inputSize": 640,
+  "warmupRuns": 5,
+  "measuredRuns": 30,
+  "imageCount": 165,
+  "latencyMeanMs": 33.996,
+  "latencyMedianMs": 33.812,
+  "latencyP95Ms": 34.948,
+  "fpsSingleStream": 29.42,
+  "note": "CPU ONNX Runtime numbers. Browser FPS also depends on the client and the worker schedule."
+}
