@@ -511,3 +511,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spots: with the copy left-aligned in a 720px column under a centred graphic, the slide felt lopsided on desktop; the 390 view kept the whole block pushed left.
 - (b) Idea (brief §3.1): centre the copy inside the column — `text-align: center` on `.story-copy`, auto margins on `.story-para`, centred ticks/verdict chips and stats.
 - (c) Keep: centred copy column. Checked 1440, 900, 390, 320: no overflow, counter still bottom-right, chips wrap cleanly.
+
+### Round 3
+- (a) Weak spots: the deck had no visible "slide count" cue beyond the `01 / 03` text; the bottom-right corner felt a little bare on desktop.
+- (b) Idea 4 from the menu: three 18×3px bars beside the counter (`.story-foot`, `.story-prog`, active bar in ink), matching the hero's `.hero-prog`, per slide.
+- (c) Keep: the bars read as a slide deck cue and fit in the existing footer row at 1440, 900, 390, 320 with no overflow or overlap.

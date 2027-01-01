@@ -154,6 +154,21 @@ function StageVerdict() {
   );
 }
 
+function SlideFoot({ index }: { index: number }) {
+  return (
+    <div className="story-foot">
+      <div className="story-prog" aria-hidden="true">
+        {[0, 1, 2].map((dot) => (
+          <b key={dot} className={dot === index ? "on" : undefined} />
+        ))}
+      </div>
+      <div className="story-counter" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")} / 03
+      </div>
+    </div>
+  );
+}
+
 export function HomeStory() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const desiredRef = useRef(0);
@@ -312,9 +327,7 @@ export function HomeStory() {
                 ))}
               </ul>
             </div>
-            <div className="story-counter" aria-hidden="true">
-              01 / 03
-            </div>
+            <SlideFoot index={0} />
           </article>
 
           <article className="story-slide" data-scene="1" data-active={shown === 1 ? "true" : undefined}>
@@ -348,9 +361,7 @@ export function HomeStory() {
                 ))}
               </dl>
             </div>
-            <div className="story-counter" aria-hidden="true">
-              02 / 03
-            </div>
+            <SlideFoot index={1} />
           </article>
 
           <article className="story-slide" data-scene="2" data-active={shown === 2 ? "true" : undefined}>
@@ -381,9 +392,7 @@ export function HomeStory() {
                 <Chip tone="neutral">You check this</Chip>
               </div>
             </div>
-            <div className="story-counter" aria-hidden="true">
-              03 / 03
-            </div>
+            <SlideFoot index={2} />
           </article>
 
           <VortexTransition run={run} onMid={handleMid} onDone={handleDone} />

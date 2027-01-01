@@ -639,8 +639,31 @@
     gap: 8px;
   }
 
+  .story-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .story-prog {
+    display: flex;
+    gap: 5px;
+  }
+
+  .story-prog b {
+    display: block;
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .story-prog b.on {
+    background: var(--ink);
+  }
+
   .story-counter {
-    justify-self: end;
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1;
