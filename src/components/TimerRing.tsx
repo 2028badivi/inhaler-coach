@@ -13,9 +13,9 @@ function tick(p: number): { x1: number; y1: number; x2: number; y2: number } {
 }
 
 /**
- * A determinate progress ring. Track is --line; the fill is --ink before the
- * pass mark and --pass from the pass mark (the parent sets `tone`). It only
- * moves when the parent gives it a new value, so no CSS animation runs.
+ * A determinate progress ring. Track is --line; the fill is --teal (good) or
+ * --amber (retry tone). It only moves when the parent gives it a new value, so
+ * no CSS animation runs.
  */
 export function TimerRing({
   progress,
@@ -38,17 +38,22 @@ export function TimerRing({
   className?: string;
 }) {
   const clamped = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
-  const fill = tone === "good" ? "var(--pass)" : "var(--ink)";
+  const fill = tone === "good" ? "var(--teal)" : "var(--amber)";
   const spoken = ariaLabel ?? `${value}${label ? ` ${label}` : ""}`;
   const passTick = tick(PASS_PROGRESS);
   const goalTick = tick(1);
+  const halo = clamped >= PASS_PROGRESS;
   return (
     <div
       role={silent ? undefined : "img"}
       aria-label={silent ? undefined : spoken}
       aria-hidden={silent ? true : undefined}
-      className={`relative shrink-0 ${className}`}
-      style={{ width: size, height: size }}
+      className={`relative shrink-0 rounded-full ${className}`}
+      style={{
+        width: size,
+        height: size,
+        boxShadow: halo ? "0 0 0 6px var(--teal-bg)" : undefined,
+      }}
     >
       <svg viewBox="0 0 120 120" aria-hidden="true" className="h-full w-full -rotate-90">
         <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="var(--line)" strokeWidth="10" />
@@ -70,7 +75,7 @@ export function TimerRing({
           y1={passTick.y1}
           x2={passTick.x2}
           y2={passTick.y2}
-          stroke="var(--muted)"
+          stroke="var(--teal-bright)"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -79,23 +84,20 @@ export function TimerRing({
           y1={goalTick.y1}
           x2={goalTick.x2}
           y2={goalTick.y2}
-          stroke="var(--muted)"
+          stroke="var(--mute)"
           strokeWidth="2"
           strokeLinecap="round"
         />
       </svg>
       <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="whitespace-nowrap font-bold text-ink"
-          style={{ fontSize: Math.round(size * 0.3), lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
+          className="whitespace-nowrap font-mono font-medium text-ink"
+          style={{ fontSize: Math.round(size * 0.28), lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
         >
           {value}
         </span>
         {label && (
-          <span
-            className="mt-1 leading-none text-muted"
-            style={{ fontSize: Math.max(14, Math.round(size * 0.075)) }}
-          >
+          <span className="mt-1.5 font-mono text-[12px] uppercase leading-none tracking-[0.08em] text-mute">
             {label}
           </span>
         )}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "./Brand";
 
-/** One line, 64px tall: brand left, at most one link or control right. Not sticky. */
+/** Sticky 64px dark glass nav: brand left, links and actions right. */
 export function AppHeader({
   right,
   showBrandLink = false,
@@ -30,9 +30,15 @@ export function AppHeader({
   );
 
   return (
-    <header className="mx-auto flex min-h-[64px] w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-1 sm:px-8 md:px-12">
-      {brand}
-      {right ? <div className="flex flex-wrap items-center gap-x-4">{right}</div> : null}
+    <header className="sticky top-0 z-40 border-b border-line bg-[rgba(7,10,10,0.78)] backdrop-blur-[12px]">
+      <div className="mx-auto flex min-h-[64px] w-full max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8 md:px-10">
+        {brand}
+        {right ? (
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 sm:gap-x-5">
+            {right}
+          </div>
+        ) : null}
+      </div>
     </header>
   );
 }

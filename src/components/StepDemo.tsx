@@ -279,12 +279,12 @@ function AfterCareDemo() {
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      <path d="M124 60v18" stroke="var(--card)" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
+      <path d="M124 60v18" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="3" strokeLinecap="round" />
 
       {/* Small bubbles in the water */}
-      <circle cx="136" cy="94" r="2.6" fill="var(--card)" fillOpacity="0.7" />
-      <circle cx="163" cy="100" r="2.1" fill="var(--card)" fillOpacity="0.65" />
-      <circle cx="155" cy="88" r="1.6" fill="var(--card)" fillOpacity="0.6" />
+      <circle cx="136" cy="94" r="2.6" fill="var(--ink)" fillOpacity="0.5" />
+      <circle cx="163" cy="100" r="2.1" fill="var(--ink)" fillOpacity="0.45" />
+      <circle cx="155" cy="88" r="1.6" fill="var(--ink)" fillOpacity="0.4" />
 
       {/* Done mark */}
       <g>

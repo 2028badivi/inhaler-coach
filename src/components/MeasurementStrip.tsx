@@ -1,9 +1,9 @@
 import { COACH_CONFIG } from "../config/coach";
 
 /**
- * Presentational measurement strips (section 6.5). They are hidden from screen
- * readers; the same facts sit in the measured-numbers line of the verdict block.
- * No value is ever invented: when a value is unknown the right label says it.
+ * Presentational measurement strips. They are hidden from screen readers; the
+ * same facts sit in the measured-numbers line of the verdict block. No value is
+ * ever invented: when a value is unknown the right label says it.
  */
 
 function Marker({ leftPct }: { leftPct: number }) {
@@ -13,8 +13,8 @@ function Marker({ leftPct }: { leftPct: number }) {
       className="absolute top-0 flex h-full -translate-x-1/2 flex-col items-center"
       style={{ left: `${leftPct}%` }}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-      <span className="w-0.5 flex-1 bg-ink" />
+      <span className="h-1.5 w-1.5 rounded-full bg-teal-bright" />
+      <span className="w-0.5 flex-1 bg-teal-bright" />
     </span>
   );
 }
@@ -22,15 +22,17 @@ function Marker({ leftPct }: { leftPct: number }) {
 function HeadingRow({ left, right }: { left: string; right: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <span className="text-[16px] font-bold leading-[1.4] text-ink">{left}</span>
-      <span className="text-[16px] leading-[1.4] text-muted">{right}</span>
+      <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
+        {left}
+      </span>
+      <span className="font-mono text-[11px] leading-[1.4] tabular-nums text-ink">{right}</span>
     </div>
   );
 }
 
 function ScaleRow({ items }: { items: { at: number; label: string }[] }) {
   return (
-    <div className="relative mt-1 h-4 text-[14px] leading-[1.4] text-muted">
+    <div className="relative mt-1 h-4 font-mono text-[11px] leading-[1.4] text-mute">
       {items.map((item) => (
         <span
           key={item.label}
@@ -59,20 +61,16 @@ export function ShakeStrip({ changes, waiting }: { changes: number; waiting: boo
         left="Up-and-down changes"
         right={waiting ? "Waiting for the camera" : "4 in 5 seconds"}
       />
-      <div className="relative mt-2 h-3 w-full overflow-hidden rounded-md border border-line-strong bg-line">
+      <div className="relative mt-2 h-3 w-full overflow-hidden rounded-[6px] border border-line2 bg-box">
+        <div className={`absolute inset-0 ${passed ? "bg-teal-bg" : "bg-amber-bg"}`} />
         <div
-          className={`absolute inset-0 ${passed ? "bg-pass-soft" : "bg-retry-soft"}`}
-        />
-        <div
-          className={`absolute inset-y-0 left-0 transition-[width] duration-[180ms] ease-out ${
-            passed ? "bg-pass" : "bg-ink"
-          }`}
+          className="absolute inset-y-0 left-0 bg-teal transition-[width] duration-[180ms] ease-out"
           style={{ width: `${waiting ? 0 : fillPct}%` }}
         />
         {[25, 50, 75, 100].map((at) => (
           <span
             key={at}
-            className="absolute inset-y-0 w-px bg-line-strong"
+            className="absolute inset-y-0 w-px bg-line2"
             style={{ left: `calc(${at}% - 1px)` }}
           />
         ))}
@@ -100,10 +98,10 @@ export function PositionStrip({ valueSec, waiting }: { valueSec: number; waiting
         left="At your lips"
         right={waiting ? "Waiting for the camera" : "0.5 seconds"}
       />
-      <div className="relative mt-2 h-3 w-full rounded-md bg-line">
+      <div className="relative mt-2 h-3 w-full rounded-[6px] border border-line2 bg-box">
         <div
-          className={`absolute inset-y-0 rounded-md border border-line-strong ${
-            waiting ? "bg-card" : inBand ? "bg-pass-soft" : "bg-retry-soft"
+          className={`absolute inset-y-0 rounded-[6px] ${
+            waiting ? "bg-box" : inBand ? "bg-teal-bg" : "bg-amber-bg"
           }`}
           style={{ left: `${(bandStart / max) * 100}%`, width: `${((max - bandStart) / max) * 100}%` }}
         />
@@ -170,36 +168,40 @@ export function PressBreatheStrip({
         right={waiting ? "Waiting for the microphone" : "Within 0.5 seconds"}
       />
       <div className="mt-2 grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-2 gap-y-2">
-        <span className="text-[16px] leading-[1.4] text-body">Breath</span>
-        <div className="relative h-3 w-full rounded-md bg-line">
+        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
+          Breath
+        </span>
+        <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
           <div
-            className={`absolute inset-y-0 rounded-md border border-line-strong ${
-              waiting ? "bg-card" : breathPassed ? "bg-pass-soft" : "bg-retry-soft"
+            className={`absolute inset-y-0 rounded-[6px] ${
+              waiting ? "bg-box" : breathPassed ? "bg-teal-bg" : "bg-amber-bg"
             }`}
             style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
           />
           {hasBreath && (
             <div
-              className={`absolute inset-y-0 left-0 rounded-md transition-[width] duration-[110ms] ease-linear ${
-                breathPassed ? "bg-pass" : "bg-ink"
+              className={`absolute inset-y-0 rounded-[6px] transition-[width] duration-[110ms] ease-linear ${
+                breathPassed ? "bg-teal" : "bg-amber"
               }`}
               style={{ left: `${breathLeft}%`, width: `${breathWidth}%` }}
             />
           )}
         </div>
 
-        <span className="text-[16px] leading-[1.4] text-body">Press</span>
+        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
+          Press
+        </span>
         {pressNotChecked ? (
-          <span className="text-[16px] leading-[1.4] text-muted">Not checked</span>
+          <span className="font-mono text-[12px] leading-[1.4] text-mute">Not checked</span>
         ) : (
-          <div className="relative h-3 w-full rounded-md bg-line">
+          <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
             <div
-              className="absolute inset-y-0 rounded-md border border-line-strong bg-card"
+              className="absolute inset-y-0 rounded-[6px] border border-line2 bg-box"
               style={{ left: `${pct(-tolerance)}%`, width: `${pct(tolerance) - pct(-tolerance)}%` }}
             />
             {pressMarkerPct !== null && (
               <span
-                className="absolute top-1/2 h-2.5 w-2 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-ink"
+                className="absolute top-1/2 h-2.5 w-2 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-teal-bright"
                 style={{ left: `${pressMarkerPct}%` }}
               />
             )}

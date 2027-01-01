@@ -256,3 +256,18 @@ User feedback: the light pass looked like plain white pages. Changes:
 - `src/components/Chip.tsx`: mono 12px, 6px radius, tones neutral, you-checked, teal, amber, red; temporary pass/retry/error aliases until Pass 6.
 - Grep: no old hex or font names left in `src/` except two canvas fallback hex values in `CameraStage.tsx` (fixed in Pass 2).
 - Gate: typecheck, lint, build pass. Commit `Set the dark teal palette, Geist fonts, and rectangle buttons`.
+
+## Dark re-skin — Pass 2 (shared parts)
+
+- `Header.tsx`: sticky 64px dark glass bar (`rgba(7,10,10,.78)`, 12px blur, 1px `--line` bottom), 1200px frame, brand left, links/actions right.
+- `Brand.tsx`: 15px 600 ink wordmark; small inhaler glyph in teal with one red canister stroke.
+- `Footer.tsx`: 1200px, hairline top, mono 12px `--mute` line.
+- `SafetyNotice.tsx`: surface card, 14px radius, 16px 600 title and 16px body, emergency sentence in `--red-text` 600. `SAFETY_TEXT` export unchanged.
+- `VerdictBlock.tsx`: 14px surface card, 4px left stripe (pass teal, retry amber, unchecked/you-checked/idle line2), word 26–32px 600, fix 18px 600, detail 14px mono `--mute`; idle has no min-height.
+- `TimerRing.tsx`: `--line` track, `--teal`/`--amber` fill, mono 500 `--ink` value (tabular), mono 12px uppercase label, teal-bright pass tick, mute goal tick, teal halo from pass progress.
+- `StepRail.tsx`: single row, mono `01`–`06`, active ink name with 2px teal underline, done teal number + dot, failed red-text number, upcoming faint; `aria-current="step"` kept.
+- `MeasurementStrip.tsx` and `TimelineStrip.tsx`: `--box` tracks with `--line2` borders, `--teal` fill, `--amber` retry bands, mono labels/values, same text.
+- `StepDemo.tsx` + `illustration.ts`: dark palette (teal inhaler body `#1F8578`/`--teal`, `#C9B79C` skin, `--amber` warning, dark card glass), no white fills except low-opacity ink highlights.
+- `CameraStage.tsx`: canvas reads `--teal`, `--amber`, `--line2`, `--surface`, `--ink`; fallbacks updated to the dark values. No drawing logic changed.
+- New: `Reveal.tsx` (IntersectionObserver fade/lift for Home only, off with reduced motion and without JS) and `Viewfinder.tsx` (teal corner brackets, camera-off framing guide).
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin the shared components to the dark teal theme`.

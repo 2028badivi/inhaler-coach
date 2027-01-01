@@ -1,19 +1,21 @@
-export type VerdictTone = "pass" | "retry" | "unchecked" | "you-checked" | "idle";
+export type VerdictTone = "pass" | "retry" | "unchecked" | "you-checked" | "idle" | "error";
 
 const STRIPE: Record<VerdictTone, string> = {
-  pass: "border-l-pass",
-  retry: "border-l-retry",
-  unchecked: "border-l-line-strong",
-  "you-checked": "border-l-line-strong",
-  idle: "border-l-line-strong",
+  pass: "border-l-teal",
+  retry: "border-l-amber",
+  unchecked: "border-l-line2",
+  "you-checked": "border-l-line2",
+  idle: "border-l-line2",
+  error: "border-l-line2",
 };
 
 const WORD_COLOR: Record<VerdictTone, string> = {
-  pass: "text-pass",
-  retry: "text-retry",
+  pass: "text-teal",
+  retry: "text-amber-text",
   unchecked: "text-ink",
   "you-checked": "text-ink",
   idle: "text-ink",
+  error: "text-ink",
 };
 
 /**
@@ -38,25 +40,25 @@ export function VerdictBlock({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-l-4 border-line bg-card p-5 shadow-card sm:p-6 ${word ? "min-h-[176px]" : ""} ${STRIPE[tone]} ${className}`}
+      className={`rounded-[14px] border border-l-4 border-line bg-surface p-5 sm:p-6 ${STRIPE[tone]} ${className}`}
     >
       <div role="status" aria-live="polite" aria-atomic="true">
         {word ? (
           <>
             <p
-              className={`text-[clamp(28px,4vw,36px)] font-bold leading-[1.1] ${WORD_COLOR[tone]}`}
+              className={`text-[clamp(26px,4vw,32px)] font-semibold leading-[1.1] tracking-[-0.02em] ${WORD_COLOR[tone]}`}
             >
               {word}
             </p>
             {fix ? (
-              <p className="mt-2 text-[20px] font-bold leading-[1.4] text-ink">{fix}</p>
+              <p className="mt-2 text-[18px] font-semibold leading-[1.4] text-ink">{fix}</p>
             ) : null}
           </>
         ) : (
-          <p className="text-[20px] leading-[1.5] text-muted">{waiting ?? "Waiting for the check."}</p>
+          <p className="text-[15px] leading-[1.5] text-mute">{waiting ?? "Waiting for the check."}</p>
         )}
         {detail ? (
-          <p className="mt-3 border-t border-line pt-3 text-[16px] leading-[1.4] tabular-nums text-muted">
+          <p className="mt-3 border-t border-line pt-3 font-mono text-[14px] leading-[1.4] tabular-nums text-mute">
             {detail}
           </p>
         ) : null}
