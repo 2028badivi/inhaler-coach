@@ -3,16 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Chip } from "./Chip";
 import { RevealHeading } from "./RevealHeading";
+import { DissolveTransition, type DissolveRun } from "./DissolveTransition";
 
 const MONO = 'var(--font-mono), "Geist Mono", monospace';
 const SANS = 'var(--font-sans), "Geist", sans-serif';
-
-export interface DissolveRun {
-  id: number;
-  from: number;
-  to: number;
-  duration: number;
-}
 
 const CAMERA_CHECKS = ["Shake", "Mouthpiece at your lips", "A breath while you press", "Hold time"];
 
@@ -177,6 +171,7 @@ function SlideFoot({ index }: { index: number }) {
 
 export function HomeStory() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const desiredRef = useRef(0);
   const shownRef = useRef(0);
   const runningRef = useRef(false);
@@ -246,17 +241,6 @@ export function HomeStory() {
     }
   }, []);
 
-  // Without the dust canvas the fade still swaps and finishes on time.
-  useEffect(() => {
-    if (!run) return;
-    const mid = window.setTimeout(() => handleMid(run.to), Math.round(run.duration * 0.47));
-    const done = window.setTimeout(() => handleDone(), run.duration);
-    return () => {
-      window.clearTimeout(mid);
-      window.clearTimeout(done);
-    };
-  }, [run, handleMid, handleDone]);
-
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -317,7 +301,7 @@ export function HomeStory() {
   return (
     <div ref={rootRef} className="home-story" aria-label="How a try works">
       <div className="story-pin">
-        <div className="story-card" data-dissolve={run ? "true" : undefined}>
+        <div ref={cardRef} className="story-card" data-dissolve={run ? "true" : undefined}>
           <article
             className="story-slide"
             data-scene="0"
@@ -433,6 +417,8 @@ export function HomeStory() {
             </div>
             <SlideFoot index={2} />
           </article>
+
+          <DissolveTransition run={run} cardRef={cardRef} onMid={handleMid} onDone={handleDone} />
         </div>
       </div>
     </div>
