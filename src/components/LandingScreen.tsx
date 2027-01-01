@@ -5,10 +5,11 @@ import { STEPS } from "../content/steps";
 import { Button } from "./Button";
 import { AppFooter } from "./Footer";
 import { AppHeader } from "./Header";
+import { HomeCta } from "./HomeCta";
 import { HomeHero } from "./HomeHero";
 import { HomeStory } from "./HomeStory";
-import { RevealHeading } from "./RevealHeading";
 import { Reveal } from "./Reveal";
+import { RevealHeading } from "./RevealHeading";
 import { SafetyNotice } from "./SafetyNotice";
 
 const CAMERA_CHECKS = [
@@ -31,6 +32,62 @@ const FACTS = [
   { value: "0", label: "Uploads", note: "Nothing is uploaded or saved." },
 ];
 
+function StepGlyph({ index }: { index: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5 text-teal"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {index === 0 ? (
+        <>
+          <rect x="9" y="3" width="6" height="8" rx="1.5" />
+          <path d="M8 11h8v5H8zM9.5 16h5v5h-5z" />
+          <path d="M4.5 8v4M19.5 8v4" />
+        </>
+      ) : null}
+      {index === 1 ? (
+        <>
+          <path d="M3 12h4M9 8c2 1.4 2 6.6 0 8M13 5.5c3.4 2.4 3.4 10.6 0 13M17 8.5c1.6 1.4 1.6 5.6 0 7" />
+        </>
+      ) : null}
+      {index === 2 ? (
+        <>
+          <circle cx="12" cy="7" r="3" />
+          <path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+          <path d="M18 8h3" />
+        </>
+      ) : null}
+      {index === 3 ? (
+        <>
+          <path d="M12 4v6" />
+          <path d="M7 10h10v4H7z" />
+          <path d="M4 17c2.7 2.7 13.3 2.7 16 0" />
+        </>
+      ) : null}
+      {index === 4 ? (
+        <>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 8v4l3 2" />
+        </>
+      ) : null}
+      {index === 5 ? (
+        <>
+          <path d="M6 4h12l-2 7H8L6 4Z" />
+          <path d="M10 11v3a3 3 0 0 0 6 0v-1" />
+          <path d="M8 20h8" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
 function RuledList({
   title,
   items,
@@ -42,14 +99,14 @@ function RuledList({
 }) {
   return (
     <div className="overflow-hidden rounded-[14px] border border-line">
-      <div className="bg-box px-3.5 py-2.5 font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
+      <div className="bg-box px-4 py-2.5 font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
         {title}
       </div>
       <ul>
         {items.map((item) => (
           <li
             key={item}
-            className="flex items-baseline gap-3 border-t border-line bg-surface px-3.5 py-3 text-[16px] leading-[1.5] text-body"
+            className="flex items-baseline gap-3 border-t border-line bg-surface px-4 py-3 text-[16px] leading-[1.5] text-body"
           >
             <span
               aria-hidden="true"
@@ -121,42 +178,7 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
       <HomeHero onStart={onStart} />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-4 sm:px-8 md:px-10">
-        <section className="pt-6 sm:pt-8">
-          <div className="mt-6 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3">
-            {FACTS.map((fact, index) => (
-              <div key={fact.label} className="bg-surface px-5 py-5">
-                <p
-                  className={`font-mono text-[clamp(34px,4vw,54px)] font-medium leading-none tracking-[-0.03em] tabular-nums ${
-                    index === 2 ? "text-teal" : "text-ink"
-                  }`}
-                >
-                  {fact.value}
-                </p>
-                <p className="mono-label mono-label-quiet mt-3">{fact.label}</p>
-                <p className="mt-1 text-[13px] leading-[1.5] text-mute">{fact.note}</p>
-              </div>
-            ))}
-          </div>
-
-          <ol
-            aria-label="The six steps"
-            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line py-4 font-mono text-[12px] leading-[1.4]"
-          >
-            {STEPS.map((step, index) => (
-              <li key={step.id} className="flex items-center gap-2">
-                <span className="tabular-nums text-teal">{String(index + 1).padStart(2, "0")}</span>
-                <span className="text-body">{step.railName}</span>
-                {index < STEPS.length - 1 ? (
-                  <span aria-hidden="true" className="text-faint">
-                    —
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="border-t border-line py-16 lg:py-24">
+        <section className="py-16 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <RevealHeading
@@ -195,28 +217,74 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
           <HomeStory />
         </section>
 
-        <Reveal className="py-12 lg:py-20">
+        <Reveal className="border-t border-line py-16 lg:py-24">
           <section id="what-it-checks" className="scroll-mt-24">
-            <p className="mono-label">01 — What it checks</p>
-            <h2 className="mt-3 text-[clamp(30px,4.4vw,54px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
+            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
+              <span className="text-teal">01</span> — What it checks
+            </p>
+            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
               What it checks
             </h2>
+            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+              Four camera checks, and four limits you check yourself.
+            </p>
             <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
               <RuledList title="The camera checks" items={CAMERA_CHECKS} marker="check" />
               <RuledList title="It cannot check" items={LIMITS} marker="dash" />
             </div>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3">
+              {FACTS.map((fact, index) => (
+                <div key={fact.label} className="bg-surface px-5 py-5">
+                  <p
+                    className={`font-mono text-[clamp(34px,4vw,54px)] font-medium leading-none tracking-[-0.03em] tabular-nums ${
+                      index === 2 ? "text-teal" : "text-ink"
+                    }`}
+                  >
+                    {fact.value}
+                  </p>
+                  <p className="mt-3 font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-[1.5] text-mute">{fact.note}</p>
+                </div>
+              ))}
+            </div>
           </section>
         </Reveal>
 
-        <Reveal className="border-t border-line py-12 lg:py-20">
-          <section>
-            <p className="mono-label">02 — How a try works</p>
-            <h2 className="mt-3 text-[clamp(30px,4.4vw,54px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-              How a try works
+        <Reveal className="border-t border-line py-16 lg:py-24">
+          <section id="one-try" className="scroll-mt-24">
+            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
+              <span className="text-teal">02</span> — One try, step by step
+            </p>
+            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
+              One try, step by step
             </h2>
-            <p className="mt-4 max-w-[36rem] text-[16px] leading-[1.55] text-body sm:text-[17px]">
+            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
               Do the step, then tap I did it.
             </p>
+
+            <ol className="mt-8 overflow-hidden rounded-[14px] border border-line">
+              {STEPS.map((step, index) => (
+                <li
+                  key={step.id}
+                  className="flex items-start gap-4 border-t border-line bg-surface px-4 py-4 first:border-t-0 sm:px-5"
+                >
+                  <span className="mt-0.5 font-mono text-[12px] leading-[1.6] tabular-nums text-teal">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[18px] font-medium leading-[1.35] tracking-[-0.01em] text-ink">
+                      {step.name}
+                    </p>
+                    <p className="mt-1 text-[15px] leading-[1.55] text-body">{step.summary}</p>
+                  </div>
+                  <span className="mt-0.5 shrink-0">
+                    <StepGlyph index={index} />
+                  </span>
+                </li>
+              ))}
+            </ol>
 
             <details className="group mt-8 rounded-[14px] border border-line bg-surface">
               <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
@@ -230,20 +298,13 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
               </summary>
               <ol className="border-t border-line px-5">
                 {STEPS.map((step) => (
-                  <li
-                    key={step.id}
-                    className="flex gap-4 border-b border-line py-4 last:border-b-0"
-                  >
+                  <li key={step.id} className="flex gap-4 border-b border-line py-4 last:border-b-0">
                     <span className="mt-0.5 font-mono text-[12px] tabular-nums leading-[1.6] text-teal">
                       {String(step.id + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[16px] font-semibold leading-[1.4] text-ink">
-                        {step.name}
-                      </p>
-                      <p className="mt-1 text-[15px] leading-[1.55] text-body">
-                        {step.checkSummary}
-                      </p>
+                      <p className="text-[16px] font-semibold leading-[1.4] text-ink">{step.name}</p>
+                      <p className="mt-1 text-[15px] leading-[1.55] text-body">{step.checkSummary}</p>
                       {step.cannotCheck ? (
                         <p className="mt-1 text-[14px] leading-[1.5] text-mute">
                           Not checked: {step.cannotCheck}
@@ -257,11 +318,40 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
           </section>
         </Reveal>
 
-        <Reveal className="border-t border-line py-12 lg:py-20">
+        <Reveal className="border-t border-line py-16 lg:py-24">
+          <section id="limits" className="scroll-mt-24">
+            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
+              <span className="text-teal">03</span> — What it cannot check
+            </p>
+            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
+              What it cannot check
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+              These limits stay the same on every try.
+            </p>
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2">
+              {LIMITS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-baseline gap-3 bg-box px-5 py-4 text-[16px] leading-[1.5] text-body"
+                >
+                  <span aria-hidden="true" className="shrink-0 font-mono text-[13px] text-mute">
+                    –
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+
+        <Reveal className="border-t border-line py-16 lg:py-24">
           <section id="safety" className="scroll-mt-24">
-            <p className="mono-label">03 — Limits and safety</p>
-            <h2 className="mt-3 text-[clamp(30px,4.4vw,54px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-              Limits and safety
+            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
+              <span className="text-teal">04</span> — Safety
+            </p>
+            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
+              Safety notice
             </h2>
             <div className="mt-8 max-w-[760px]">
               <SafetyNotice />
@@ -269,6 +359,8 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
           </section>
         </Reveal>
       </main>
+
+      <HomeCta onStart={onStart} />
 
       <AppFooter />
     </div>
