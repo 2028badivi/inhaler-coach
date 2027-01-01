@@ -33,7 +33,8 @@
 @theme inline {
   --font-sans: var(--font-geist), "Geist", system-ui, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-serif: var(--font-stix), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-stix: var(--font-stix), "STIX Two Text", Georgia, "Times New Roman", serif;
 
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
@@ -258,6 +259,17 @@
 
   .font-display {
     font-family: var(--font-sans);
+  }
+
+  /* Signature accent: Instrument Serif italic at the same optical size as the heading. */
+  .display-em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.04em;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--teal-bright);
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, STIX_Two_Text } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
@@ -13,6 +13,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -45,7 +53,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-bg">
-      <body className={`${geist.variable} ${geistMono.variable} ${stix.variable} font-sans`}>
+      <body
+        className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${stix.variable} font-sans`}
+      >
         {children}
       </body>
     </html>
