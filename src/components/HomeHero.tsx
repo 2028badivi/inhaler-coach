@@ -312,6 +312,11 @@ export function HomeHero({ onStart }: { onStart: () => void }) {
               <b key={index} className={index <= stage ? "on" : undefined} />
             ))}
           </div>
+
+          <div className={`hero-cue${stage > 0 ? " off" : ""}`} aria-hidden="true">
+            <span>Scroll</span>
+            <i />
+          </div>
         </div>
       </div>
     </section>

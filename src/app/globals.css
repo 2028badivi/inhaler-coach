@@ -460,6 +460,37 @@
     background: var(--ink);
   }
 
+  .hero-cue {
+    position: absolute;
+    z-index: 3;
+    right: 32px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero-cue i {
+    display: block;
+    width: 1px;
+    height: 22px;
+    background: var(--line2);
+  }
+
+  .hero-cue.off {
+    opacity: 0;
+  }
+
   /* Pin-and-swap story (AfterShock .story). */
   .home-story {
     display: grid;
@@ -587,6 +618,10 @@
       display: none;
     }
 
+    .hero-cue {
+      display: none;
+    }
+
     .hero-grid {
       -webkit-mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
       mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
@@ -687,6 +722,10 @@
 
     .hero-bub-text {
       transition: none !important;
+    }
+
+    .hero-cue {
+      display: none;
     }
   }
 }

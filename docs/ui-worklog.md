@@ -399,3 +399,10 @@ Will NOT copy: San Francisco street canvas and photo frames, earthquake content,
 (b) New idea: hairline plate frame with a mono `INHALER COACH / 01` corner label on the hero card (idea 6), a masked dotted grid at 5% ink inside the hero card (idea 9), and the verdict chip tick drawing on when scene 3 is active (idea 10).
 (c) Kept: the Geist + Instrument Serif heading mix, the char reveal, the sticky story stage on mobile.
 Fixes: moved `CANISTER` outside the ring with a leader line; mobile hero scale `w*0.58` and centre `0.70h`; story frame `max-width: 520px`; CTA line to `clamp(44px,8vw,110px)`. Checked at 900/1100/1280/1440 and 390; no overflow. Commit `Home taste round 1: plate frame, dotted grid, and verdict tick`.
+
+### Home taste round 2
+
+(a) Still cheap: (1) the big `4` and `CHECKS` label in the camera stage collided with the shoulder outline; (2) the hero had no cue that it is a scroll scene at rest; (3) the desktop hero scene read static until the first scroll.
+(b) New idea: a small mono `SCROLL` cue with a 1px vertical line in the hero card bottom-right, fading out as soon as stage 2 starts (idea 3); it is hidden on phones and under reduced motion.
+(c) Kept: the plate frame and bottom-left `INHALER COACH / 01`, the dotted grid, and the sticky mobile story stage.
+Fixes: stacked `4` above `CHECKS` at the bottom-left of the camera stage. Verified `SCROLL` cue opacity 1 at the start and 0 in stage 2. Commit `Home taste round 2: scroll cue and camera stage numeral`.

@@ -31,10 +31,10 @@ function StageCamera() {
       <text x="86" y="112" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.08em">
         CAMERA CHECKS
       </text>
-      <text x="86" y="344" fill="var(--ink)" fontFamily={MONO} fontSize="48" fontWeight="500">
+      <text x="86" y="340" fill="var(--ink)" fontFamily={MONO} fontSize="48" fontWeight="500">
         4
       </text>
-      <text x="122" y="344" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
+      <text x="86" y="358" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
         CHECKS
       </text>
     </svg>
