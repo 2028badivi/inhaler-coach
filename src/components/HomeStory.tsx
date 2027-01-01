@@ -71,9 +71,9 @@ function StageTimer() {
       <line x1="230" y1="98" x2="230" y2="112" stroke="var(--teal-bright)" strokeWidth="2.5" />
       {/* Breath arcs */}
       <g fill="none" stroke="var(--teal-bright)" strokeWidth="2" strokeLinecap="round">
-        <path d="M256 218c22-14 44-14 64-2" />
-        <path d="M258 232c20-4 38 0 52 10" />
-        <path d="M254 246c14 4 26 10 34 20" />
+        <path d="M274 218c22-14 42-14 60-2" />
+        <path d="M276 232c18-4 34 0 46 10" />
+        <path d="M272 246c13 4 24 10 31 20" />
       </g>
       <text x="230" y="236" textAnchor="middle" fill="var(--ink)" fontFamily={MONO} fontSize="32" fontWeight="500">
         3.0

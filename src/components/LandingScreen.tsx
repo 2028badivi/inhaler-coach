@@ -196,20 +196,29 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
                 Do the step, then tap I did it.
               </p>
             </div>
-            <ol
-              aria-label="The six steps"
-              className="step-strip grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3 lg:grid-cols-2"
-            >
-              {STEPS.map((step, index) => (
-                <li
-                  key={step.id}
-                  className="flex items-center gap-3 bg-surface px-4 py-3.5 font-mono text-[12px] leading-[1.4]"
-                >
-                  <span className="tabular-nums text-teal">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="text-ink">{step.railName}</span>
-                </li>
-              ))}
-            </ol>
+            <div>
+              <ol
+                aria-label="The six steps"
+                className="step-strip grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3 lg:grid-cols-2"
+              >
+                {STEPS.map((step, index) => (
+                  <li
+                    key={step.id}
+                    className="flex items-center gap-3 bg-surface px-4 py-3.5 font-mono text-[12px] leading-[1.4]"
+                  >
+                    <span className="tabular-nums text-teal">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-ink">{step.railName}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="step-ruler" aria-hidden="true">
+                {Array.from({ length: 25 }).map((_, index) => (
+                  <span key={index} className={index % 4 === 0 ? "major" : undefined} />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

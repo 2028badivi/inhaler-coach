@@ -566,6 +566,25 @@
     }
   }
 
+  .step-ruler {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .step-ruler span {
+    display: block;
+    width: 1px;
+    height: 4px;
+    background: var(--line);
+  }
+
+  .step-ruler span.major {
+    height: 9px;
+    background: var(--line2);
+  }
+
   @media (max-width: 767px) {
     .hero-pano {
       height: 300vh;

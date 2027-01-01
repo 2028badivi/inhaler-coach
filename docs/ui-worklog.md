@@ -406,3 +406,10 @@ Fixes: moved `CANISTER` outside the ring with a leader line; mobile hero scale `
 (b) New idea: a small mono `SCROLL` cue with a 1px vertical line in the hero card bottom-right, fading out as soon as stage 2 starts (idea 3); it is hidden on phones and under reduced motion.
 (c) Kept: the plate frame and bottom-left `INHALER COACH / 01`, the dotted grid, and the sticky mobile story stage.
 Fixes: stacked `4` above `CHECKS` at the bottom-left of the camera stage. Verified `SCROLL` cue opacity 1 at the start and 0 in stage 2. Commit `Home taste round 2: scroll cue and camera stage numeral`.
+
+### Home taste round 3
+
+(a) Still cheap: (1) on 390 the hero labels (`CANISTER`, `MOUTHPIECE`, `PRESS & BREATHE`) collided with the dotted ring ticks; (2) the breath arcs in the story timer graphic touched the `3.0` numeral; (3) the six-step strip read as a plain card grid.
+(b) New idea: a ruler row of 25 ticks (every fourth tick taller) under the six-step strip (idea 8).
+(c) Kept: the hero plate frame, the dotted grid, the reveal headings and the sticky mobile stage.
+Fixes: on phones the hero hides the two leader labels and tucks the stage label inside the ring; desktop keeps the labels. Moved the story breath arcs 16 units right. Commit `Home taste round 3: mobile hero labels and the step ruler`.

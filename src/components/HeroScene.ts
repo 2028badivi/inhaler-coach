@@ -337,11 +337,12 @@ function drawLabels(
   stage: number,
   local: number,
   labelsAlpha: number,
+  mobile: boolean,
 ) {
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
 
-  if (labelsAlpha > 0) {
+  if (labelsAlpha > 0 && !mobile) {
     ctx.globalAlpha = labelsAlpha;
     ctx.fillStyle = C.mute;
     ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
@@ -368,8 +369,8 @@ function drawLabels(
   if (stage === 1) {
     ctx.fillStyle = C.tealBright;
     ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
-    const lx = x - 128 * k;
-    const ly = y - 70 * k;
+    const lx = x - (mobile ? 84 : 128) * k;
+    const ly = y - (mobile ? 84 : 70) * k;
     ctx.fillText("SHAKE", lx, ly);
     ctx.fillStyle = C.mute;
     const seconds = (clamp01(local) * 5).toFixed(1);
@@ -384,8 +385,8 @@ function drawLabels(
   if (stage === 3) {
     ctx.fillStyle = C.tealBright;
     ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
-    const lx = x - 128 * k;
-    const ly = y - 70 * k;
+    const lx = x - (mobile ? 84 : 128) * k;
+    const ly = y - (mobile ? 84 : 70) * k;
     ctx.fillText("PRESS &", lx, ly);
     ctx.fillText("BREATHE", lx, ly + 16 * k);
   }
@@ -439,23 +440,23 @@ export function drawHeroScene(
     riseY = (1 - easeOut(local)) * 24;
     capReveal = easeOut(clamp01(local / 0.7));
     labelsAlpha = easeOut(clamp01((local - 0.35) / 0.5)) * 0.9;
-    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha);
+    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha, mobile);
   } else if (stage === 1) {
     shakeX = Math.sin((time / 1000) * Math.PI * 2 * 9) * 3;
     labelsAlpha = 0.9;
     drawShakeArcs(ctx, cx + shakeX, cy + riseY, k, time, easeOut(clamp01(local / 0.2)));
-    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha);
+    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha, mobile);
   } else if (stage === 2) {
     mouthOpen = easeOut(clamp01(local / 0.3));
     labelsAlpha = 0.9;
     drawBreathOut(ctx, cx, cy, k, local, time, easeOut(clamp01(local / 0.25)));
-    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha);
+    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha, mobile);
   } else {
     canOffset = easeOut(clamp01(local / 0.25)) * 7;
     mouthOpen = 1;
     labelsAlpha = 0.9;
     drawPuff(ctx, cx, cy, k, local, easeOut(clamp01(local / 0.2)));
-    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha);
+    drawLabels(ctx, cx, cy, k, stage, local, labelsAlpha, mobile);
   }
 
   const ox = cx + shakeX;
