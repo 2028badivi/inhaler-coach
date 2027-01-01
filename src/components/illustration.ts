@@ -1,22 +1,22 @@
-/** Shared palette for the flat SVG step drawings and the camera guide. */
+/** Shared palette for the flat SVG step drawings. Values come from the CSS tokens. */
 export const ILLUSTRATION_COLORS = {
-  ink: "#ecefec",
-  soft: "#aeb6b0",
-  green: "#86cb8f",
-  greenDeep: "#5f9e6e",
-  mint: "#18241c",
-  amber: "#dda85a",
-  amberSoft: "#241c12",
-  canister: "#b9c2bc",
-  canisterTop: "#ecefec",
-  skin: "#c9b6a4",
-  shirt: "#1c2a22",
-  good: "#8ed095",
-  goodSoft: "#16241a",
-  paper: "#0d100f",
-  line: "#242a27",
-  lineStrong: "#343c38",
-  water: "#5d8f6d",
+  ink: "var(--ink)",
+  soft: "var(--muted)",
+  green: "var(--pass)",
+  greenDeep: "var(--pass)",
+  mint: "var(--pass-soft)",
+  amber: "var(--retry)",
+  amberSoft: "var(--retry-soft)",
+  canister: "var(--line-strong)",
+  canisterTop: "var(--card)",
+  skin: "var(--retry-soft)",
+  shirt: "var(--line-strong)",
+  good: "var(--pass)",
+  goodSoft: "var(--pass-soft)",
+  paper: "var(--card)",
+  line: "var(--line)",
+  lineStrong: "var(--line-strong)",
+  water: "var(--pass)",
 } as const;
 
-export const ILLUSTRATION_FONT = "var(--font-geist), system-ui, sans-serif";
+export const ILLUSTRATION_FONT = "var(--font-sans)";

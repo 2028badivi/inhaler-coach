@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 
 type Variant = "primary" | "secondary" | "text";
 type Size = "md" | "lg";
@@ -25,14 +25,17 @@ export function Button({
   className = "",
   children,
   type = "button",
+  ref,
   ...props
 }: {
   variant?: Variant;
   size?: Size;
   children: ReactNode;
+  ref?: Ref<HTMLButtonElement>;
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
+      ref={ref}
       type={type}
       className={`${BASE} ${SIZES[size]} ${VARIANTS[variant]} ${className}`}
       {...props}

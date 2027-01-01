@@ -171,10 +171,10 @@ function PressBreatheDemo({ compact = false }: { compact?: boolean }) {
 
       {!compact && (
         <>
-          <text x="57" y="140" textAnchor="middle" fontFamily={FONT} fontSize="14" fontWeight="500" fill={C.amber}>
+          <text x="57" y="140" textAnchor="middle" fontFamily={FONT} fontSize="14" fontWeight="400" fill={C.amber}>
             Press
           </text>
-          <text x="276" y="54" textAnchor="end" fontFamily={FONT} fontSize="14" fontWeight="500" fill={C.green}>
+          <text x="276" y="54" textAnchor="end" fontFamily={FONT} fontSize="14" fontWeight="400" fill={C.green}>
             Breathe in for 3 s
           </text>
 
@@ -236,8 +236,7 @@ function HoldDemo({ compact = false }: { compact?: boolean }) {
             textAnchor="middle"
             fontFamily={FONT}
             fontSize="30"
-            fontWeight="600"
-            letterSpacing="-0.04em"
+            fontWeight="700"
             fill={C.ink}
           >
             10 s
@@ -280,12 +279,12 @@ function AfterCareDemo() {
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      <path d="M124 60v18" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
+      <path d="M124 60v18" stroke="var(--card)" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
 
       {/* Small bubbles in the water */}
-      <circle cx="136" cy="94" r="2.6" fill="#ffffff" fillOpacity="0.7" />
-      <circle cx="163" cy="100" r="2.1" fill="#ffffff" fillOpacity="0.65" />
-      <circle cx="155" cy="88" r="1.6" fill="#ffffff" fillOpacity="0.6" />
+      <circle cx="136" cy="94" r="2.6" fill="var(--card)" fillOpacity="0.7" />
+      <circle cx="163" cy="100" r="2.1" fill="var(--card)" fillOpacity="0.65" />
+      <circle cx="155" cy="88" r="1.6" fill="var(--card)" fillOpacity="0.6" />
 
       {/* Done mark */}
       <g>
