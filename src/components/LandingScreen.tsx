@@ -222,12 +222,9 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
               <span className="text-teal">01</span> — What it checks
             </p>
-            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
-              What it checks
-            </h2>
-            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Four camera checks, and four limits you check yourself.
-            </p>
+            </h2>
             <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
               <RuledList title="The camera checks" items={CAMERA_CHECKS} marker="check" />
               <RuledList title="It cannot check" items={LIMITS} marker="dash" />
@@ -257,12 +254,9 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
               <span className="text-teal">02</span> — One try, step by step
             </p>
-            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
-              One try, step by step
-            </h2>
-            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Do the step, then tap I did it.
-            </p>
+            </h2>
 
             <ol className="mt-8 overflow-hidden rounded-[14px] border border-line">
               {STEPS.map((step, index) => (
@@ -323,12 +317,9 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
               <span className="text-teal">03</span> — What it cannot check
             </p>
-            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
-              What it cannot check
-            </h2>
-            <p className="mt-3 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               These limits stay the same on every try.
-            </p>
+            </h2>
             <ul className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2">
               {LIMITS.map((item) => (
                 <li
@@ -350,8 +341,8 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
               <span className="text-teal">04</span> — Safety
             </p>
-            <h2 className="mt-3 text-[clamp(28px,4.6vw,36px)] font-medium leading-[1.1] tracking-[-0.025em] text-ink">
-              Safety notice
+            <h2 className="mt-3 text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+              Limits and safety
             </h2>
             <div className="mt-8 max-w-[760px]">
               <SafetyNotice />

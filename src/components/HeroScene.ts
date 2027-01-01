@@ -345,14 +345,14 @@ function drawLabels(
     ctx.globalAlpha = labelsAlpha;
     ctx.fillStyle = C.mute;
     ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
-    const canLabelX = x + 38 * k;
-    const canLabelY = y - 130 * k;
+    const canLabelX = x + 50 * k;
+    const canLabelY = y - 132 * k;
     ctx.fillText("CANISTER", canLabelX, canLabelY);
     ctx.strokeStyle = C.line2;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x + 24 * k, y - 136 * k);
-    ctx.lineTo(canLabelX - 4 * k, canLabelY);
+    ctx.moveTo(x + 28 * k, y - 136 * k);
+    ctx.lineTo(canLabelX - 5 * k, canLabelY);
     ctx.stroke();
 
     const mouthLabelX = x + 46 * k;
@@ -368,8 +368,8 @@ function drawLabels(
   if (stage === 1) {
     ctx.fillStyle = C.tealBright;
     ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
-    const lx = x - 124 * k;
-    const ly = y - 118 * k;
+    const lx = x - 128 * k;
+    const ly = y - 70 * k;
     ctx.fillText("SHAKE", lx, ly);
     ctx.fillStyle = C.mute;
     const seconds = (clamp01(local) * 5).toFixed(1);
@@ -384,8 +384,8 @@ function drawLabels(
   if (stage === 3) {
     ctx.fillStyle = C.tealBright;
     ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
-    const lx = x - 124 * k;
-    const ly = y - 118 * k;
+    const lx = x - 128 * k;
+    const ly = y - 70 * k;
     ctx.fillText("PRESS &", lx, ly);
     ctx.fillText("BREATHE", lx, ly + 16 * k);
   }
