@@ -566,3 +566,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spot: dust sampled the whole SVG bounding box, which spans the card width, so particles scattered like stars across the empty card margins instead of lifting off the drawing.
 - (b) Idea (own): clamp the figure sampling rect to the centred square of side `min(w, h)` inside the SVG box (the drawn viewBox area). Copy band unchanged.
 - (c) Keep: dust now concentrates over the graphic and the copy band; 1440 and 390 frames show a lifted haze rather than background specks.
+
+### Round 2
+- (a) Weak spot: square dust points read as sharp pinpoints or stars in the dark, especially on the phone frames.
+- (b) Idea 2 from the menu: switch to soft filled dots (1.3–3.0 px diameter) and lower the alpha caps (ink/body 0.42–0.70, mute 0.38–0.64, teal 0.48–0.70).
+- (c) Keep: dots read as fine ash and are calmer than the squares at DPR 1; no frame looks like snow or sparkle.

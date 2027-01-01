@@ -56,19 +56,19 @@ function pickColor(rand: () => number): { color: string; alpha: number } {
   if (roll < 0.6) {
     // Ink or body, individually faint.
     const channel = rand() < 0.6 ? INK : BODY;
-    return { color: channel, alpha: 0.55 + rand() * 0.3 };
+    return { color: channel, alpha: 0.42 + rand() * 0.28 };
   }
   if (roll < 0.85) {
-    return { color: MUTE, alpha: 0.45 + rand() * 0.3 };
+    return { color: MUTE, alpha: 0.38 + rand() * 0.26 };
   }
   // A small share of teal; never bright enough to read as sparkles.
   const channel = rand() < 0.6 ? TEAL : TEAL_BRIGHT;
-  return { color: channel, alpha: 0.6 + rand() * 0.25 };
+  return { color: channel, alpha: 0.48 + rand() * 0.22 };
 }
 
 function pickSize(rand: () => number): number {
-  if (rand() < 0.1) return 2.8 + rand() * 0.4;
-  return 1.2 + rand() * 1.6;
+  if (rand() < 0.1) return 2.6 + rand() * 0.4;
+  return 1.3 + rand() * 1.5;
 }
 
 /** Sample a point in a rect, denser near the edges and the upper half. */
@@ -183,8 +183,9 @@ export function drawDissolve(
     const size = p.size * (1 - 0.4 * u);
     if (x < -4 || x > field.w + 4 || y < -4 || y > field.h + 4) continue;
 
-    const half = size / 2;
     ctx.fillStyle = `rgba(${p.color},${alpha.toFixed(3)})`;
-    ctx.fillRect(x - half, y - half, size, size);
+    ctx.beginPath();
+    ctx.arc(x, y, size / 2, 0, TAU);
+    ctx.fill();
   }
 }
