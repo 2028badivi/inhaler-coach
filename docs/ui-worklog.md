@@ -179,6 +179,30 @@ Regression list (section 8):
 17. `SAFETY_TEXT` name kept: grep.
 18. `/dev/replay` loads in dev: checked in browser (`Dev replay`, `Development only`); build keeps the route.
 
+## Pass G — Taste review
+
+Skills note: `design-taste`, `unslop` and `design-motion` were not loaded as skills in this harness; their intent (reference rules, AI-tell removal, motion review) was applied by hand.
+
+Round 1 (fresh screenshots `c-*.png`, `p*.png` in `/tmp/inhaler-ui-shots/after/`, 390 and 1280):
+- Template-like: (1) the 4:5 guided placeholder was a huge empty card with one centred line; (2) Setup at 1280 left a long blank left column under the stage while Safety sat only in the form column; (3) Review repeated `Start again from the first step.` under `Practice again from the start`.
+- Instrument-like: ruled step rows with numbered hairlines; ring ticks and the compact step rail; the verdict stripe carrying measured numbers and one fix. Kept.
+- Fixes: guided placeholder is now a compact 140px card (`Preview stays on this device` tag kept); Safety moved under the preview in Setup's left column (mobile order unchanged: stage, safety, form); removed the repeated reason line on guided Review. Commit `Taste pass: compact guided stage, balanced Setup, and less repetition on Review`.
+
+Round 2:
+- Finding: the step rail wrapped into two rows at 480px, against `six marks in one row` on desktop. Fix: single nowrap row with horizontal scroll at all widths. Commit `Taste pass: keep the step rail in one scrollable row`. Recaptured every screen at 390 and 1280 (`r2-*.png`, `p*.png`).
+
+Round 3:
+- Looked at Home 390/1280, Practice 390/1280, Review 390/1280, Setup 390/1280, Notes 390/1280. Only nits: mobile step marks drop their connectors (decoration, no content lost); the rail clips at the 480px column edge on desktop but scrolls (allowed by 7.3). No files changed.
+- Alignment: spacing uses the 4px set; left edges sit on the column edge on all screens. Hierarchy: Home headline; Practice instruction -> chip -> stage -> demo -> ring -> verdict -> action; Review fact line and one correction win.
+
+## Pass H — Content and copy proof
+
+- Strings read across `src/components/` and `src/app/` (Home, Notes, Setup, Practice, Review, Setup checks, Practice verdicts, chips, buttons). Sentence case throughout; no exclamation marks, no score or outcome promises, no banned words (grep clean; only code identifiers matched).
+- Verbatim checks: four limits in Landing, Notes and Review; `SAFETY_TEXT` word for word on Landing, Setup, Notes and Review (DOM proof in Pass F); `LABEL_NOTE` (`Follow your inhaler label. Steps differ by brand.`) on Practice and via `/notes`; status chips (`Camera checks this`, `You check this`, `Not checked`); four review labels (`Seen`, `Needs practice`, `Not checked`, `You checked`); `Camera checks passed: X of 4`; `Preview stays on this device`; `No account. No uploads. Video stays in your browser.`.
+- No sentence promises an outcome or names a check the app does not do. Limits stay visible on every Review, including a clean run.
+- Wrote `docs/ui-direction.md` (tokens, font, reference file, token-only colour rule, 19 lines).
+- Commit `Proof UI copy against the honesty rules`.
+
 ## Pass log
 
 - Pass A (audit): complete. Gate A green.
@@ -187,3 +211,5 @@ Regression list (section 8):
 - Pass D (states and motion): complete. Gate D green.
 - Pass E (accessibility, contrast, layout): complete. Gate E green.
 - Pass F (bug sweep and regression): complete. Gate F green.
+- Pass G (taste review): complete. Gate G green.
+- Pass H (content and copy proof): complete. Gate H green.
