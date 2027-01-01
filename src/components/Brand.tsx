@@ -21,7 +21,7 @@ export function BrandMark({ className = "h-5 w-5" }: { className?: string }) {
 export function Brand({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 text-[20px] font-bold leading-[1.3] text-ink ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap text-[20px] font-bold leading-[1.3] text-ink ${className}`}
     >
       <BrandMark className="h-5 w-5" />
       Inhaler Coach

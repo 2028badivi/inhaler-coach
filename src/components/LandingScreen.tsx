@@ -1,17 +1,17 @@
 "use client";
 
-import { LABEL_NOTE, STEPS } from "../content/steps";
-import type { StepId } from "../lib/types";
-import { Brand, BrandMark } from "./Brand";
-import { ArrowRight, Clock, EyeOff, Inhaler, Lock } from "./Icons";
+import { STEPS } from "../content/steps";
+import { Button } from "./Button";
+import { AppFooter } from "./Footer";
+import { AppHeader } from "./Header";
+import { EyeIcon } from "./glyphs";
 import { SafetyNotice } from "./SafetyNotice";
-import { StepDemo } from "./StepDemo";
 
-const LANDING_CHECKS: { stepId: StepId; tag: string }[] = [
-  { stepId: 0, tag: "Camera check" },
-  { stepId: 2, tag: "Camera check" },
-  { stepId: 3, tag: "Camera and mic" },
-  { stepId: 4, tag: "Timer and mic" },
+const CAMERA_CHECKS = [
+  "Shake",
+  "Mouthpiece at your lips",
+  "A breath while you press",
+  "Hold time",
 ];
 
 const LIMITS = [
@@ -24,169 +24,111 @@ const LIMITS = [
 export function LandingScreen({ onStart }: { onStart: () => void }) {
   return (
     <div className="min-h-dvh">
-      <header className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-5 py-6 sm:px-8">
-        <Brand />
-        <a
-          href="#how-it-works"
-          className="text-[1rem] font-medium text-ink-soft underline decoration-line-strong underline-offset-[6px] transition-colors hover:text-ink"
-        >
-          How it works
-        </a>
-      </header>
+      <AppHeader
+        right={
+          <nav aria-label="Page sections" className="flex flex-wrap items-center gap-x-4">
+            <a href="#what-it-checks" className="inline-flex min-h-[48px] items-center text-[16px]">
+              What it cannot check
+            </a>
+            <a href="#safety" className="inline-flex min-h-[48px] items-center text-[16px]">
+              Safety notice
+            </a>
+          </nav>
+        }
+      />
 
-      <main className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
-        {/* Hero */}
+      <main className="mx-auto w-full max-w-[1120px] px-5 sm:px-8 md:px-12">
         <section className="pb-12 pt-8 sm:pb-16 sm:pt-12">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card px-4 py-2 text-[1rem] font-medium text-ink-soft">
-            <BrandMark className="h-4 w-4" />
-            Press-and-breathe inhaler practice
-          </span>
-
-          <h1 className="mt-6 max-w-[52rem] text-[clamp(3rem,7.4vw,5.6rem)] font-normal leading-[1.02] tracking-[-0.05em] text-ink">
-            See the step.
-            <br />
-            <span className="text-ink-faint">Fix the step.</span>
+          <h1 className="max-w-[14ch] text-[clamp(40px,7vw,60px)] font-bold leading-[1.05] text-ink">
+            See the step. Fix the step.
           </h1>
 
-          <p className="mt-5 max-w-[36rem] text-[1.22rem] leading-[1.55] text-ink-soft sm:text-[1.34rem]">
-            A browser coach that checks your inhaler technique and gives{" "}
-            <span className="font-medium text-ink">one clear fix per try.</span>
+          <p className="mt-4 max-w-[34rem] text-[20px] leading-[1.5] text-body">
+            A browser coach that checks your inhaler technique and gives one clear fix per try.
           </p>
 
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={onStart}
-              className="btn btn-primary min-h-[3.5rem] px-8 text-[1.05rem]"
-            >
-              Start practice
-              <ArrowRight className="h-5 w-5" />
-            </button>
-            <a href="#how-it-works" className="btn btn-ghost min-h-[3.5rem] px-6 text-[1.05rem]">
-              See how it works
-            </a>
-          </div>
+          <Button variant="primary" size="lg" onClick={onStart} className="mt-6 w-full sm:w-auto">
+            Start practice
+          </Button>
 
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-[1.02rem] text-ink-soft">
-            <li className="inline-flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0" />
-              Video stays in your browser
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <Clock className="h-4 w-4 shrink-0" />
-              About 2 minutes
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <Inhaler className="h-4 w-4 shrink-0" />
-              Placebo or empty inhaler
-            </li>
-          </ul>
+          <p className="mt-4 text-[18px] leading-[1.5] text-muted">
+            About 2 minutes. Placebo or empty inhaler.
+          </p>
+          <p className="mt-1 flex items-start gap-2 text-[18px] leading-[1.5] text-muted">
+            <EyeIcon className="mt-1 h-5 w-5 shrink-0" />
+            No account. No uploads. Video stays in your browser.
+          </p>
 
-          {/* Six-step storyboard */}
-          <section aria-label="The six steps" className="mt-10 sm:mt-12">
-            <ol className="grid grid-cols-3 gap-2.5 lg:grid-cols-6 lg:gap-3">
-              {STEPS.map((step, index) => (
-                <li key={step.id} className="rounded-[20px] border border-line bg-card p-2">
-                  <div className="flex h-[88px] items-center justify-center rounded-[14px] bg-paper px-2 sm:h-[100px]">
-                    <StepDemo
-                      stepId={step.id}
-                      compact
-                      className="mx-auto h-auto max-h-[76px] w-full"
-                    />
-                  </div>
-                  <p className="mt-2.5 px-1 pb-1 text-center text-[0.98rem] leading-tight text-ink">
-                    <span className="mr-1 font-medium text-brand">{index + 1}</span>
-                    {step.railName}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <ol
+            aria-label="The six steps"
+            className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3 text-[18px] leading-[1.3] text-body"
+          >
+            {STEPS.map((step, index) => (
+              <li key={step.id} className="flex items-center gap-2">
+                <span className="tabular-nums text-muted">{index + 1}</span>
+                <span>{step.railName}</span>
+                {index < STEPS.length - 1 ? (
+                  <span aria-hidden="true" className="ml-2 hidden h-px w-6 bg-line sm:block" />
+                ) : null}
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="scroll-mt-8 border-t border-line pt-12 sm:pt-16">
-          <p className="text-[1rem] font-medium text-ink-soft">How it works</p>
-          <div className="mt-3 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <h2 className="text-[clamp(2.2rem,4.6vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.045em] text-ink">
-              What the camera checks.
-              <br />
-              <span className="text-ink-faint">And what it cannot.</span>
-            </h2>
-            <p className="max-w-[26rem] text-[1.125rem] leading-relaxed text-ink-soft">
-              A step counts as seen only when the camera or microphone can tell. Everything else is
-              marked not checked.
-            </p>
-          </div>
+        <section
+          id="what-it-checks"
+          className="scroll-mt-8 border-t border-line pb-12 pt-12 sm:pb-16"
+        >
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div>
+              <h2 className="text-[28px] font-bold leading-[1.2] text-ink">What it checks</h2>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {LANDING_CHECKS.map(({ stepId, tag }, index) => {
-              const step = STEPS[stepId];
-              return (
-                <article key={step.id} className="rounded-[24px] border border-line bg-card p-4 sm:p-5">
-                  <div className="rounded-[18px] border border-line bg-paper px-4 py-4 sm:px-6 sm:py-5">
-                    <StepDemo stepId={step.id} className="mx-auto h-auto w-full max-w-[420px]" />
-                  </div>
-                  <div className="mt-4 flex items-center justify-between gap-3 px-1">
-                    <span className="text-[1rem] font-medium text-brand">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="rounded-full border border-line bg-paper px-3 py-1 text-[0.98rem] font-medium text-ink-soft">
-                      {tag}
-                    </span>
-                  </div>
-                  <h3 className="mt-1.5 px-1 text-[1.4rem] font-medium tracking-[-0.025em] text-ink">
-                    {step.name}
-                  </h3>
-                  <p className="mt-1.5 px-1 text-[1.125rem] leading-relaxed text-ink-soft">
-                    {step.passRule}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
+              <div className="mt-6">
+                <h3 className="text-[18px] font-bold leading-[1.3] text-ink">The camera checks</h3>
+                <ul className="mt-2 space-y-1 text-[20px] leading-[1.5] text-body">
+                  {CAMERA_CHECKS.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-            <section
-              aria-labelledby="limits-heading"
-              className="rounded-[24px] bg-ink p-6 text-paper sm:p-8"
-            >
-              <p className="text-[1rem] font-medium text-paper/65">What it cannot check</p>
-              <h2
-                id="limits-heading"
-                className="mt-2 text-[clamp(1.8rem,3.2vw,2.4rem)] font-normal leading-[1.08] tracking-[-0.04em]"
-              >
-                It will say so.{" "}
-                <span className="block text-paper/50">It will not guess.</span>
-              </h2>
-              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                {LIMITS.map((limit) => (
-                  <li
-                    key={limit}
-                    className="flex items-center gap-3 rounded-[16px] bg-paper/[0.06] px-3.5 py-3 text-[1.125rem] leading-snug text-paper"
-                  >
-                    <EyeOff className="h-5 w-5 shrink-0 text-paper/65" />
-                    {limit}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-[1rem] leading-snug text-paper/70">{LABEL_NOTE}</p>
-            </section>
+              <div className="mt-6 border-t border-line pt-6">
+                <h3 className="text-[18px] font-bold leading-[1.3] text-ink">It cannot check</h3>
+                <ul className="mt-2 space-y-1 text-[20px] leading-[1.5] text-body">
+                  {LIMITS.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
 
-            <SafetyNotice className="h-full" />
+              <details className="group mt-6 border-t border-line pt-6">
+                <summary className="inline-flex min-h-[48px] cursor-pointer items-center text-[18px] font-bold text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">
+                  See how the checks work
+                </summary>
+                <ol className="mt-4 space-y-4 text-[18px] leading-[1.5] text-body">
+                  {STEPS.map((step) => (
+                    <li key={step.id}>
+                      <span className="font-bold text-ink">
+                        {step.id + 1}. {step.name}
+                      </span>
+                      <span className="block">{step.checkSummary}</span>
+                      {step.cannotCheck ? (
+                        <span className="block text-muted">Not checked: {step.cannotCheck}</span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </div>
+
+            <div id="safety" className="scroll-mt-8">
+              <SafetyNotice />
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="mx-auto mt-14 w-full max-w-[1120px] px-5 pb-10 sm:mt-16 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-[1rem] text-ink-soft sm:flex-row sm:items-center">
-          <p>
-            <span className="font-medium text-ink">Inhaler Coach</span> · A practice aid, not a
-            medical device.
-          </p>
-          <p>{STEPS.length} steps · One puff · About 2 minutes</p>
-        </div>
-      </footer>
+      <AppFooter />
     </div>
   );
 }
