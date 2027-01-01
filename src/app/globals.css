@@ -806,6 +806,42 @@
   }
 }
 
+/* Short phone screens: tighten the hero copy so the scene still fits above the bubble.
+   The small print repeats word for word in the closing call to action. */
+@media (max-width: 767px) and (max-height: 720px) {
+  .hero-copy {
+    top: 20px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .hero-copy .hero-title {
+    margin-top: 12px;
+    font-size: 34px;
+  }
+
+  .hero-copy .hero-lede {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .hero-copy .hero-actions {
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .hero-copy .hero-actions .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .hero-copy .hero-small {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

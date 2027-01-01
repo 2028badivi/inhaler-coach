@@ -272,17 +272,17 @@ export function HomeHero({ onStart }: { onStart: () => void }) {
             <RevealHeading
               as="h1"
               accent="Fix the step."
-              className="mt-5 text-[clamp(38px,6.4vw,60px)] font-medium leading-[1.02] tracking-[-0.035em] text-ink"
+              className="hero-title mt-5 text-[clamp(38px,6.4vw,60px)] font-medium leading-[1.02] tracking-[-0.035em] text-ink"
             >
               {"See the step.\nFix the step."}
             </RevealHeading>
 
-            <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.55] text-body sm:text-[18px]">
+            <p className="hero-lede mt-5 max-w-[52ch] text-[17px] leading-[1.55] text-body sm:text-[18px]">
               A browser coach that checks your inhaler technique and gives{" "}
               <em className="stix-em text-ink">one clear fix</em> per try.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button size="lg" onClick={onStart} className="w-full sm:w-auto">
                 Start practice
               </Button>
@@ -291,13 +291,15 @@ export function HomeHero({ onStart }: { onStart: () => void }) {
               </a>
             </div>
 
-            <p className="mt-6 text-[14px] leading-[1.5] text-mute">
-              About 2 minutes. Placebo or empty inhaler.
-            </p>
-            <p className="mt-1.5 flex items-start gap-2 text-[14px] leading-[1.5] text-mute">
-              <EyeIcon className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
-              No account. No uploads. Video stays in your browser.
-            </p>
+            <div className="hero-small">
+              <p className="mt-6 text-[14px] leading-[1.5] text-mute">
+                About 2 minutes. Placebo or empty inhaler.
+              </p>
+              <p className="mt-1.5 flex items-start gap-2 text-[14px] leading-[1.5] text-mute">
+                <EyeIcon className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                No account. No uploads. Video stays in your browser.
+              </p>
+            </div>
           </div>
 
           <div className="hero-bub" aria-live="polite">

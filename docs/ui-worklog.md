@@ -413,3 +413,10 @@ Fixes: stacked `4` above `CHECKS` at the bottom-left of the camera stage. Verifi
 (b) New idea: a ruler row of 25 ticks (every fourth tick taller) under the six-step strip (idea 8).
 (c) Kept: the hero plate frame, the dotted grid, the reveal headings and the sticky mobile stage.
 Fixes: on phones the hero hides the two leader labels and tucks the stage label inside the ring; desktop keeps the labels. Moved the story breath arcs 16 units right. Commit `Home taste round 3: mobile hero labels and the step ruler`.
+
+### Home taste round 4
+
+(a) Still cheap: (1) at 320×640 the hero scene overlapped the buttons and small print, and the bubble covered the privacy line; (2) at 320 the two stacked full-width buttons plus small print left no room for the scene; (3) `768` used the desktop pin (340vh) but read fine.
+(b) New idea: none kept this round; the fix itself was the work (short-screen hero tier).
+(c) Kept: the 390 hero composition and the desktop hero plate.
+Fixes: a `max-width: 767px and max-height: 720px` tier tightens the hero copy (title 34px, lede 15px, buttons 44px) and hides the hero small print (the same two lines repeat word for word in the closing CTA); the canvas uses a smaller scale and lower centre on short screens. 320×640 and 390×844 verified with fresh screenshots; no overflow. Commit `Home taste round 4: fit the hero on short phone screens`.

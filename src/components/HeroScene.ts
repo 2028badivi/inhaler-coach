@@ -420,9 +420,14 @@ export function drawHeroScene(
           ? (p - 0.5) / 0.25
           : (p - 0.75) / 0.25;
 
+  const shortMobile = mobile && h < 700;
   const cx = mobile ? w * 0.5 : w * 0.7;
-  const cy = mobile ? h * 0.7 : h * 0.5;
-  const k = Math.min(mobile ? w * 0.58 : w * 0.3, (mobile ? h * 0.36 : h * 0.62)) / 320;
+  const cy = mobile ? h * (shortMobile ? 0.68 : 0.7) : h * 0.5;
+  const k =
+    Math.min(
+      mobile ? w * 0.58 : w * 0.3,
+      mobile ? h * (shortMobile ? 0.24 : 0.36) : h * 0.62,
+    ) / 320;
   if (k <= 0) return;
 
   drawFloor(ctx, cx, cy, k);
