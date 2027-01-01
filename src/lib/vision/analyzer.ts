@@ -8,15 +8,16 @@ import type {
 } from "@mediapipe/tasks-vision";
 import type { Box, DeviceObservation, DetectorBox, FaceInfo, Point, VisionFrame } from "../types";
 import { DetectorClient, type DetectorInfo } from "./detector";
+import { withBasePath } from "../basePath";
 import { associateDetectorBoxes, canisterDeviationDeg } from "./geometry";
 
 type Delegate = "GPU" | "CPU";
 
-const WASM_PATH = "/wasm/mediapipe";
+const WASM_PATH = withBasePath("/wasm/mediapipe");
 const MODELS = {
-  pose: "/models/mediapipe/pose_landmarker_lite.task",
-  face: "/models/mediapipe/face_landmarker.task",
-  hand: "/models/mediapipe/hand_landmarker.task",
+  pose: withBasePath("/models/mediapipe/pose_landmarker_lite.task"),
+  face: withBasePath("/models/mediapipe/face_landmarker.task"),
+  hand: withBasePath("/models/mediapipe/hand_landmarker.task"),
 };
 
 function dist(a: Point, b: Point): number {

@@ -2,6 +2,8 @@
  * Starting values for every check. These are product defaults, not clinical
  * limits. Tune them with recorded test clips and update docs/MODEL_CARD.md.
  */
+import { withBasePath } from "../lib/basePath";
+
 export const COACH_CONFIG = {
   shake: {
     uprightToleranceDeg: 25,
@@ -68,7 +70,7 @@ export const COACH_CONFIG = {
     uiUpdateMs: 110,
   },
   detector: {
-    manifestUrl: "/models/manifest.json",
+    manifestUrl: withBasePath("/models/manifest.json"),
     inputSizeFallback: 640,
     targetFps: 10,
     boxMaxAgeMs: 500,

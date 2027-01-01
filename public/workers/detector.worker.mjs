@@ -1,8 +1,11 @@
 // Inhaler detector worker: YOLO-style ONNX model -> normalized boxes.
 // Runs off the main thread so landmark tracking and UI drawing stay smooth.
-import * as ort from "/ort/ort.wasm.bundle.min.mjs";
+import * as ort from "../ort/ort.wasm.bundle.min.mjs";
 
-ort.env.wasm.wasmPaths = new URL("/ort/", self.location.origin).href;
+// The worker lives in <site base>/workers/, so ".." is the site base (root or /inhaler-coach/).
+const SITE_BASE = new URL("../", self.location.href);
+
+ort.env.wasm.wasmPaths = new URL("../ort/", self.location.href).href;
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.proxy = false;
 ort.env.logLevel = "error";
@@ -75,7 +78,8 @@ async function init(message) {
   manifest.maxDetections = Math.round(positiveNumber(manifest.maxDetections, 12));
   manifest.minBoxArea = Math.max(0, Number(manifest.minBoxArea) || 0);
 
-  const modelUrl = new URL(manifest.modelFile, manifestUrl).href;
+  // Manifest model files are written site-absolute, e.g. "/models/inhaler-detector.onnx".
+  const modelUrl = new URL(manifest.modelFile.replace(/^\/+/, ""), SITE_BASE).href;
   const options = {
     executionProviders: ["wasm"],
     graphOptimizationLevel: "all",

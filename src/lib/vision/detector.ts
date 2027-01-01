@@ -1,4 +1,5 @@
 import { COACH_CONFIG } from "../../config/coach";
+import { withBasePath } from "../basePath";
 import type { DetectorBox } from "../types";
 
 const DEFAULT_INPUT_SIZE = 640;
@@ -35,7 +36,7 @@ export class DetectorClient {
     if (this.worker || typeof Worker === "undefined") return;
     this.info = { ...this.info, status: "loading", message: "Loading inhaler detector" };
     try {
-      this.worker = new Worker("/workers/detector.worker.mjs", { type: "module" });
+      this.worker = new Worker(withBasePath("/workers/detector.worker.mjs"), { type: "module" });
     } catch (error) {
       this.info = {
         status: "error",
