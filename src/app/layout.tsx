@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["400", "700"],
+  style: ["normal"],
+  variable: "--font-atkinson",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Inhaler Coach — See the step. Fix the step.",
+  title: "Inhaler Coach",
   description:
-    "A browser practice coach that uses your camera and microphone to check press-and-breathe inhaler technique and gives one clear correction per try.",
+    "See the step. Fix the step. A browser coach that checks your inhaler technique and gives one clear fix per try.",
   applicationName: "Inhaler Coach",
 };
 
@@ -19,7 +21,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#080a09",
+  themeColor: "#f4f6f1",
 };
 
 export default function RootLayout({
@@ -29,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geist.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${atkinson.variable} font-sans`}>{children}</body>
     </html>
   );
 }

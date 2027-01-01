@@ -1,0 +1,118 @@
+# Inhaler Coach — UI Work Log
+
+Branch: `ui/screens`. Long run per `HackTheCure-UI-Finish-Prompt.md`.
+
+## Repo facts I confirmed
+
+- Phase flow: `landing -> setup -> practice -> review`, held in `src/components/InhalerCoach.tsx` (single route `/`). `/dev/replay` exists as a dev route (`src/app/dev/replay/page.tsx`). There is no `/notes` route yet.
+- Screens and props: `LandingScreen({ onStart })`; `SetupScreen({ live, onStart, onGuided, onBack, autoStartPractice, retryNote })`; `PracticeScreen({ mode, live, initialStep, initialResults, onFinish, onExit })`; `ReviewScreen({ mode, micUsed, results, attemptId, onTryAgain, onHome })`.
+- `useLiveEngine()` returns `{ videoRef, status, error, loadingLabel, micWanted, toggleMic, recalibrateAudio, start, stop, snapshot, quality, audio, subscribe, getSnapshot, resetAudioTracking, now }`. `InhalerCoach` owns the hook instance and passes `live` down. Do not edit it unless presentation-only.
+- Safety notice: `SAFETY_TEXT` exported from `src/components/SafetyNotice.tsx`; currently shown on Landing, Setup (before Start camera), Review — but inside a closed `<details>` "Full safety notice" on all three. R5 requires it visible, word for word.
+- Review labels mapped in `ReviewScreen.tsx` `STATUS_META`: Seen, Needs practice, Not checked, You checked. `StatusBadge` renders them.
+- Live engine reaches UI through `subscribe` inside `PracticeScreen` (rules evaluators fed by live snapshots), `StepRail`, `CameraStage`, `TimelineStrip`, `TimerRing`. Guided mode never calls `getUserMedia`.
+- Step content: `STEPS` and `LABEL_NOTE` in `src/content/steps.ts`. Thresholds: `src/config/coach.ts` (`CAMERA_CHECKED_STEPS = [0,2,3,4]`). Types: `StepResult`, `ReviewStatus`, `StepOutcome`, `AttemptRecord` in `src/lib/types.ts`.
+- History: `src/lib/history.ts`, key `inhaler-coach.history.v1`, limit 5.
+
+## Baseline (Pass A, recorded before any edit)
+
+- `git branch`: `ui/screens`. `git status --short`: clean.
+- `npm run typecheck` — pass (exit 0).
+- `npm run lint` — pass (exit 0, no warnings).
+- `npm test` — pass: 22 tests, 0 fail.
+- `npm run build` — pass (Next.js 16.4.6, static `/`, `/_not-found`, `/dev/replay`).
+- Dev server: `npx next dev --hostname 127.0.0.1 --port 3000` — Ready, `curl /` = 200.
+
+## Before screenshots
+
+Saved in `/tmp/inhaler-ui-shots/before/` (18 PNGs, 390px and 1280px):
+01-landing, 02-setup, 03-practice-step1 through 08-practice-step6-aftercare, 09-review.
+Walked in guided mode through all 6 steps to Review. Console events captured via CDP: `[]` (no errors or warnings). Notes page did not exist.
+
+What the current UI does well (keep):
+- Guided mode flow works end to end with timers, demos, self-check, and Review.
+- Setup has the four checks, stable-state hold, mic toggle, spacer marked Later, guided-mode fallback.
+- StepRail, demo animations, verdict live region, TimelineStrip on a failed Press & breathe, review trend + Clear history, safety notice present on three screens.
+
+## Edit map (old tokens, font, classes)
+
+- `src/app/layout.tsx`: `Geist` import + variable, `themeColor: "#080a09"`, `font-sans` body class.
+- `src/app/globals.css`: all old `--color-*` tokens (dark), `--font-geist`, `font-weight: 500/600`, `.btn-primary`/`.btn-amber`/`.btn-ghost`/`.btn-quiet`, `.card`, focus ring `2px var(--color-brand)`, selection rgba green.
+- Hardcoded old hex outside CSS: `CameraStage.tsx` (`#8ee394`, `#f0b35e`, `#f2f4f1`, `Geist` canvas font), `Brand.tsx` (`#8ee394`, `#f3f5f2`), `DevReplay.tsx` (`accent-[#8ee394]`), `illustration.ts` (17 old RGB values used by `StepDemo.tsx`), `StepDemo.tsx` (`#ffffff` water highlights).
+- `Icons.tsx` imports: `LandingScreen` (ArrowRight, Clock, EyeOff, Inhaler, Lock), `SetupScreen` (Alert, ArrowLeft, ArrowRight, Camera, Check, Inhaler, Lock, Mic, MicOff, Sound, Sun, UserFrame), `PracticeScreen` (Alert, ArrowRight, Check, Clock, EyeOff, Info, Mic, MicOff, RotateCcw), `ReviewScreen` (Alert, ArrowRight, Check, Info, Lock, RotateCcw), `SafetyNotice` (ShieldCheck), `StepRail` (Check).
+- `rounded-[...]` arbitrary radii in: SafetyNotice, TimelineStrip, SetupScreen (~10), StepRail/PracticeScreen (~10), CameraStage none, LandingScreen (~6), ReviewScreen (~8), DevReplay (~7).
+- `shadow`: no hits in `src/` (no box-shadows currently).
+- `tracking-[negative]` on headings across Landing, Setup, Practice, Review, TimerRing, SafetyNotice, Brand, DevReplay (against the new type rules).
+- `font-medium` (500) / `font-semibold` (600) used widely; Atkinson has 400 and 700 only.
+
+## Ban-list hits in `src/` (section 6.7)
+
+- Dark theme / old tokens: `globals.css`, `layout.tsx` themeColor.
+- Pill badge above h1: `LandingScreen.tsx` line 39 (`Press-and-breathe inhaler practice` + `BrandMark`).
+- Two buttons in the hero: `LandingScreen.tsx` (`Start practice` + `See how it works` ghost button).
+- Identical card grid of 4 checks + 6 demo cards: `LandingScreen.tsx`.
+- `Uppercase`/tracked eyebrows: none found. `dark:`/`prefers-color-scheme: dark`: none.
+- Gradients / blur / backdrop-filter: none found.
+- Icon pack: custom `Icons.tsx` only (must reduce to at most 3 glyphs: eye, sound wave, hand/stop).
+- Emoji: none. Filler words (`supercharge`, `seamless`, ...): none in UI copy. Only `transform` CSS class hit.
+- Collapsed safety text: `SafetyNotice.tsx` uses `<details>` — must become visible full text (R5).
+- Landing tagline headline uses two-tone `text-ink-faint` ("Fix the step.") — new spec wants ink, second sentence muted/body.
+- Review `TimerRing` summary shows `6/6 steps` ring — spec wants `Camera checks passed: X of 4` without a score ring.
+- Practice verdict words are `Got it` / `Try again` / `Not checked` / `You checked` — spec wants PASS / TRY AGAIN / NOT CHECKED / YOU CHECKED display words (review labels stay Seen/Needs practice/Not checked/You checked).
+- No measurement strip; `TimelineStrip` is a miss-only press/breath strip (to be rebuilt as two-lane 6.5 design).
+- No `/notes` page.
+
+## Features to keep (regression list owners)
+
+1. Landing Start->Setup; Exit/End practice stops `live.stop()`. `InhalerCoach.tsx`, `LandingScreen.tsx`, `PracticeScreen.tsx`.
+2. Setup choices, checks, stable hold, guided fallback, camera-denied. `SetupScreen.tsx`.
+3. Guided mode never calls `getUserMedia`. `PracticeScreen.tsx`, `useLiveEngine.ts` (unchanged).
+4. Camera pipeline unchanged. `lib/vision`, `lib/audio`, `hooks/useLiveEngine.ts`, `PracticeScreen.tsx`, `CameraStage.tsx`.
+5. Metrics come from engine. `PracticeScreen.tsx`, `ReviewScreen.tsx`, `TimelineStrip.tsx`, `TimerRing.tsx`.
+6. Step 0 opt-out, self-check 1/5, hold 10/5, press ±0.5s, breath 3s. `PracticeScreen.tsx`, `content/steps.ts` (read only), `config/coach.ts` (read only).
+7. Camera overlays. `CameraStage.tsx`.
+8. Auto-advance 1100ms hold. `PracticeScreen.tsx` (`COACH_CONFIG.ui.autoAdvanceMs`).
+9. TimelineStrip on miss. `TimelineStrip.tsx`, `PracticeScreen.tsx`.
+10. Review Try again / See correct steps / Clear history / trend / `Camera checks passed: X of 4`. `ReviewScreen.tsx`, `lib/history.ts`.
+11. Safety notice on 3 screens. `SafetyNotice.tsx`, `LandingScreen.tsx`, `SetupScreen.tsx`, `ReviewScreen.tsx`.
+12. `LABEL_NOTE` on Practice. `PracticeScreen.tsx`, `content/steps.ts`.
+13. Mic off -> timers + self-check, chip You check this. `PracticeScreen.tsx`.
+14. ONNX missing -> hand guide continues. `lib/vision/detector.ts`, `useLiveEngine.ts` (unchanged).
+15. No network other than local `/public`. No new localStorage key.
+16. `SAFETY_TEXT` export name kept. `/dev/replay` loads in dev. `SafetyNotice.tsx`, `DevReplay.tsx`.
+
+## Plan (10 lines, after design review against this file)
+
+1. `src/app/globals.css`: replace with light tokens (6.2), Atkinson via `--font-atkinson`, focus 3px `--focus`, base sizes, remove all dark tokens and old `.btn` colours.
+2. `src/app/layout.tsx`: load Atkinson Hyperlegible with Public Sans fallback, `lang="en"`, paper themeColor, remove Geist.
+3. New primitives: `src/components/ui/Button.tsx`, `Chip.tsx`, `VerdictBlock.tsx`, `icons.tsx` (3 glyphs max), `Header.tsx`; rework `SafetyNotice.tsx` to show full `SAFETY_TEXT` visible and keep the export.
+4. `src/components/LandingScreen.tsx`: plain masthead, ink headline, one primary button, step-mark row, checks/limits two columns, full safety block, one-line footer.
+5. `src/app/notes/page.tsx`: static Notes page from section 7.5 using `STEPS` and `SAFETY_TEXT`.
+6. `src/components/SetupScreen.tsx`: title `Setup check`, two permission rows, checks list, one-fix block, guided link, safety notice visible before Start camera.
+7. `src/components/PracticeScreen.tsx` + `StepRail.tsx`, `CameraStage.tsx`, `StepDemo.tsx`, `TimerRing.tsx`, `TimelineStrip.tsx`: 480px flow column, rail, instruction h1 + status chip, stage/placeholder, demo, measurement strip (6.5), verdict block, one primary button; re-colour overlays and demos to tokens.
+8. `src/components/ReviewScreen.tsx`: headline + `Camera checks passed: X of 4`, 6 rows with 4 labels, Try again / See the correct steps, one correction, 5-try history, four limits block, full safety notice.
+9. Remove old `Icons.tsx`/`illustration.ts` usage when unused; re-colour `Brand.tsx`; light-touch `DevReplay.tsx` accent only if quick.
+10. Contrast script in `/tmp/contrast.mjs` (saved output here), screenshots after at 320/390/1280, keyboard and reduced-motion check, then Pass D states/motion.
+
+## Pass A gate
+
+- Baseline checks recorded. YES (all pass).
+- Before screenshots saved in `/tmp/inhaler-ui-shots/before/`. YES (18 files).
+- Edit map and ban-list hits written. YES (above).
+- No source file changed. YES (only this new work log).
+
+## Open needs for the CV and logic side
+
+- None yet. UI can read everything it needs from `STEPS`, `COACH_CONFIG`, `StepEvaluation.metrics`, and `LiveEngineApi`.
+
+## Pass B — Foundation
+
+- Changes: rewrote `globals.css` with the 6.2 tokens (raw vars in `:root`, mapped in `@theme inline`), Atkinson font var, 3px `--focus` ring, ink-on-paper `.btn`/`.card`, selection colour, reduced-motion block. Old names are mapped once in `@theme inline` (surface, ink-soft, ink-faint, brand, brand-deep, brand-mist, accent-ink, amber, amber-soft, good, good-soft) so old screens stay usable until Pass C. Rewrote `layout.tsx`: Atkinson Hyperlegible 400/700 via `next/font/google`, `lang="en"`, paper themeColor, Geist removed. Added `Button.tsx` (primary/secondary/text, 48/52, disabled), `Chip.tsx` (neutral/pass/retry/error/you-checked), `VerdictBlock.tsx` (word, fix, numbers, 4px stripe, live region, fixed min height), `Header.tsx`, `Footer.tsx`. Reworked `SafetyNotice.tsx`: full `SAFETY_TEXT` visible, emergency sentence in `--emergency` weight 700, keeps the export and `<aside role="note" aria-label="Safety notice">`. Rewrote `Brand.tsx` to a plain ink wordmark, 20px, weight 700, with a small `currentColor` mark.
+- Filename clash: this Mac is case-insensitive, so `icons.tsx` and the old `Icons.tsx` are the same file. To keep the old screens compiling, the old `Icons.tsx` stays until Pass C removes its imports; the three allowed glyphs live in `src/components/glyphs.tsx` (`EyeIcon`, `SoundIcon`, `HandIcon`, 1.5px stroke, 24px box).
+- Weight clash: Atkinson has 400 and 700 only; the safety emergency sentence asks for 600 in 6.2. I used 700 (`font-bold`). Logged per 13.3.
+- Gate B: typecheck pass, lint pass (fixed `no-html-link-for-pages` by using `next/link` in `Header.tsx`), build pass. Dev server `/` returns 200 and compiles. No dark token values remain in `globals.css`.
+- Commit: `Add light theme tokens, Atkinson Hyperlegible, and shared UI primitives`.
+
+## Pass log
+
+- Pass A (audit): complete. Gate A green.
+- Pass B (foundation): complete. Gate B green.
