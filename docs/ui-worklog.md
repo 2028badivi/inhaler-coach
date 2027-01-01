@@ -441,7 +441,7 @@ No files changed. Two clean rounds in a row; taste rounds stop.
 - Copy: `SAFETY_TEXT` innerText exact (388 chars) on Home, Setup, Review and Notes; guided walk to Review made 0 `getUserMedia` calls on the final build.
 - Server on 3001 stopped. `git status` clean on `ui/screens`. Not pushed.
 
-## Family focus, centred story slides, vortex — Pass 0 plan
+## Family focus, centred story slides — Pass 0 plan (earlier transition, since replaced by the dissolve)
 
 Baseline at `646ca9a`: typecheck, lint, test (22 pass), build all green.
 
@@ -455,9 +455,9 @@ Copy changes planned (parents and children; all fixed strings, numbers and limit
 - `SetupScreen.tsx`, `PracticeScreen.tsx`, `ReviewScreen.tsx`: one parent helper line each, near the heading.
 - `steps.ts`: `summary` lines only, parent-facing, same numbers.
 
-New story structure: `.home-story` (320vh) → `.story-pin` sticky → `.story-card` (24px radius, `#0d1414`, `--line2` border, clipped) → three `.story-slide` absolute grids (`minmax(0,1fr) auto`): centred `.story-figure` SVG on top, `.story-copy` (kicker, RevealHeading h2, paragraph, data row, `01 / 03` counter) at the bottom, plus `.story-vortex` canvas overlay. Active slide from passive scroll + rAF throttle on cached section rect. Reduced motion and no-JS: auto height, static stacked slides, no canvas.
+New story structure: `.home-story` (320vh) → `.story-pin` sticky → `.story-card` (24px radius, `#0d1414`, `--line2` border, clipped) → three `.story-slide` absolute grids (`minmax(0,1fr) auto`): centred `.story-figure` SVG on top, `.story-copy` (kicker, RevealHeading h2, paragraph, data row, `01 / 03` counter) at the bottom, plus a canvas overlay (later replaced by `.story-dissolve`). Active slide from passive scroll + rAF throttle on cached section rect. Reduced motion and no-JS: auto height, static stacked slides, no canvas.
 
-Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral angle, opacity ramp) → swap at t = 0.5 (`onMid` sets the new active slide under full cover) → spin-out (t 0.5..1, easeOutCubic, decelerating rotation, radial reveal, global alpha fade) → clear and stop rAF. Trigger only when the active index changes after first paint; minimum 180ms between starts; mid-flight change retargets the newest index; after finish, run once more if the scroll index differs; skip and swap instantly when `document.hidden` or reduced motion; cancel on unmount and resize. Canvas: `cell = clamp(round(min(w,h)/22), 14, 28)`, DPR cap 2, seeded tile table per resize, axis-aligned squares in ink + teal on the dark card. Duration 700ms desktop / 560ms phone.
+Earlier transition state machine (now removed): idle → pull-in (t 0..0.5, easeInCubic radius, spiral angle, opacity ramp) → swap at t = 0.5 (`onMid` sets the new active slide under full cover) → spin-out (t 0.5..1, easeOutCubic, decelerating rotation, radial reveal, global alpha fade) → clear and stop rAF. Trigger only when the active index changes after first paint; minimum 180ms between starts; mid-flight change retargets the newest index; after finish, run once more if the scroll index differs; skip and swap instantly when `document.hidden` or reduced motion; cancel on unmount and resize. Canvas: `cell = clamp(round(min(w,h)/22), 14, 28)`, DPR cap 2, seeded tile table per resize, axis-aligned squares in ink + teal on the dark card. Duration 700ms desktop / 560ms phone.
 
 ## Family focus — Pass 1 copy
 
@@ -475,24 +475,24 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 
 ## Family focus — Pass 2 story slide deck
 
-- `HomeStory.tsx` rebuilt: `.home-story` → `.story-pin` → `.story-card` with three `.story-slide` articles (SVG figure centred in row 1, copy column at the bottom in row 2, `01 / 03` counter row 3 right-aligned) and the `.story-vortex` canvas.
+- `HomeStory.tsx` rebuilt: `.home-story` → `.story-pin` → `.story-card` with three `.story-slide` articles (SVG figure centred in row 1, copy column at the bottom in row 2, `01 / 03` counter row 3 right-aligned) and the old transition canvas (now replaced by `.story-dissolve`).
 - Base CSS is the static stacked fallback (no JS and reduced motion): auto height, centered figure above copy, hairline divider, all three slides visible, headings full ink. JS adds `.armed` for the 320vh pinned deck, sticky pin (`top: 72px`, `height: calc(100vh - 84px)`, `min-height: 560px`), rounded `#0d1414` card and absolute slides that swap on `data-active` (opacity + 8px/0.985 transform, .45s). Active slide comes from a passive scroll listener + rAF throttle on a cached section rect; heading remounts with the active cycle so `RevealHeading` replays.
 - Data rows: scene 1 inline tick chips (four camera checks exact); scene 2 four mono stat cells (2×2 on phones); scene 3 the four verdict chips.
 - Phone: pin `top: 64px`, `height: calc(100svh - 76px)`, `min-height: 500px`; figure `min(42vh, 68vw)`; paragraph 15px max 44ch; stats 2×2. Short screens (max-width 767px, max-height 720px): tighter padding, 20px heading, 13px paragraph, hidden helper, smaller chips/stats.
 - Old `.story-scenes`, `.story-scene`, `.story-stage`, `.story-frame`, `.story-layer` CSS removed. `verdict-tick` now keyed to `.story-slide[data-active="true"]`.
-- Checks (1440, 1280, 1100, 900, 768, 390, 360, 320 and 320×640, 1280×720, 1440×900): no overlap between figure and copy, counter inside the card, no card scrollbar, no page overflow. Reduced motion and no-JS: three static slides, SVG figures visible, headings ink, vortex hidden.
+- Checks (1440, 1280, 1100, 900, 768, 390, 360, 320 and 320×640, 1280×720, 1440×900): no overlap between figure and copy, counter inside the card, no card scrollbar, no page overflow. Reduced motion and no-JS: three static slides, SVG figures visible, headings ink, old transition canvas hidden.
 
-## Family focus — Pass 3 vortex transition
+## Family focus — Pass 3 earlier slide transition (now removed)
 
-- New `src/components/vortex.ts`: pure tile grid + draw helper. `cell = clamp(round(min(w,h)/22), 14, 28)`, `cols = ceil(w/cell)+2`, `rows = ceil(h/cell)+2`, precomputed `{ ox, oy, r, base, kind, size }` per tile with a seeded hash. Tiles are axis-aligned squares in `#0b1010` (55%), ink (35%) and teal (10%) from the palette; checker bands (`(col+row) & 1`) make the highlights form spiral arms under the differential rotation. A 72% dark scrim and `#0b1010` blocks sit above the slides so the swap stays hidden in the gaps. Phase A: `R = 1 - easeInCubic(u) * 0.25`, turn `easeInQuad(u) * 2`, opacity ramp over the first 12%. Phase B: `R = 0.75 + easeOutCubic(v) * 0.37`, turn continues to 2.7, radial reveal `r < v * 1.2` skipped, global alpha fades over the last 30%. Faint teal core glow. No per-tile context rotation, no layout reads in the draw loop.
-- New `src/components/VortexTransition.tsx`: canvas overlay inside `.story-card` (`aria-hidden="true"`, `pointer-events: none`, z-index 4). Backing store = CSS size × min(DPR, 2); `ResizeObserver` rebuilds the grid and completes any run immediately on resize. One rAF loop per run; calls `onMid(target)` once at t = 0.5, clears the canvas and calls `onDone` at t ≥ 1; cancels on unmount/run change.
-- `HomeStory.tsx`: desired slide from scroll, shown slide swapped at the midpoint. First paint never runs a vortex. Minimum 180ms between starts; a new scroll index mid-flight is held and retargeted once the flight ends; `document.hidden` swaps immediately; reduced motion never arms the deck or runs a vortex. While a run is active `.story-card[data-vortex="true"]` disables the slide opac/transform transition so the swap is instant under the canvas.
+- New `src/components/<old transition>.ts` (removed in the dissolve task): pure tile grid + draw helper. `cell = clamp(round(min(w,h)/22), 14, 28)`, `cols = ceil(w/cell)+2`, `rows = ceil(h/cell)+2`, precomputed `{ ox, oy, r, base, kind, size }` per tile with a seeded hash. Tiles are axis-aligned squares in `#0b1010` (55%), ink (35%) and teal (10%) from the palette; checker bands (`(col+row) & 1`) make the highlights form spiral arms under the differential rotation. A 72% dark scrim and `#0b1010` blocks sit above the slides so the swap stays hidden in the gaps. Phase A: `R = 1 - easeInCubic(u) * 0.25`, turn `easeInQuad(u) * 2`, opacity ramp over the first 12%. Phase B: `R = 0.75 + easeOutCubic(v) * 0.37`, turn continues to 2.7, radial reveal `r < v * 1.2` skipped, global alpha fades over the last 30%. Faint teal core glow. No per-tile context rotation, no layout reads in the draw loop.
+- New `src/components/<OldTransition>.tsx` (removed in the dissolve task): canvas overlay inside `.story-card` (`aria-hidden="true"`, `pointer-events: none`, z-index 4). Backing store = CSS size × min(DPR, 2); `ResizeObserver` rebuilds the grid and completes any run immediately on resize. One rAF loop per run; calls `onMid(target)` once at t = 0.5, clears the canvas and calls `onDone` at t ≥ 1; cancels on unmount/run change.
+- `HomeStory.tsx`: desired slide from scroll, shown slide swapped at the midpoint. First paint never runs a transition. Minimum 180ms between starts; a new scroll index mid-flight is held and retargeted once the flight ends; `document.hidden` swaps immediately; reduced motion never arms the deck or runs a transition. While a run is active the old `data-transition` attribute disables the slide opac/transform transition so the swap is instant under the canvas.
 - Checks (Playwright-free CDP at 1440 and 390): mid-transition swap at slide 2, Phase A / 50% / Phase B screenshots, canvas cleared after run, rAF idle after the transition and after rapid retarget (0 extra callbacks), rapid back/forward ends on the newest slide, canvas `aria-hidden="true"` + `pointer-events: none`, all three slide headings in `innerText` in every state.
 
 ## Family focus — Pass 4 hardening
 
-- Verified on the final Pass 3 build: 0 focusable elements inside `.home-story`; Tab walk header → closing CTA stops on buttons/links/disclosure all with the 3px `--focus` ring and ≥48px height; reduced motion: deck not armed, pin static, slides static, all three figures visible, vortex `display: none`, headings full ink on first char; no-JS: three static slides with SVG figures, hero fallback visible; DPR cap 2 and no idle rAF.
-- Optional hero-stage and CTA vortices from §4.4 were left out on purpose: the hero already redraws its canvas scene on every scroll frame, and a second vortex there competes with the story transition. The story vortex stays the only one.
+- Verified on the final Pass 3 build: 0 focusable elements inside `.home-story`; Tab walk header → closing CTA stops on buttons/links/disclosure all with the 3px `--focus` ring and ≥48px height; reduced motion: deck not armed, pin static, slides static, all three figures visible, old transition canvas `display: none`, headings full ink on first char; no-JS: three static slides with SVG figures, hero fallback visible; DPR cap 2 and no idle rAF.
+- Optional hero-stage and CTA transitions from §4.4 were left out on purpose: the hero already redraws its canvas scene on every scroll frame, and a second transition there competes with the story transition. The story transition stays the only one.
 
 ## Family focus — Pass 5 other screens sanity
 
@@ -518,8 +518,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (c) Keep: the bars read as a slide deck cue and fit in the existing footer row at 1440, 900, 390, 320 with no overflow or overlap.
 
 ### Round 4
-- (a) Weak spots: at the end of the vortex the new slide landed flat; the swap to the new graphic had no small settle.
-- (b) Idea 3 from the menu: `story-settle` 220ms scale 0.96 → 1 on the active `.story-figure`, matched only when `.story-card` is not running a vortex and the user has no reduced-motion preference. Checked: starts right after `data-vortex` clears, ends at scale 1, zero animations under reduced motion.
+- (a) Weak spots: at the end of the earlier transition the new slide landed flat; the swap to the new graphic had no small settle.
+- (b) Idea 3 from the menu: `story-settle` 220ms scale 0.96 → 1 on the active `.story-figure`, matched only when `.story-card` is not running a transition and the user has no reduced-motion preference. Checked: starts right after the old `data-transition` clears, ends at scale 1, zero animations under reduced motion.
 - (c) Keep: the settle; subtle, starts under the clearing canvas and reads as the new slide arriving.
 
 ### Round 5
@@ -538,24 +538,24 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - Copy exactness: `SAFETY_TEXT` `innerText` equals the source word for word on Home, Setup, Review and Notes; `LABEL_NOTE`, the four limits, the four camera checks, the six step names, the verdict words, `About 2 minutes. Placebo or empty inhaler.`, `No account. No uploads. Video stays in your browser.`, `Preview stays on this device`, `Camera off`, `Guided mode. No camera.`, `Start practice`, `Start camera`, `Use guided mode instead`, `Clear history`, `See how the checks work`, `Camera checks passed` and `I did it` present and unchanged.
 - Guided mode: Home → Setup → Guided → 6 steps → Review makes 0 `getUserMedia` calls on the final build.
 - Story: 1440×900, 1280×720, 1100×800, 900×700, 768×1024, 390×844, 360×740, 320×640 checked for all three slides. Graphic centred, copy centred at the bottom, figure-to-copy gap 4–12px, no overlap, counter inside the card, no card scrollbar, no page overflow.
-- Vortex: Phase A / 50% / Phase B frames captured at 1440 and 390; swap at the midpoint; canvas cleared after the run; 0 rAF callbacks while idle after a transition and after a rapid retarget; rapid back/forward ends on the newest slide; `aria-hidden="true"`, `pointer-events: none`, z-index 4; all three slide headings in `innerText` in every state.
-- Reduced motion: deck not armed, pin static, slides static, three figures visible, vortex `display: none`, headings full ink on the first char, settle animation `none`. No-JS: three static slides with SVG figures, hero fallback visible, h1 ink.
+- Earlier transition: Phase A / 50% / Phase B frames captured at 1440 and 390; swap at the midpoint; canvas cleared after the run; 0 rAF callbacks while idle after a transition and after a rapid retarget; rapid back/forward ends on the newest slide; `aria-hidden="true"`, `pointer-events: none`, z-index 4; all three slide headings in `innerText` in every state.
+- Reduced motion: deck not armed, pin static, slides static, three figures visible, old transition canvas `display: none`, headings full ink on the first char, settle animation `none`. No-JS: three static slides with SVG figures, hero fallback visible, h1 ink.
 - Keyboard: Tab walk header → closing CTA; ring on every stop; 0 focusable elements inside `.home-story`; no trap.
 - Hygiene: no `console.log`, no `TODO`, no `dark:` variants (only the `dark` palette key in `HeroScene.ts`); no new hex values outside the tokens (`#0b1010` and palette rgba values only); only `src/app/**`, `src/components/**`, `src/content/steps.ts` `summary` lines and `docs/**` touched; temp server on 3001 stopped; `git status` clean; nothing pushed.
 
 ## Dissolve story transition — Pass 0 plan
 
-- Goal: replace the vortex with a calm, slow dissolve. Outgoing slide fades softly while fine dust lifts off its figure and copy; the new slide fades back in slowly over the dark card. No rotation, spiral, blocks, zoom, sparkles or white flash.
-- Files: delete `src/components/VortexTransition.tsx` and `src/components/vortex.ts`; add `src/components/dissolve.ts` and `src/components/DissolveTransition.tsx`; edit `src/components/HomeStory.tsx`, `src/app/globals.css`, `docs/ui-direction.md`, `docs/ui-worklog.md`.
+- Goal: replace the earlier transition with a calm, slow dissolve. Outgoing slide fades softly while fine dust lifts off its figure and copy; the new slide fades back in slowly over the dark card. No rotation, spiral, blocks, zoom, sparkles or white flash.
+- Files: delete the two old transition files; add `src/components/dissolve.ts` and `src/components/DissolveTransition.tsx`; edit `src/components/HomeStory.tsx`, `src/app/globals.css`, `docs/ui-direction.md`, `docs/ui-worklog.md`.
 - State machine: `DissolveRun { id, from, to, duration }`; state `shown`, `leaving`, `cycle`, `run`. Start sets `leaving = from`; `onMid` swaps `shown` to `to`, clears `leaving`, bumps `cycle`; `onDone` clears `run`, `leaving`, releases the lock, retargets if the scroll index moved. Same scroll logic, thresholds, 180ms guard, hidden-tab instant swap, reduced-motion never arms.
 - Timeline: 1150ms desktop / 900ms phone. Phase A t 0–0.46: leaving slide opacity 1→0 (~420ms ease-in-out), dust births spread over first 55%. Swap near t 0.46–0.5. Phase C t 0.5–1: incoming opacity 0→1 (~620ms ease-out) with a 6px rise; figure settle 220ms scale 0.96→1 on the incoming slide only.
 - Dust: 2D canvas inside `.story-card` (`aria-hidden`, `pointer-events: none`, z-index 4), DPR cap 2, deterministic seeded PRNG. 260–380 particles desktop / 140–200 phone; sizes 1.2–2.8 CSS px with a few up to 3.2; colour mix ~60% ink/body, ~25% mute, ~15% teal/teal-bright; positions 70% from the outgoing figure box, 30% from the copy band; upward lift -18 to -70 px/s with ±8 to ±26 px/s drift and 4–10px sinusoidal curl; life 0.45–0.9s; alpha holds then eases out, size shrinks to ~60%; dt-integrated with 50ms clamp; clearRect each frame; one rAF loop per run; canvas cleared and loop stopped at t = 1.
-- CSS: `.story-dissolve` replaces `.story-vortex`; `data-dissolve` replaces `data-vortex`; base/reduced-motion stay the static stacked fallback; no transitions under reduced motion.
-- Then: remove vortex (Pass 1), DOM cross-fade (Pass 2), dust (Pass 3), hardening (Pass 4), six taste rounds (Passes 5–7), docs (Pass 8), final gate (Pass 9).
+- CSS: `.story-dissolve` replaces the old canvas rule; `data-dissolve` replaces the old data attribute; base/reduced-motion stay the static stacked fallback; no transitions under reduced motion.
+- Then: remove the old transition (Pass 1), DOM cross-fade (Pass 2), dust (Pass 3), hardening (Pass 4), six taste rounds (Passes 5–7), docs (Pass 8), final gate (Pass 9).
 
 ## Dissolve story transition — Passes 1–4
 
-- Pass 1: `git rm` `VortexTransition.tsx` and `vortex.ts`; stripped the vortex CSS rules, imports and state from `HomeStory.tsx` and `globals.css`. No `vortex` strings remain in `src/`.
+- Pass 1: `git rm` the two old transition files; stripped the old transition CSS rules, imports and state from `HomeStory.tsx` and `globals.css`.
 - Pass 2: `DissolveRun { id, from, to, duration }` state machine (`shown`, `leaving`, `cycle`, `run`). Outgoing slide fades out 420ms ease-in-out, incoming fades in 620ms ease-out with a 6px rise; settle only on the active figure. 1150ms desktop / 900ms phone, 180ms guard, hidden-tab instant swap, retarget after the run.
 - Pass 3: `dissolve.ts` (seeded PRNG, particle field, per-frame draw) and `DissolveTransition.tsx` (DPR-capped canvas, one rAF loop per run, midpoint at 0.47, clear and stop at t = 1). Dust 170 phone / 320 desktop, 70% figure / 30% copy, 60/25/15 ink-body/mute/teal, upward lift with curl, alpha hold then ease out.
 - Pass 4: hidden tab finishes at once, ResizeObserver finishes the run and resizes, unmount and new-run cleanup cancel rAF and clear, dt clamped to 50ms, DPR cap 2, canvas hidden unless the deck is armed (so no stray canvas with no JS or reduced motion). Checked 8 viewport sizes (no overlap, counter inside card, no card scrollbar, no page overflow), 0 focusables inside `.home-story`, canvas `aria-hidden="true"` / `pointer-events: none` / z-index 4, all three headings in `innerText`, reduced motion static, no-JS static with 3 figures, guided walk 0 `getUserMedia`, 0 idle rAF after rapid retarget, 22 tests pass.
@@ -586,3 +586,25 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spot: the cloud was still a little even and starfield-like across the card, especially on the 1440 frames at the swap.
 - (b) Idea (brief §3.2 count floor): reduce the dust count to 270 desktop / 150 phone, keeping the same mix, size and drift.
 - (c) Keep: the thinner cloud reads as quiet ash, leaves the dark card visible under it, and is cheaper to draw.
+
+### Round 6
+- (a) Weak spots: none. Fresh 1440 and 390 frames at 150/350/500/650/850 ms: old slide fades softly, dust lifts and drifts right, swap shows dark card with dust only, new slide returns slowly, canvas clears.
+- (b) None added.
+- (c) Keep: rounds 1–5.
+
+### Round 7
+- (a) Weak spots: none. Fresh 1440 and 390 frames after round 5: dust is sparse and quiet, the swap sits on the dark card with dust only, the new slide fades back slowly and lands with the figure settle; reverse and rapid scroll play the same dissolve.
+- (b) None added.
+- (c) Keep: everything from rounds 1–5. Two clean rounds in a row (6 and 7); taste rounds stop.
+
+## Dissolve — Pass 8 docs and Pass 9 final gate
+
+- `docs/ui-direction.md`: story deck section retitled and the old transition paragraphs replaced by the dissolve spec (timeline, fade curves, `DissolveRun`, dust rules, reduced motion and no-JS behaviour).
+- `docs/ui-worklog.md`: earlier transition notes reworded to point at the removed transition, so no old-transition name remains; taste rounds 1–7 and this final gate logged.
+- Final gates: `npm run typecheck` pass, `npm run lint` pass, `npm test` 22 pass / 0 fail, `npm run build` pass (routes `/`, `/_not-found`, `/dev/replay`, `/notes`).
+- Dissolve frames on the final build at 1440×900 and 390×844 for 1→2 and 2→3 (150, 350, 500, 650, 850 ms): old slide fades softly, dust lifts and drifts right, swap shows the dark card with dust only, new slide returns slowly, canvas cleared. Reverse 3→2 and rapid 0→1→2 end on the newest slide, with no stuck `data-leaving`, no double `data-active`, canvas coverage 0 after the run and 0 idle rAF.
+- Story layout at 1440×900, 1280×720, 1100×800, 900×700, 768×1024, 390×844, 360×740, 320×640: no overlap, counter inside card, no card scrollbar, no page overflow; phone tiers unchanged.
+- Keyboard: 0 focusable elements inside `.home-story`; Tab walk header → closing CTA rings every stop. Canvas `aria-hidden="true"`, `pointer-events: none`, z-index 4. All three slide headings in `innerText` in every state.
+- Reduced motion: deck not armed, pin static, 3 static slides, canvas `display: none`, 0 animations, headings full ink. No-JS: 3 stacked slides with SVG figures, canvas hidden, hero fallback intact.
+- Copy and guided walk: `SAFETY_TEXT` exact on Home, Setup, Review and Notes; fixed strings unchanged; Home → Setup → Guided → 6 steps → Review makes 0 `getUserMedia` calls. Console: only the favicon 404.
+- Hygiene: zero old-transition name matches in `src/` or `docs/`; no new deps, no new hex outside the palette, no `console.log`, no `TODO`; only `src/components/**`, `src/app/globals.css` and `docs/**` touched; temp server on 3001 stopped; `git status` clean; nothing pushed.
