@@ -506,3 +506,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spots: the story helper line ("Stay in view…", "Count out loud…") used `--faint` at 14px, below 4.5:1 on the dark card; the 320 chip rows sat tight above the counter.
 - (b) Fix: `.story-helper` colour changed from `--faint` to `--mute` (same size/line-height). Tried a small chip gap bump on short screens and kept the existing 6px gap (no change).
 - (c) Keep: helper line now meets contrast, spacing unchanged.
+
+### Round 2
+- (a) Weak spots: with the copy left-aligned in a 720px column under a centred graphic, the slide felt lopsided on desktop; the 390 view kept the whole block pushed left.
+- (b) Idea (brief §3.1): centre the copy inside the column — `text-align: center` on `.story-copy`, auto margins on `.story-para`, centred ticks/verdict chips and stats.
+- (c) Keep: centred copy column. Checked 1440, 900, 390, 320: no overflow, counter still bottom-right, chips wrap cleanly.

@@ -535,6 +535,7 @@
     max-width: 720px;
     min-width: 0;
     margin: 0 auto;
+    text-align: center;
   }
 
   .story-title {
@@ -546,7 +547,7 @@
   }
 
   .story-para {
-    margin-top: 10px;
+    margin: 10px auto 0;
     max-width: 52ch;
     font-size: 16px;
     line-height: 1.5;
@@ -567,6 +568,7 @@
   .story-ticks {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
     margin: 0;
     padding: 0;
@@ -606,6 +608,7 @@
   .story-stat {
     padding: 8px 12px;
     background: var(--surface);
+    text-align: center;
   }
 
   .story-stat dt {
@@ -632,6 +635,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
   }
 
