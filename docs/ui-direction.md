@@ -1,18 +1,18 @@
 # UI direction
 
-- Source brief: `HackTheCure-UI-Finish-Prompt.md` sections 6-7; reference notes in `HackTheCure-UI-Direction.md`.
-- Direction: a calm measuring instrument. Light paper, ink type, hairlines, one state colour at a time. Cards only where a block needs a surface.
-- Fonts: Instrument Sans for headings (display), Atkinson Hyperlegible for body and controls, weights 400 and 700. No italic, no uppercase tracking.
-- Colour tokens live in `src/app/globals.css` `:root` and are the only colours allowed:
-  - paper `#f4f6f1`, card `#ffffff`, ink `#13211c`, body `#31443e`, muted `#54685f`
-  - line `#d7e0d8`, line-strong `#6e8479`
-  - pass `#14654a`, pass-soft `#dcefe4`
-  - retry `#8a5300`, retry-ink `#6f4300`, retry-soft `#fbefd2`
-  - error `#8e2333`, error-soft `#f9e5e8`, emergency `#b3141f`, focus `#2d3fb8`
-  - pass-bright `#86d3ad` (accent text on ink), paper-deep `#e9ede4` (track fills)
-- Rule: no colour outside that table. Use tokens in components, never raw hex values. If a pair fails contrast, pick another pair from the table, do not invent a colour.
-- Focus: 3px solid `--focus`, 3px offset, 8px radius, `outline` only.
-- Shape: 48px minimum targets, pill buttons and chips, hairline borders, 16px cards, soft card shadows (`--shadow-card`, `--shadow-lift`). Dark ink bands (`bg-ink`) hold the Home hero, the Setup viewfinder, and the guided-mode bar. No gradients, blur, dark mode, purple, emoji, or icon packs.
-- Motion: 180ms ease-out swaps, 240ms for slow changes, linear timers. Reduced motion removes non-timer motion; the ring and timer keep moving.
-- Copy: sentence case, honest limits, one fix per try. Safety text (`SAFETY_TEXT`) is always visible, word for word.
-- Layout: Home 1120px frame; Setup and Practice 480px column (520 with gutters); Review and Notes 680px.
+- Source brief: `HackTheCure-UI-Dark-Prompt.md` (AfterShock look: black page, teal primary, red warning/emergency, amber retry). Dark only; no light mode, no theme toggle.
+- Structure and type follow AfterShock: sticky dark glass nav, one big rounded hero panel with a flat inline SVG illustration and glass status bubbles, mono eyebrow labels, numbered sections (`01 — What it checks`, `02 — How a try works`, `03 — Limits and safety`), hairline ruled tables, big mono numbers, rectangle buttons.
+- Fonts: Geist (400–700) for everything; Geist Mono (400–500) for numbers, labels, eyebrows, table cells, step counters, ring value; STIX Two Text italic for at most one editorial `one clear fix` on Home.
+- Colour tokens live in `src/app/globals.css` `:root` and are the only colours allowed (dark table in prompt 3.1):
+  - bg `#070a0a`, bg-2 `#0b1010`, surface `#101616`, box `#131a1a`, line `#223030`, line2 `#334747`
+  - ink `#eaf2ee`, body `#c3d2cc`, mute `#93a69e`, faint `#5c706a`
+  - teal `#2ed3c2`, teal-bright `#6ff3e3`, teal-ink `#04211e`, teal-bg `rgba(46,211,194,.12)`, teal-line `rgba(46,211,194,.38)`
+  - red `#ff4d4f`, red-text `#ff7a7b`, red-bg `rgba(255,77,79,.14)`
+  - amber `#fbb315`, amber-text `#f7c64b`, amber-bg `rgba(251,179,21,.14)`
+  - focus `#8cf8ea`
+- Rule: no colour outside that table. Teal means go/pass/active/live, amber means retry/attention, red means error/emergency/delete only. No purple, no cream, no white background, no random gradients; the only gradient is the hero panel `linear-gradient(180deg, #0D1414 0%, #070A0A 100%)` plus low-alpha teal radial glows.
+- Shape: buttons and inputs 8px radius (rectangle, not pill), cards 14–18px, panels 20–24px, chips 6px, hairlines 1px; depth from borders and lighter surfaces. Glass (`backdrop-blur`) only on the sticky nav and the two hero bubbles. No soft shadows; only the hero/viewfinder glow is allowed.
+- Motion: Home sections only use `Reveal` (IntersectionObserver, 500ms `cubic-bezier(.16,1,.3,1)`); 150ms colour/border hovers; timers/ring stay linear with no CSS animation; reduced motion removes reveals, pulsing, and indeterminate bars.
+- Illustration values: step drawings use tokens plus the prompt 4.10 dark illustration values (`#1F8578` deep teal, `#C9B79C` skin); canvas fallbacks in `CameraStage` use the same token values.
+- Copy: sentence case, honest limits, one fix per try. `SAFETY_TEXT` is always visible, word for word, with the emergency sentence in `--red-text`.
+- Layout: 1200px max frame (Home, Notes 900px); Setup grid `1fr 480px`; Practice 560px single column; Review 720px.

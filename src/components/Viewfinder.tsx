@@ -25,7 +25,7 @@ export function CameraOffGuide() {
       aria-hidden="true"
       focusable="false"
       viewBox="0 0 200 240"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[78%] -translate-x-1/2 -translate-y-1/2 opacity-40"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[88%] -translate-x-1/2 -translate-y-1/2 opacity-25"
     >
       <g fill="none" stroke="var(--line2)" strokeWidth="1.5">
         <circle cx="100" cy="84" r="34" />

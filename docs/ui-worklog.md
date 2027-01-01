@@ -301,3 +301,20 @@ User feedback: the light pass looked like plain white pages. Changes:
 - `DevReplay.tsx`: classes moved to the dark tokens (surface cards, box inputs, teal selected radio, amber `Development only`, red error panel, mono report pre). Logic untouched.
 - Cleanup: removed the temporary old-token mapping from `@theme` in `globals.css`; `Button` now has only primary/secondary/quiet/danger; `Chip` only neutral/you-checked/teal/amber/red.
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Review, Notes, and DevReplay to the dark theme`.
+
+## Dark pass — round 1
+
+Screens looked at (production server `next start` on 127.0.0.1:3001, fresh screenshots in `/tmp/inhaler-ui-shots/dark-r1/`, 390×844 and 1440×900): Home top/checks/safety/full, Setup, Practice step 1 (guided), timer running, Review, Notes. Console events `[]`, no horizontal overflow at 320/390/640/768/1280/1440.
+
+(a) Still reads wrong:
+- Practice countdown ring (Shake timer) was amber while running; a live timer should read teal, amber only for the pre-pass hold.
+- Step rail clipped `06 After-care` mid-word in the 560px column at 1440.
+- `Preview stays on this device` pill overlapped the top-left teal corner bracket in Setup and Practice.
+- Camera-off framing guide was too strong; its head circle sat behind the text like a halo.
+
+(b) Leftover cream/white box, pill button, or old colour: none found.
+
+(c) Good and kept: hero panel with the flat inhaler illustration and two glass bubbles; teal/red/amber discipline (red only on the emergency sentence); ruled tables and mono labels on Home, Review, and Notes.
+
+Fixes: countdown ring tone teal; StepRail tighter gaps and 11/12px type so all six items fit at 560px (still scrolls on narrow); preview pill moved to top-centre; framing guide enlarged to 88% at 25% opacity.
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Dark taste round 1: teal countdown ring, fitted step rail, and clear viewfinder labels`.

@@ -554,6 +554,7 @@ export function PracticeScreen({
     if (timerKind === "countdown") {
       ringProgress = Math.min(1, timerUi.elapsedMs / duration);
       ringLabel = "step timer";
+      ringTone = "good";
       if (timerUi.status === "idle") {
         ringValue = `${(duration / 1000).toFixed(0)} s`;
       } else if (timerUi.status === "running") {
@@ -735,7 +736,7 @@ export function PracticeScreen({
                   className="viewfinder-inner relative aspect-[4/5] w-full"
                 >
                   <ViewfinderCorners />
-                  <div className="absolute left-4 top-4 z-20 rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
+                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
                     Preview stays on this device
                   </div>
                   {live.status === "streaming" ? (
