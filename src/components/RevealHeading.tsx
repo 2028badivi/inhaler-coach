@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 type HeadingTag = "h1" | "h2" | "h3";
 
@@ -93,13 +93,13 @@ export function RevealHeading({
     }
   });
 
-  return createElement(
-    as,
-    {
-      ref,
-      className: `rv-head ${className}`,
-      "aria-label": text,
-    },
-    content,
-  );
+  const props = {
+    ref,
+    className: `rv-head ${className}`,
+    "aria-label": text,
+  };
+
+  if (as === "h1") return <h1 {...props}>{content}</h1>;
+  if (as === "h2") return <h2 {...props}>{content}</h2>;
+  return <h3 {...props}>{content}</h3>;
 }
