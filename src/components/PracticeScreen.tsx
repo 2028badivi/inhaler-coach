@@ -34,6 +34,7 @@ import { StepRail } from "./StepRail";
 import { TimelineStrip } from "./TimelineStrip";
 import { TimerRing } from "./TimerRing";
 import { VerdictBlock, type VerdictTone } from "./VerdictBlock";
+import { ViewfinderCorners } from "./Viewfinder";
 
 type UiPhase = "watching" | "passed" | "failed" | "unchecked" | "self";
 type TimerStatus = "idle" | "running" | "done";
@@ -657,20 +658,20 @@ export function PracticeScreen({
   let verdictFix: string | null = null;
   let verdictDetail: string | null = null;
   if (phase === "passed") {
-    verdictWord = "PASS";
+    verdictWord = "Pass";
     verdictTone = "pass";
     verdictDetail = feedback?.detail ?? null;
   } else if (phase === "failed") {
-    verdictWord = "TRY AGAIN";
+    verdictWord = "Retry";
     verdictTone = "retry";
     verdictFix = feedback?.correction ?? null;
     verdictDetail = feedback?.detail ?? null;
   } else if (phase === "unchecked") {
-    verdictWord = "NOT CHECKED";
+    verdictWord = "Not checked";
     verdictTone = "unchecked";
     verdictDetail = feedback?.detail ?? null;
   } else if (phase === "self") {
-    verdictWord = "YOU CHECKED";
+    verdictWord = "You check this";
     verdictTone = "you-checked";
     verdictDetail = feedback?.detail ?? null;
   }
@@ -681,43 +682,39 @@ export function PracticeScreen({
 
   return (
     <div className="min-h-dvh pb-16">
-      <div className="mx-auto w-full max-w-[520px] px-5 pt-3">
+      <div className="mx-auto w-full max-w-[560px] px-5 pt-4">
         {/* Top bar */}
         <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={handleExit}
-            className="inline-flex min-h-[48px] items-center text-[16px] text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink"
-          >
+          <button type="button" onClick={handleExit} className="btn btn-quiet">
             Exit
           </button>
-          <span className="text-[16px] leading-[1.4] text-muted">
+          <span className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
             Step {stepIndex + 1} of {STEPS.length}
           </span>
         </div>
 
         <StepRail currentStep={stepIndex} results={results} />
 
-        <main className="mt-4">
+        <main className="mt-6">
           {/* Instruction */}
           <div key={stepIndex} className="step-enter">
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-[clamp(28px,4.2vw,40px)] font-bold leading-[1.15] text-ink focus:outline-none"
+            className="text-[clamp(32px,4.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink focus:outline-none"
           >
             {step.instruction}
           </h1>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Chip>
               <ChipGlyph kind={chipGlyph} />
               {chipLabel}
             </Chip>
             {mode === "camera" && (stepIndex === 0 || stepIndex === 2) && (
               <span
-                className={`text-[16px] font-bold leading-[1.3] ${
-                  device ? (deviceUpright ? "text-pass" : "text-retry-ink") : "text-muted"
+                className={`font-mono text-[12px] leading-[1.3] tabular-nums ${
+                  device ? (deviceUpright ? "text-teal" : "text-amber-text") : "text-mute"
                 }`}
               >
                 {device
@@ -728,49 +725,52 @@ export function PracticeScreen({
           </div>
           </div>
 
-          {/* Stage or calm placeholder */}
-          <section aria-label="Camera preview" className="mt-4">
+          {/* Stage or slim guided bar */}
+          <section aria-label="Camera preview" className="mt-5">
             {mode === "camera" ? (
-              <CameraStage
-                live={live}
-                overlayMode={liveOverlay}
-                className="aspect-[4/5] w-full rounded-3xl border border-line bg-card"
-              >
-                <div className="absolute left-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
-                  Preview stays on this device
-                </div>
-                {live.status === "streaming" ? (
-                  <div className="absolute right-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
-                    {micOn ? "Mic on" : "Mic off"}
+              <div className="viewfinder w-full">
+                <CameraStage
+                  live={live}
+                  overlayMode={liveOverlay}
+                  className="viewfinder-inner relative aspect-[4/5] w-full"
+                >
+                  <ViewfinderCorners />
+                  <div className="absolute left-4 top-4 z-20 rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
+                    Preview stays on this device
                   </div>
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
-                    <p className="text-[20px] font-bold leading-[1.3] text-ink">
-                      Camera off. You will check this step yourself.
-                    </p>
-                  </div>
-                )}
-              </CameraStage>
+                  {live.status === "streaming" ? (
+                    <div className="absolute right-4 top-4 z-20 rounded-[6px] border border-line2 bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-body">
+                      {micOn ? "Mic on" : "Mic off"}
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center px-6 text-center">
+                      <p className="text-[18px] font-semibold leading-[1.3] text-ink">
+                        Camera off. You will check this step yourself.
+                      </p>
+                    </div>
+                  )}
+                </CameraStage>
+              </div>
             ) : (
-              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-ink px-5 py-3.5 text-paper">
-                <p className="text-[18px] font-bold leading-[1.3]">
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[12px] border border-line bg-surface px-4 py-3">
+                <p className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-teal">
                   Guided mode. No camera.
                 </p>
-                <span className="rounded-full border border-white/20 px-3 py-1 text-[14px] leading-[1.4] text-paper/70">
+                <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
                   Preview stays on this device
                 </span>
               </div>
             )}
             {cameraCheck && step.cannotCheck && (stepIndex === 0 || stepIndex === 2) && (
-              <p className="mt-2 text-[16px] leading-[1.5] text-muted">
+              <p className="mt-2 text-[13px] leading-[1.5] text-mute">
                 The camera cannot check: {step.cannotCheck}
               </p>
             )}
           </section>
 
           {/* Demo */}
-          <figure className="mt-4 rounded-3xl border border-line bg-card p-5 shadow-card">
-            <figcaption className="text-[16px] leading-[1.4] text-muted">Demonstration</figcaption>
+          <figure className="mt-5 rounded-[18px] border border-line bg-surface p-4 sm:p-5">
+            <figcaption className="mono-label mono-label-quiet">Demonstration</figcaption>
             <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[400px]" />
           </figure>
 
@@ -806,17 +806,17 @@ export function PracticeScreen({
                   size={240}
                 />
                 {ringNote && (
-                  <p className="mt-2 text-[16px] leading-[1.5] text-muted">{ringNote}</p>
+                  <p className="mt-3 text-[13px] leading-[1.5] text-mute">{ringNote}</p>
                 )}
               </div>
             )}
             {(stepIndex === 1 || stepIndex === 5) && (
-              <p className="text-[16px] leading-[1.5] text-muted">
+              <p className="text-[13px] leading-[1.5] text-mute">
                 You check this step yourself.
               </p>
             )}
             {phase === "watching" && hintTone === "warn" && liveHint ? (
-              <p className="mt-3 text-[18px] font-bold leading-[1.5] text-retry-ink">{liveHint}</p>
+              <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-amber-text">{liveHint}</p>
             ) : null}
           </section>
 
@@ -851,11 +851,7 @@ export function PracticeScreen({
           {phase === "watching" && (
             <div className="mt-4 flex flex-col gap-3">
               {stepIndex === 0 && (
-                <button
-                  type="button"
-                  onClick={skipShake}
-                  className="inline-flex min-h-[48px] items-center justify-center text-[16px] text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink"
-                >
+                <button type="button" onClick={skipShake} className="btn btn-quiet">
                   My label says not to shake
                 </button>
               )}
@@ -884,7 +880,7 @@ export function PracticeScreen({
                     </Button>
                   )}
                   {timerUi.status !== "idle" && (
-                    <Button variant="text" onClick={restartTimer}>
+                    <Button variant="quiet" onClick={restartTimer}>
                       Restart timer
                     </Button>
                   )}
@@ -909,12 +905,12 @@ export function PracticeScreen({
                     </Button>
                   )}
                   {timerUi.status === "running" && (
-                    <Button variant="text" onClick={restartTimer}>
+                    <Button variant="quiet" onClick={restartTimer}>
                       Restart timer
                     </Button>
                   )}
                   {timerUi.status === "running" && (
-                    <p className="text-center text-[16px] leading-[1.5] text-muted">
+                    <p className="text-center text-[13px] leading-[1.5] text-mute">
                       Stop before 5 s to retry. At 10 s the timer stops by itself.
                     </p>
                   )}
@@ -932,7 +928,7 @@ export function PracticeScreen({
                   <Button variant="primary" size="lg" className="w-full" onClick={stopHold}>
                     {autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
                   </Button>
-                  <p className="text-center text-[16px] leading-[1.5] text-muted">
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
                     The timer runs by itself. Stop early only if you need to.
                   </p>
                 </>
@@ -953,7 +949,7 @@ export function PracticeScreen({
                   >
                     Try again
                   </Button>
-                  <p className="text-center text-[16px] leading-[1.5] text-muted">
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
                     Only this step repeats.
                   </p>
                 </>
@@ -962,7 +958,7 @@ export function PracticeScreen({
                   <Button variant="primary" size="lg" className="w-full" onClick={advanceStep}>
                     Next
                   </Button>
-                  <p className="text-center text-[16px] leading-[1.5] text-muted">
+                  <p className="text-center text-[13px] leading-[1.5] text-mute">
                     {stepIndex >= 5
                       ? "Opening your review…"
                       : `Next up: ${STEPS[stepIndex + 1].name}`}
@@ -972,7 +968,9 @@ export function PracticeScreen({
             </div>
           )}
 
-          <p className="mt-6 text-[16px] leading-[1.5] text-muted">{LABEL_NOTE}</p>
+          <p className="mt-8 border-t border-line pt-5 font-mono text-[12px] leading-[1.6] text-mute">
+            {LABEL_NOTE}
+          </p>
           </div>
         </main>
       </div>

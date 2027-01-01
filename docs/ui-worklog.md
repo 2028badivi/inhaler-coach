@@ -286,3 +286,10 @@ User feedback: the light pass looked like plain white pages. Changes:
 - Controls panel: surface card 18px radius with hairline rows; device radio cards with teal border + `--teal-bg` when chosen, spacer card in `--box` marked Later; Camera and Microphone rows with chips (teal Ready / red Blocked / neutral) and 48px mic switch (teal when on); Setup checks with mono status `Waiting` / `OK` / `Fix` / `Off` (prompt 4.9 wording) and 6px dots; one-fix block (teal / amber / neutral tint); error panel in `--red-bg` with `--red-text`; primary `Start practice`, quiet `Use guided mode instead`, `Stop camera`.
 - Kept all live-engine wiring, stable hold, auto-start path and `live.stop()` calls.
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Setup to the dark viewfinder layout`.
+
+## Dark re-skin — Pass 5 (Practice)
+
+- `PracticeScreen.tsx`: 560px column; top bar `Exit` quiet + mono `Step X of 6`; single-row `StepRail`; `h1` 32–44px 600 tight tracking; chip row with mono chip and mono upright/tilted readout; camera stage in `.viewfinder` with teal corner brackets and mono glass pills; guided mode uses a slim surface bar (`Guided mode. No camera.` mono teal, `Preview stays on this device` mono mute) instead of a big empty box; demo card surface 18px radius 1px line with mono `Demonstration` caption; measurement area, ring (240px) and `VerdictBlock`; `LABEL_NOTE` mono 12px under a hairline.
+- Verdict words set to the prompt 2 list: `Pass`, `Retry`, `Not checked`, `You check this` (was uppercase PASS / TRY AGAIN / NOT CHECKED / YOU CHECKED).
+- All step flow, timers, trackers, auto-advance, self-check and engine wiring untouched.
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Practice to the dark theme`.
