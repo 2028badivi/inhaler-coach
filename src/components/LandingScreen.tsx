@@ -6,6 +6,8 @@ import { Button } from "./Button";
 import { AppFooter } from "./Footer";
 import { AppHeader } from "./Header";
 import { HomeHero } from "./HomeHero";
+import { HomeStory } from "./HomeStory";
+import { RevealHeading } from "./RevealHeading";
 import { Reveal } from "./Reveal";
 import { SafetyNotice } from "./SafetyNotice";
 
@@ -152,6 +154,45 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="border-t border-line py-16 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div>
+              <RevealHeading
+                as="h2"
+                accent="one clear breath."
+                className="text-[clamp(32px,4.6vw,48px)] font-medium leading-[1.02] tracking-[-0.03em] text-ink"
+              >
+                {"Six steps,\none clear breath."}
+              </RevealHeading>
+              <p className="mt-5 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
+                A browser coach that checks your inhaler technique and gives one clear fix per
+                try.
+              </p>
+              <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
+                Do the step, then tap I did it.
+              </p>
+            </div>
+            <ol
+              aria-label="The six steps"
+              className="step-strip grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3 lg:grid-cols-2"
+            >
+              {STEPS.map((step, index) => (
+                <li
+                  key={step.id}
+                  className="flex items-center gap-3 bg-surface px-4 py-3.5 font-mono text-[12px] leading-[1.4]"
+                >
+                  <span className="tabular-nums text-teal">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-ink">{step.railName}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="border-t border-line py-10 lg:py-16" aria-label="How a try works">
+          <HomeStory />
         </section>
 
         <Reveal className="py-12 lg:py-20">
