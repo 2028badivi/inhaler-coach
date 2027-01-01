@@ -333,3 +333,27 @@ Screens looked at (production server on 127.0.0.1:3001, fresh screenshots in `/t
 
 Fixes: the Pass bubble is static under the illustration below `sm` and absolute at `sm+`; removed the bare numeric eyebrows on Notes.
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Dark taste round 2: keep the hero bubble off the mouthpiece and tidy Notes heads`.
+
+## Dark pass — round 3
+
+Screens looked at (production server on 127.0.0.1:3001, fresh screenshots in `/tmp/inhaler-ui-shots/dark-r3/`, 390×844 and 1440×900): Home top/checks/safety/full, Setup, Practice step 1 (guided), timer running, Review, Notes. Console events `[]`, no horizontal overflow at 320/390/640/768/1280/1440. Round 2 fixes verified: the Pass bubble now sits under the illustration at 390, clear of the mouthpiece; Notes heads are clean.
+
+(a) None.
+
+(b) None.
+
+(c) Good and kept: the hero panel with the flat inhaler and glass bubbles, teal/red/amber discipline (red only on the emergency sentence), ruled tables and mono labels across Home, Review, and Notes.
+
+No files changed; round is clean.
+
+## Dark pass — Pass 8 (final gate)
+
+- `npm run typecheck`, `npm run lint`, `npm test` (22 pass, 0 fail), `npm run build` — all exit 0. Routes: `/`, `/_not-found`, `/dev/replay`, `/notes`.
+- Greps over `src/`: `f4f6f1`, `13211c`, `2d3fb8`, `14654a`, `8e2333`, `atkinson`, `instrument` — none. `dark:` — none. `linear-gradient` — only the allowed hero panel line in `globals.css`. `radial-gradient` — only the low-alpha teal hero glow. `backdrop` — only the sticky `Header` nav and the two Landing hero bubbles. `rounded-full` — dots, the `TimerRing` wrapper, and the mic switch track/knob only. `console.log` — none. `TODO` — none. Other raw hex: `layout.tsx` themeColor `#070A0A` (required), illustration values `#1F8578`/`#C9B79C` (prompt 4.10), canvas fallbacks in `CameraStage.tsx`.
+- Safety text: the `<p>` inside the notice has `innerText` equal to `SAFETY_TEXT` word for word (388 chars) on Home, Setup, Review, and Notes.
+- Contrast (calculated from the tokens): mute/bg 7.75, mute/surface 7.13, body/surface 11.68, body/bg 12.69, ink/bg 17.44, teal/bg 10.61, teal-ink/teal 9.03, red-text/surface 7.25, red-text on red-bg+surface 6.23, amber-text/surface 11.44, amber-text on amber-bg+surface 8.74, focus/bg 15.83, focus/surface 14.57. All text pairs pass 4.5:1 (`--faint` is used only for disabled/upcoming).
+- Guided mode: 0 `getUserMedia` calls across the six-step walk; network hosts only `http://127.0.0.1:3001`; `/dev/replay` shows the 404 page in production; console errors `[]`.
+- Targets at 390px: no interactive control under 44px tall or 24px wide on Home, Review, Notes.
+- Camera mode in headless Chrome is still unverified (models never finish loading, no real inhaler view).
+- Server on port 3001 stopped. `git status` clean on `ui/screens`. Not pushed.
+- Final commit: `Finish the dark re-skin: rounds, cleanup, and final report`.
