@@ -47,18 +47,6 @@
   --color-emergency: var(--emergency);
   --color-focus: var(--focus);
 
-  /* Temporary map: old names point at the new tokens until Pass C ends. */
-  --color-surface: var(--paper);
-  --color-ink-soft: var(--body);
-  --color-ink-faint: var(--muted);
-  --color-brand: var(--pass);
-  --color-brand-deep: var(--pass);
-  --color-brand-mist: var(--pass-soft);
-  --color-accent-ink: #ffffff;
-  --color-amber: var(--retry);
-  --color-amber-soft: var(--retry-soft);
-  --color-good: var(--pass);
-  --color-good-soft: var(--pass-soft);
 }
 
 @layer base {

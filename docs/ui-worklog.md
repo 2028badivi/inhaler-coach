@@ -112,7 +112,34 @@ What the current UI does well (keep):
 - Gate B: typecheck pass, lint pass (fixed `no-html-link-for-pages` by using `next/link` in `Header.tsx`), build pass. Dev server `/` returns 200 and compiles. No dark token values remain in `globals.css`.
 - Commit: `Add light theme tokens, Atkinson Hyperlegible, and shared UI primitives`.
 
+## Pass C — Screens
+
+Order: Home -> Notes -> Setup -> Practice -> Review.
+
+### Home
+- Changes: rebuilt `LandingScreen.tsx` to 6.8/7.1: plain masthead wordmark + `What it cannot check` / `Safety notice` links, ink headline `See the step. Fix the step.`, one primary `Start practice`, meta lines (`About 2 minutes. Placebo or empty inhaler.` and `No account. No uploads. Video stays in your browser.`), six step marks row, `What it checks` block with the camera checks list, the four verbatim limits, and `See how the checks work` details list, full `SafetyNotice` on card, footer line. Removed pill badge, second button, icon row, demo grid, and dark colours.
+- Gate: screenshots at 390/1280, console clean, typecheck + lint pass. Fixed masthead so the wordmark stays on one line and the links wrap under it at 390px. Commit `Re-skin Home to the measuring-instrument direction`.
+
+### Notes
+- Changes: new `src/app/notes/page.tsx` (static server component) with the blocks in 7.5 in order: limits list with the four verbatim items and `cannotCheck` text, general line, `What it does check` from `checkSummary`, `Steps differ by brand` + `LABEL_NOTE`, the starting-values line, full `SafetyNotice`, Privacy block, back link at top.
+- Gate: 390/1280 screenshots, one `h1`, console clean, typecheck + lint pass. Commit `Add the Notes page for limits, checks, and privacy`.
+
+### Setup
+- Changes: rebuilt `SetupScreen.tsx` to 7.2: `Setup check` + `Two permissions. The camera is optional.`, safety notice visible above the camera button, inhaler type with `Inhaler only` selected and spacer marked `Later` (disabled with reason), Camera and Microphone rows on card with state chips and hairline, 48px mic switch, four live checks with word states + 8px dots + details, one-fix block, `Start practice` primary disabled with a plain reason, `Use guided mode instead` text button + guided calm line, camera-denied `--error-soft` block with retry and `Practice without the camera`, loading line `Loading the camera checks…` with a static 2px bar. Kept all live-engine wiring, stable-state hold, auto-start path, and `live.stop()` paths. Removed the dev replay link from the user screen.
+- Gate: screenshots at 390/1280, console clean, typecheck + lint pass. Fixed mic chip showing `Blocked` before the camera started. Commit `Re-skin Setup to the measuring-instrument direction`.
+
+### Practice
+- Changes: rebuilt `PracticeScreen.tsx` to 7.3 in a centred 480px column (520px frame with 20px gutters): top bar `Exit` + `Step X of 6`, `StepRail` (six marks, ink current pill, pass-soft done, outline upcoming, horizontal scroll on mobile), instruction as the `h1` + one status chip (`Camera checks this`, `Camera and mic check this`, `Timer and mic check this`, `You check this`, `Not checked`), 4:5 stage with `Preview stays on this device` tag or calm guided placeholder, `Demonstration` card, measurement strip/ring, `VerdictBlock` (PASS / TRY AGAIN / NOT CHECKED / YOU CHECKED, one fix from the engine, measured numbers, live region), `TimelineStrip` after a Press & breathe miss, actions (`Next` immediate + 1100ms auto-advance kept, `Try again`, timer buttons, `I did it`, `My label says not to shake`), `LABEL_NOTE`. Kept all engine calls, trackers, thresholds, timers, skip, and retry logic. Added live strip state (shake changes, position value, press state) from real engine data.
+- Supporting files: `TimerRing.tsx` rebuilt as determinate ring with pass tick at 5 s and goal tick at 10 s, ink fill before pass; `StepRail.tsx`; `TimelineStrip.tsx` rebuilt as two-lane press/breath strip; new `MeasurementStrip.tsx` (`ShakeStrip`, `PositionStrip`, `PressBreatheStrip`, all `aria-hidden`); `CameraStage.tsx` overlay colours read from tokens (pass/retry/line-strong/card/ink), no drawing logic change; `illustration.ts` + `StepDemo.tsx` re-coloured to tokens, 400/700 weights only, no animation existed so it is static; `Button.tsx` accepts a `ref` for focus management.
+- Gate: full guided walk at 390 and 1280 with screenshots of all six steps + Review, console clean, typecheck + lint + build pass. Fixed duplicate `fontWeight` in `StepDemo` and double-rotated ring ticks. Commit `Re-skin Practice to the measuring-instrument direction`.
+
+### Review
+- Changes: rebuilt `ReviewScreen.tsx` to 7.4: `Your practice run`, fact line `Camera checks passed: X of 4` or `Guided mode: you checked each step.` (no ring/score), six rows with chips (`Seen`, `Needs practice`, `Not checked`, `You checked`) and detail, `Try again` (first missed step) or `Practice again from the start` when nothing failed, `See the correct steps` toggle with demos and checks, one correction block in retry-soft/retry-ink or `No corrections this time.`, last-five camera tries list + `Clear history` with a confirm step (Escape cancels), always-visible `What we could not check` with the four verbatim limits, full `SafetyNotice`. Removed the old score ring and dark cards.
+- Gate: 390/1280 screenshots, console clean, typecheck + lint + build pass. Commit `Re-skin Review and remove the unused old icons`.
+- Cleanup: deleted `Icons.tsx` (no imports left) and `CameraGuide.tsx` (replaced by the calm placeholder). Updated `DevReplay.tsx` to the new token names and removed the temporary old-token mapping from `@theme`. Commit `Remove old icons and finish the token cleanup`.
+
 ## Pass log
 
 - Pass A (audit): complete. Gate A green.
 - Pass B (foundation): complete. Gate B green.
+- Pass C (screens): complete. Gate C green.
