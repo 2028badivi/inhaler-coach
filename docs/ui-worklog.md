@@ -440,3 +440,21 @@ No files changed. Two clean rounds in a row; taste rounds stop.
 - Gates: typecheck, lint, test (22 pass), build — see final report.
 - Copy: `SAFETY_TEXT` innerText exact (388 chars) on Home, Setup, Review and Notes; guided walk to Review made 0 `getUserMedia` calls on the final build.
 - Server on 3001 stopped. `git status` clean on `ui/screens`. Not pushed.
+
+## Family focus, centred story slides, vortex — Pass 0 plan
+
+Baseline at `646ca9a`: typecheck, lint, test (22 pass), build all green.
+
+Copy changes planned (parents and children; all fixed strings, numbers and limits stay word for word):
+- `layout.tsx`: metadata description → parents and children.
+- `HomeHero.tsx`: kicker "For parents and children"; h1 "Learn it together. / Get the step right." (accent "Get the step right."); lede with "one clear fix" STIX emphasis; 4 captions lightly parent/child framed.
+- `LandingScreen.tsx`: intro paragraph → parents and children; 01 parent sentence; 02 helper line; 03 optional line.
+- `HomeCta.tsx`: one line "Sit beside your child. Take one try together." above the fixed lines.
+- `HomeStory.tsx`: kickers "What the camera sees" / "What it hears" / "One clear fix"; paragraphs and short parent helpers per scene; data strings unchanged.
+- `notes/page.tsx`: intro "your child's lungs"; one parent line; privacy line "The last five tries…".
+- `SetupScreen.tsx`, `PracticeScreen.tsx`, `ReviewScreen.tsx`: one parent helper line each, near the heading.
+- `steps.ts`: `summary` lines only, parent-facing, same numbers.
+
+New story structure: `.home-story` (320vh) → `.story-pin` sticky → `.story-card` (24px radius, `#0d1414`, `--line2` border, clipped) → three `.story-slide` absolute grids (`minmax(0,1fr) auto`): centred `.story-figure` SVG on top, `.story-copy` (kicker, RevealHeading h2, paragraph, data row, `01 / 03` counter) at the bottom, plus `.story-vortex` canvas overlay. Active slide from passive scroll + rAF throttle on cached section rect. Reduced motion and no-JS: auto height, static stacked slides, no canvas.
+
+Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral angle, opacity ramp) → swap at t = 0.5 (`onMid` sets the new active slide under full cover) → spin-out (t 0.5..1, easeOutCubic, decelerating rotation, radial reveal, global alpha fade) → clear and stop rAF. Trigger only when the active index changes after first paint; minimum 180ms between starts; mid-flight change retargets the newest index; after finish, run once more if the scroll index differs; skip and swap instantly when `document.hidden` or reduced motion; cancel on unmount and resize. Canvas: `cell = clamp(round(min(w,h)/22), 14, 28)`, DPR cap 2, seeded tile table per resize, axis-aligned squares in ink + teal on the dark card. Duration 700ms desktop / 560ms phone.
