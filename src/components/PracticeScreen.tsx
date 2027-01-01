@@ -752,15 +752,13 @@ export function PracticeScreen({
                 )}
               </CameraStage>
             ) : (
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line bg-card">
+              <div className="relative flex min-h-[140px] w-full items-center justify-center overflow-hidden rounded-3xl border border-line bg-card px-6 pb-5 pt-12">
                 <div className="absolute left-4 top-4 rounded-full border border-line bg-card px-3 py-1 text-[14px] leading-[1.4] text-muted">
                   Preview stays on this device
                 </div>
-                <div className="flex h-full items-center justify-center px-6 text-center">
-                  <p className="text-[20px] font-bold leading-[1.3] text-ink">
-                    Guided mode. No camera.
-                  </p>
-                </div>
+                <p className="text-center text-[20px] font-bold leading-[1.3] text-ink">
+                  Guided mode. No camera.
+                </p>
               </div>
             )}
             {cameraCheck && step.cannotCheck && (stepIndex === 0 || stepIndex === 2) && (

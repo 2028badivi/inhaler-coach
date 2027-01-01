@@ -189,18 +189,16 @@ export function ReviewScreen({
             See the correct steps
           </Button>
         </div>
-        {!hasFail ? (
-          <p className="mt-2 text-[16px] leading-[1.5] text-muted">
-            {isGuided
-              ? "Start again from the first step."
-              : "Every checked step passed. Start again from the first step."}
-          </p>
-        ) : (
+        {hasFail ? (
           <p className="mt-2 text-[16px] leading-[1.5] text-muted">
             Starts at {STEPS[retryStart].name}. Earlier steps stay done.
             {mode === "camera" ? " The camera restarts first." : ""}
           </p>
-        )}
+        ) : mode === "camera" ? (
+          <p className="mt-2 text-[16px] leading-[1.5] text-muted">
+            Every checked step passed. Start again from the first step.
+          </p>
+        ) : null}
 
         {/* Correct steps reference */}
         {showSteps ? (

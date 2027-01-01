@@ -369,12 +369,11 @@ export function SetupScreen({
             <p className="mt-3 text-[16px] leading-[1.5] text-muted">
               Video stays in this tab. Nothing is uploaded or saved.
             </p>
+            <SafetyNotice className="mt-6" />
           </section>
 
           {/* Controls */}
           <div className="min-w-0 space-y-6">
-            <SafetyNotice />
-
             <aside aria-label="Setup controls" className="rounded-2xl border border-line bg-card p-5 sm:p-6">
               <fieldset>
                 <legend className="text-[20px] font-bold leading-[1.3] text-ink">
