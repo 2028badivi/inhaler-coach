@@ -122,7 +122,8 @@ export function buildDustField({
     const maxLife = Math.max(140, duration - delay - 20);
     const life = Math.min(maxLife, (0.45 + rand() * 0.45) * 1000 * (0.9 + 0.1 * scale));
     const speed = 18 + rand() * 52;
-    const drift = 8 + rand() * 18;
+    // A light draught to the right, like ash in still air.
+    const drift = 4 + rand() * 18;
     const wavelength = 0.5 + rand() * 0.7;
 
     particles.push({
@@ -131,7 +132,7 @@ export function buildDustField({
       size: pickSize(rand),
       color,
       delay,
-      vx: (rand() < 0.5 ? -1 : 1) * drift,
+      vx: drift,
       vy: -speed,
       curlAmp: 4 + rand() * 6,
       curlFreq: TAU / wavelength,

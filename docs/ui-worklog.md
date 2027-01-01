@@ -576,3 +576,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spot: the new slide arrived too quickly after the swap; the old `cubic-bezier(0.16, 1, 0.3, 1)` jumped most of the way in the first fifth of the 620 ms fade.
 - (b) Idea 7 from the menu: softer fade-in curve `cubic-bezier(0.3, 0.1, 0.2, 1)` for the incoming slide opacity and 6px rise, same 620 ms.
 - (c) Keep: at 650 ms the new slide is mid-fade and lands fully by 850 ms; the return reads as slow and soft on 1440 and 390.
+
+### Round 4
+- (a) Weak spot: random left/right drift made the dust read as a flat scatter rather than a light liftoff.
+- (b) Idea 3 from the menu: a gentle upward-right draught — sideways speed `4–22 px/s` to the right, same lift and curl.
+- (c) Keep: the ash now drifts like it is in still air; 1440 frames show a soft plume lifting up and to the right without busy motion.
