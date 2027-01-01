@@ -70,6 +70,8 @@ export function ReviewScreen({
   const [showSteps, setShowSteps] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const savedRef = useRef<string | null>(null);
+  const clearBtnRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (savedRef.current === attemptId) return;
@@ -77,6 +79,19 @@ export function ReviewScreen({
     const record = makeAttemptRecord(attemptId, results, mode, micUsed);
     setHistory(saveAttempt(record));
   }, [attemptId, micUsed, mode, results]);
+
+  useEffect(() => {
+    if (!confirmClear) return;
+    cancelRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setConfirmClear(false);
+        window.setTimeout(() => clearBtnRef.current?.focus(), 0);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmClear]);
 
   const passed = countCameraChecksPassed(results);
   const totalChecks = cameraCheckTotal();
@@ -249,9 +264,10 @@ export function ReviewScreen({
             </h2>
             {!confirmClear ? (
               <button
+                ref={clearBtnRef}
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                disabled={cameraTries.length === 0 && !cleared}
+                disabled={history.length === 0}
                 className="inline-flex min-h-[48px] items-center text-[16px] text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink disabled:text-muted disabled:decoration-line"
               >
                 Clear history
@@ -286,9 +302,6 @@ export function ReviewScreen({
             <div
               role="group"
               aria-label="Confirm clear history"
-              onKeyDown={(event) => {
-                if (event.key === "Escape") setConfirmClear(false);
-              }}
               className="mt-3 rounded-2xl border border-line bg-card p-4"
             >
               <p className="text-[18px] leading-[1.5] text-ink">
@@ -298,7 +311,14 @@ export function ReviewScreen({
                 <Button variant="secondary" onClick={handleConfirmClear}>
                   Clear history
                 </Button>
-                <Button variant="text" onClick={() => setConfirmClear(false)}>
+                <Button
+                  ref={cancelRef}
+                  variant="text"
+                  onClick={() => {
+                    setConfirmClear(false);
+                    window.setTimeout(() => clearBtnRef.current?.focus(), 0);
+                  }}
+                >
                   Cancel
                 </Button>
               </div>

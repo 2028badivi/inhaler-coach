@@ -138,8 +138,26 @@ Order: Home -> Notes -> Setup -> Practice -> Review.
 - Gate: 390/1280 screenshots, console clean, typecheck + lint + build pass. Commit `Re-skin Review and remove the unused old icons`.
 - Cleanup: deleted `Icons.tsx` (no imports left) and `CameraGuide.tsx` (replaced by the calm placeholder). Updated `DevReplay.tsx` to the new token names and removed the temporary old-token mapping from `@theme`. Commit `Remove old icons and finish the token cleanup`.
 
+## Pass D — States and motion
+
+- States seen (screenshots in `/tmp/inhaler-ui-shots/states/` at 390 and 1280): guided idle, guided `YOU CHECKED` self-check, `NOT CHECKED` via `My label says not to shake`, `TRY AGAIN` hold short with one fix from the engine and measured time, and Setup loading (`Loading the camera checks…`). Console clean on every walk.
+- Not reachable in headless Chrome (camera models never finish loading, and setup checks need a real face and inhaler): camera-live strips, camera pass, camera retry, press not-checked, camera denied, model error, mic off. Their markup and engine wiring were left intact; visual check pending a manual camera test.
+- Strips and ring show real values only: guided ring is the real timer; camera strips render `waiting for camera` when not ready and `not checked` where the camera cannot check; no placeholder numbers were added.
+- Motion: 180ms `step-enter` opacity fade on step change (inside `prefers-reduced-motion: no-preference`), 180ms button/chip colour transitions, 110ms linear strip marker. Verified with CDP emulation: normal mode step animation `step-enter` 0.18s; reduced mode `none` and transitions 0.001ms; ring has no CSS animation and keeps moving from its JS timer.
+- Gate: typecheck + lint + build pass. Commit `Add practice states, measurement strips, and motion rules`.
+
+## Pass E — Accessibility, contrast, layout
+
+- Keyboard walk (headless Chrome, real Tab/Enter keys): Home tab order is `What it cannot check` -> `Safety notice` -> `Start practice` -> `See how the checks work`, in visual order, each with a 3px `--focus` ring at 3px offset. Enter on `Start practice` opens Setup. Setup tab order: wordmark -> Back -> inhaler choice -> Start camera -> mic switch -> Use guided mode instead -> footer; no trap. In Practice, focus lands on the step `h1` at start and after each step change (`tabIndex={-1}`). Review: Enter opens `See the correct steps` (`aria-expanded=true`); `Clear history` opens the inline confirm group, focus moves to `Cancel`, Escape closes it and returns focus to `Clear history`; confirming clears `localStorage` and shows `History cleared from this browser.`. Enabled Clear history whenever any attempt exists (guided or camera) so the guided walk can clear it.
+- Contrast (`/tmp/contrast.mjs`, tokens read from `globals.css`): all 23 text pairs pass AA 4.5:1 (lowest 5.48:1 muted on paper). Focus 7.67:1 on paper, 8.35:1 on card; line-strong 3.68:1 on paper and 4.01:1 on card. Focus ring on the ink primary button is drawn 3px off the button edge, so it sits on the paper/card gap (7.67:1/8.35:1).
+- Layout: no horizontal overflow at 320, 390, 640, 768 or 1280 on `/`, `/notes`, Setup, Practice, Review. No interactive control under 44px tall or 24px wide (all buttons/links >= 48px tall or wide paddings). 640px covers a 1280px window at 200% zoom.
+- Structure: one `h1` per screen, one `main`; `header` on Home/Setup/Review/Notes, `footer` on Home/Setup/Review/Notes (added `AppFooter` to Setup); Practice is a focused flow with `main` and a `nav` step rail with `aria-current="step"`; live region `role=status aria-live=polite` on Practice and Review; camera canvas and strips `aria-hidden`; all controls have accessible names (mic switch uses `aria-labelledby`/`aria-describedby`).
+- Gate: typecheck + lint pass. Commit `Fix keyboard access, contrast, and responsive layout`.
+
 ## Pass log
 
 - Pass A (audit): complete. Gate A green.
 - Pass B (foundation): complete. Gate B green.
 - Pass C (screens): complete. Gate C green.
+- Pass D (states and motion): complete. Gate D green.
+- Pass E (accessibility, contrast, layout): complete. Gate E green.

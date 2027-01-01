@@ -6,6 +6,7 @@ import type { LiveEngineApi, LiveQuality } from "../hooks/useLiveEngine";
 import { CameraStage } from "./CameraStage";
 import { Button } from "./Button";
 import { Chip, type ChipTone } from "./Chip";
+import { AppFooter } from "./Footer";
 import { AppHeader } from "./Header";
 import { SafetyNotice } from "./SafetyNotice";
 
@@ -591,6 +592,8 @@ export function SetupScreen({
           </div>
         </div>
       </main>
+
+      <AppFooter />
     </div>
   );
 }
