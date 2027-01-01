@@ -420,3 +420,23 @@ Fixes: on phones the hero hides the two leader labels and tucks the stage label 
 (b) New idea: none kept this round; the fix itself was the work (short-screen hero tier).
 (c) Kept: the 390 hero composition and the desktop hero plate.
 Fixes: a `max-width: 767px and max-height: 720px` tier tightens the hero copy (title 34px, lede 15px, buttons 44px) and hides the hero small print (the same two lines repeat word for word in the closing CTA); the canvas uses a smaller scale and lower centre on short screens. 320×640 and 390×844 verified with fresh screenshots; no overflow. Commit `Home taste round 4: fit the hero on short phone screens`.
+
+### Home taste round 5
+
+(a) None. Fresh 1440 and 390 screenshots of hero (4 scroll points), story (3 scenes), the numbered sections, SafetyNotice, closing CTA, 768 and 320: no collision, no clipped text, no overflow.
+(b) None added.
+(c) Kept: the desktop hero (plate frame, SCROLL cue, leader labels, floor ruler), the 320 short-screen tier, the closing CTA with `one breath.` in Instrument Serif.
+No files changed.
+
+### Home taste round 6
+
+(a) None. Re-ran the full accessibility script on the final build: no overflow at 320/390/640/768/1024/1280/1440; keyboard walk intact with 3px focus ring; canvas DPR 1 and `aria-hidden`; reduced motion static (pano auto, pin and stage static, chars full ink, safety text present); no-JS h1 in ink with fallback SVG visible; `SAFETY_TEXT` exact on Home, Setup and Notes.
+(b) None added.
+(c) Kept: same as round 5.
+No files changed. Two clean rounds in a row; taste rounds stop.
+
+## Home rebuild — Pass 9 final gate
+
+- Gates: typecheck, lint, test (22 pass), build — see final report.
+- Copy: `SAFETY_TEXT` innerText exact (388 chars) on Home, Setup, Review and Notes; guided walk to Review made 0 `getUserMedia` calls on the final build.
+- Server on 3001 stopped. `git status` clean on `ui/screens`. Not pushed.
