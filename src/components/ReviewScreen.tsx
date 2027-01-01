@@ -30,8 +30,8 @@ import { StepDemo } from "./StepDemo";
 import { TimelineStrip } from "./TimelineStrip";
 
 const STATUS_META: Record<ReviewStatus, { label: string; tone: ChipTone }> = {
-  seen: { label: "Seen", tone: "pass" },
-  practice: { label: "Needs practice", tone: "retry" },
+  seen: { label: "Seen", tone: "teal" },
+  practice: { label: "Needs practice", tone: "amber" },
   not_checked: { label: "Not checked", tone: "neutral" },
   you_checked: { label: "You checked", tone: "you-checked" },
 };
@@ -120,22 +120,36 @@ export function ReviewScreen({
     <div className="min-h-dvh">
       <AppHeader onBrandClick={onHome} />
 
-      <main className="mx-auto w-full max-w-[680px] px-5 pb-10 pt-4 sm:px-8">
-        <h1 className="text-[clamp(32px,5vw,44px)] font-bold leading-[1.1] text-ink">
+      <main className="mx-auto w-full max-w-[720px] px-5 pb-12 pt-8 sm:px-8">
+        <h1 className="text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
           Your practice run
         </h1>
-        <p className="mt-2 text-[20px] font-bold leading-[1.5] text-ink">
-          {isGuided
-            ? "Guided mode: you checked each step."
-            : `Camera checks passed: ${passed} of ${totalChecks}`}
-        </p>
+
+        {isGuided ? (
+          <p className="mt-4 text-[16px] leading-[1.55] text-body">
+            Guided mode: you checked each step.
+          </p>
+        ) : (
+          <div className="mt-5">
+            <p className="sr-only">Camera checks passed: {passed} of {totalChecks}</p>
+            <div aria-hidden="true" className="inline-flex flex-col">
+              <span className="font-mono text-[clamp(34px,4vw,54px)] font-medium leading-none tracking-[-0.03em] tabular-nums text-teal">
+                {passed} <span className="text-[0.55em] text-mute">of {totalChecks}</span>
+              </span>
+              <span className="mono-label mono-label-quiet mt-3">Camera checks passed</span>
+            </div>
+          </div>
+        )}
 
         {/* The six steps */}
-        <section aria-labelledby="steps-heading" className="mt-8">
-          <h2 id="steps-heading" className="text-[28px] font-bold leading-[1.2] text-ink">
+        <section aria-labelledby="steps-heading" className="mt-10">
+          <h2
+            id="steps-heading"
+            className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink"
+          >
             Your six steps
           </h2>
-          <ol className="mt-4 border-t border-line">
+          <ol className="mt-4 overflow-hidden rounded-[14px] border border-line">
             {STEPS.map((step) => {
               const result = results[step.id];
               const meta = STATUS_META[result.status];
@@ -144,17 +158,22 @@ export function ReviewScreen({
                 result.metrics?.breathEndAt !== undefined &&
                 (result.outcome === "fail" || result.outcome === "unchecked");
               return (
-                <li key={step.id} className="border-b border-line py-4">
+                <li
+                  key={step.id}
+                  className="border-b border-line bg-surface p-4 last:border-b-0 sm:p-5"
+                >
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-                    <h3 className="text-[20px] font-bold leading-[1.3] text-ink">
-                      <span className="mr-2 tabular-nums text-muted">{step.id + 1}</span>
+                    <h3 className="flex items-baseline gap-2 text-[17px] font-semibold leading-[1.3] text-ink">
+                      <span className="font-mono text-[12px] tabular-nums text-teal">
+                        {String(step.id + 1).padStart(2, "0")}
+                      </span>
                       {step.name}
                     </h3>
                     <Chip tone={meta.tone}>{meta.label}</Chip>
                   </div>
-                  <p className="mt-1 text-[18px] leading-[1.5] text-body">{result.detail}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.55] text-body">{result.detail}</p>
                   {result.attempts > 1 ? (
-                    <p className="mt-1 text-[16px] leading-[1.4] text-muted">
+                    <p className="mt-1 font-mono text-[12px] leading-[1.4] text-mute">
                       Tried {result.attempts} times
                     </p>
                   ) : null}
@@ -190,42 +209,52 @@ export function ReviewScreen({
           </Button>
         </div>
         {hasFail ? (
-          <p className="mt-2 text-[16px] leading-[1.5] text-muted">
+          <p className="mt-3 text-[13px] leading-[1.5] text-mute">
             Starts at {STEPS[retryStart].name}. Earlier steps stay done.
             {mode === "camera" ? " The camera restarts first." : ""}
           </p>
         ) : mode === "camera" ? (
-          <p className="mt-2 text-[16px] leading-[1.5] text-muted">
+          <p className="mt-3 text-[13px] leading-[1.5] text-mute">
             Every checked step passed. Start again from the first step.
           </p>
         ) : null}
 
         {/* Correct steps reference */}
         {showSteps ? (
-          <section id="correct-steps" aria-label="The correct steps" className="mt-6">
-            <h2 className="text-[28px] font-bold leading-[1.2] text-ink">The correct steps</h2>
-            <p className="mt-2 text-[18px] leading-[1.5] text-body">{LABEL_NOTE}</p>
-            <ol className="mt-4 border-t border-line">
+          <section
+            id="correct-steps"
+            aria-label="The correct steps"
+            className="mt-10 border-t border-line pt-8"
+          >
+            <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+              The correct steps
+            </h2>
+            <p className="mt-2 text-[15px] leading-[1.55] text-body">{LABEL_NOTE}</p>
+            <ol className="mt-4 overflow-hidden rounded-[14px] border border-line">
               {STEPS.map((step) => (
-                <li key={step.id} className="border-b border-line py-4">
-                  <h3 className="text-[20px] font-bold leading-[1.3] text-ink">
-                    {step.id + 1}. {step.name}
+                <li
+                  key={step.id}
+                  className="border-b border-line bg-surface p-4 last:border-b-0 sm:p-5"
+                >
+                  <h3 className="flex items-baseline gap-2 text-[17px] font-semibold leading-[1.3] text-ink">
+                    <span className="font-mono text-[12px] tabular-nums text-teal">
+                      {String(step.id + 1).padStart(2, "0")}
+                    </span>
+                    {step.name}
                   </h3>
-                  <p className="mt-1 text-[18px] leading-[1.5] text-body">{step.summary}</p>
-                  <figure className="mt-2 rounded-2xl border border-line bg-card p-3">
-                    <figcaption className="text-[16px] leading-[1.4] text-muted">
-                      Demonstration
-                    </figcaption>
+                  <p className="mt-1.5 text-[15px] leading-[1.55] text-body">{step.summary}</p>
+                  <figure className="mt-3 rounded-[12px] border border-line bg-box p-3">
+                    <figcaption className="mono-label mono-label-quiet">Demonstration</figcaption>
                     <StepDemo
                       stepId={step.id}
                       className="mx-auto mt-1 h-auto max-h-[160px] w-full"
                     />
                   </figure>
-                  <p className="mt-2 text-[16px] leading-[1.5] text-muted">
+                  <p className="mt-2 text-[13px] leading-[1.5] text-mute">
                     The app checks: {step.checkSummary}
                   </p>
                   {step.cannotCheck ? (
-                    <p className="text-[16px] leading-[1.5] text-muted">
+                    <p className="text-[13px] leading-[1.5] text-mute">
                       Not checked: {step.cannotCheck}
                     </p>
                   ) : null}
@@ -236,62 +265,69 @@ export function ReviewScreen({
         ) : null}
 
         {/* One correction for the next try */}
-        <section aria-label="One correction for the next try" className="mt-8">
+        <section aria-label="One correction for the next try" className="mt-10">
           {hasFail && correction ? (
-            <div className="rounded-2xl border border-retry-soft bg-retry-soft p-5">
-              <h2 className="text-[18px] font-bold leading-[1.4] text-retry-ink">
+            <div className="rounded-[14px] border border-amber bg-amber-bg p-5">
+              <h2 className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-amber-text">
                 One correction for the next try
               </h2>
-              <p className="mt-2 text-[20px] font-bold leading-[1.4] text-retry-ink">
+              <p className="mt-2 text-[18px] font-semibold leading-[1.4] text-amber-text">
                 {correction}
               </p>
-              <p className="mt-1 text-[16px] leading-[1.4] text-retry-ink">
+              <p className="mt-1.5 font-mono text-[12px] leading-[1.4] text-amber-text">
                 Step {retryStart + 1} · {failedStep?.name}
               </p>
             </div>
           ) : (
-            <p className="text-[20px] leading-[1.5] text-body">No corrections this time.</p>
+            <p className="text-[16px] leading-[1.55] text-body">No corrections this time.</p>
           )}
         </section>
 
         {/* History */}
-        <section aria-labelledby="trend-heading" className="mt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <h2 id="trend-heading" className="text-[28px] font-bold leading-[1.2] text-ink">
+        <section
+          aria-labelledby="trend-heading"
+          className="mt-10 border-t border-line pt-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2
+              id="trend-heading"
+              className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink"
+            >
               Your last five camera tries
             </h2>
             {!confirmClear ? (
-              <button
+              <Button
                 ref={clearBtnRef}
-                type="button"
+                variant="secondary"
                 onClick={() => setConfirmClear(true)}
                 disabled={history.length === 0}
-                className="inline-flex min-h-[48px] items-center text-[16px] text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink disabled:text-muted disabled:decoration-line"
               >
                 Clear history
-              </button>
+              </Button>
             ) : null}
           </div>
-          <p className="mt-1 text-[16px] leading-[1.5] text-muted">
+          <p className="mt-2 text-[13px] leading-[1.5] text-mute">
             Stored in this browser only. Guided tries do not count.
           </p>
 
           {cameraTries.length > 0 ? (
-            <ol className="mt-3 border-t border-line">
+            <ol className="mt-4 overflow-hidden rounded-[14px] border border-line">
               {cameraTries.map((attempt) => (
                 <li
                   key={attempt.id}
-                  className="flex items-baseline justify-between gap-3 border-b border-line py-2 text-[18px] leading-[1.5]"
+                  className="flex items-baseline justify-between gap-3 border-b border-line bg-surface px-3.5 py-3 font-mono text-[13px] leading-[1.4] last:border-b-0"
                 >
-                  <span className="tabular-nums text-body">{WHEN_FORMAT.format(attempt.finishedAt)}</span>
-                  <span className="font-bold tabular-nums text-ink">
+                  <span className="tabular-nums text-body">
+                    {WHEN_FORMAT.format(attempt.finishedAt)}
+                  </span>
+                  <span className="tabular-nums text-ink">
                     {attempt.cameraChecksPassed} of {totalChecks}
                   </span>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="mt-3 text-[18px] leading-[1.5] text-muted">
+            <p className="mt-4 text-[15px] leading-[1.55] text-mute">
               {cleared ? "History cleared from this browser." : "No camera tries saved yet."}
             </p>
           )}
@@ -300,18 +336,18 @@ export function ReviewScreen({
             <div
               role="group"
               aria-label="Confirm clear history"
-              className="mt-3 rounded-2xl border border-line bg-card p-4"
+              className="mt-4 rounded-[14px] border border-line bg-surface p-4"
             >
-              <p className="text-[18px] leading-[1.5] text-ink">
+              <p className="text-[15px] leading-[1.5] text-ink">
                 Clear the last five tries from this browser?
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
-                <Button variant="secondary" onClick={handleConfirmClear}>
+                <Button variant="danger" onClick={handleConfirmClear}>
                   Clear history
                 </Button>
                 <Button
                   ref={cancelRef}
-                  variant="text"
+                  variant="quiet"
                   onClick={() => {
                     setConfirmClear(false);
                     window.setTimeout(() => clearBtnRef.current?.focus(), 0);
@@ -328,32 +364,37 @@ export function ReviewScreen({
         </section>
 
         {/* What we could not check */}
-        <section aria-labelledby="limits-heading" className="mt-8">
-          <h2 id="limits-heading" className="text-[28px] font-bold leading-[1.2] text-ink">
+        <section
+          aria-labelledby="limits-heading"
+          className="mt-10 border-t border-line pt-8"
+        >
+          <h2
+            id="limits-heading"
+            className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink"
+          >
             What we could not check
           </h2>
-          <ul className="mt-3 border-t border-line">
+          <ul className="mt-4 overflow-hidden rounded-[14px] border border-line">
             {LIMITS.map((limit) => (
-              <li key={limit} className="border-b border-line py-2 text-[20px] leading-[1.5] text-body">
+              <li
+                key={limit}
+                className="border-b border-line bg-surface px-3.5 py-3 text-[16px] leading-[1.5] text-body last:border-b-0"
+              >
                 {limit}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-8">
+        <section className="mt-10">
           <SafetyNotice />
         </section>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-          <button
-            type="button"
-            onClick={onHome}
-            className="inline-flex min-h-[48px] items-center text-[16px] text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-4 hover:decoration-ink"
-          >
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+          <Button variant="quiet" onClick={onHome}>
             Back to home
-          </button>
-          <p className="text-[16px] leading-[1.5] text-muted">
+          </Button>
+          <p className="font-mono text-[12px] leading-[1.5] text-mute">
             No account. No uploads. Video stays in your browser.
           </p>
         </div>

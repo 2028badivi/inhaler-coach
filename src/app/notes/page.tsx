@@ -22,74 +22,96 @@ export default function NotesPage() {
       <AppHeader
         showBrandLink
         right={
-          <Link href="/" className="inline-flex min-h-[48px] items-center text-[16px]">
+          <Link
+            href="/"
+            className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
+          >
             Back to home
           </Link>
         }
       />
 
-      <main className="mx-auto w-full max-w-[680px] px-5 pb-12 pt-6 sm:px-8">
-        <h1 className="text-[clamp(32px,5vw,44px)] font-bold leading-[1.1] text-ink">
+      <main className="mx-auto w-full max-w-[900px] px-5 pb-12 pt-8 sm:px-8">
+        <p className="mono-label">Notes</p>
+        <h1 className="mt-3 text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
           What it cannot check
         </h1>
 
-        <p className="mt-4 text-[20px] leading-[1.5] text-body">
+        <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
           The camera sees position and movement. The microphone hears loudness. Neither can tell
           what reaches your lungs.
         </p>
 
-        <ul className="mt-6 border-t border-line">
+        <ul className="mt-8 overflow-hidden rounded-[14px] border border-line">
           {LIMITS.map((limit) => {
             const step = STEPS[limit.stepId];
             return (
-              <li key={limit.label} className="border-b border-line py-4">
-                <p className="text-[20px] font-bold leading-[1.3] text-ink">{limit.label}</p>
+              <li
+                key={limit.label}
+                className="border-b border-line bg-surface p-4 last:border-b-0 sm:px-5"
+              >
+                <p className="text-[16px] font-semibold leading-[1.35] text-ink">{limit.label}</p>
                 {step.cannotCheck ? (
-                  <p className="mt-1 text-[18px] leading-[1.5] text-body">{step.cannotCheck}</p>
+                  <p className="mt-1 text-[14px] leading-[1.55] text-body">{step.cannotCheck}</p>
                 ) : null}
               </li>
             );
           })}
         </ul>
 
-        <section className="mt-10">
-          <h2 className="text-[28px] font-bold leading-[1.2] text-ink">What it does check</h2>
-          <ul className="mt-4 border-t border-line">
+        <section className="mt-12 border-t border-line pt-8">
+          <p className="mono-label">01</p>
+          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+            What it does check
+          </h2>
+          <ul className="mt-4 overflow-hidden rounded-[14px] border border-line">
             {STEPS.map((step) => (
-              <li key={step.id} className="border-b border-line py-4">
-                <p className="text-[20px] font-bold leading-[1.3] text-ink">
-                  {step.id + 1}. {step.name}
-                </p>
-                <p className="mt-1 text-[18px] leading-[1.5] text-body">{step.checkSummary}</p>
+              <li
+                key={step.id}
+                className="flex gap-4 border-b border-line bg-surface p-4 last:border-b-0 sm:px-5"
+              >
+                <span className="mt-0.5 font-mono text-[12px] tabular-nums leading-[1.6] text-teal">
+                  {String(step.id + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[16px] font-semibold leading-[1.35] text-ink">{step.name}</p>
+                  <p className="mt-1 text-[14px] leading-[1.55] text-body">{step.checkSummary}</p>
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-10 border-t border-line pt-8">
-          <h2 className="text-[28px] font-bold leading-[1.2] text-ink">Steps differ by brand</h2>
-          <p className="mt-3 text-[20px] leading-[1.5] text-body">{LABEL_NOTE}</p>
-          <p className="mt-2 text-[20px] leading-[1.5] text-body">
+        <section className="mt-12 border-t border-line pt-8">
+          <p className="mono-label">02</p>
+          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+            Steps differ by brand
+          </h2>
+          <p className="mt-3 text-[16px] leading-[1.55] text-ink">{LABEL_NOTE}</p>
+          <p className="mt-2 text-[16px] leading-[1.55] text-body">
             The numbers in this app are starting values. They are not clinical limits.
           </p>
         </section>
 
-        <section className="mt-10">
+        <section className="mt-12">
           <SafetyNotice />
         </section>
 
-        <section className="mt-10 border-t border-line pt-8">
-          <h2 className="text-[28px] font-bold leading-[1.2] text-ink">Privacy</h2>
-          <p className="mt-3 text-[20px] leading-[1.5] text-body">
+        <section className="mt-12 border-t border-line pt-8">
+          <p className="mono-label">03</p>
+          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+            Privacy
+          </h2>
+          <p className="mt-3 text-[16px] leading-[1.55] text-ink">
             No account. No uploads. Video stays in your browser.
           </p>
-          <p className="mt-2 text-[18px] leading-[1.5] text-body">
+          <p className="mt-2 text-[15px] leading-[1.55] text-body">
             The last five attempts stay on this device and hold labels and short text only.
           </p>
         </section>
       </main>
 
-      <AppFooter className="max-w-[680px] sm:px-8" />
+      <AppFooter className="max-w-[900px]" />
     </div>
   );
 }

@@ -1,15 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 
-type Variant = "primary" | "secondary" | "quiet" | "danger" | "text" | "light";
+export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 type Size = "md" | "lg";
 
-const VARIANT_CLASS: Record<Variant, string> = {
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
   quiet: "btn-quiet",
   danger: "btn-danger",
-  text: "btn-quiet",
-  light: "btn-secondary",
 };
 
 export function Button({
@@ -21,7 +19,7 @@ export function Button({
   ref,
   ...props
 }: {
-  variant?: Variant;
+  variant?: ButtonVariant;
   size?: Size;
   children: ReactNode;
   ref?: Ref<HTMLButtonElement>;

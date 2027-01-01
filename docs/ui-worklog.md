@@ -293,3 +293,11 @@ User feedback: the light pass looked like plain white pages. Changes:
 - Verdict words set to the prompt 2 list: `Pass`, `Retry`, `Not checked`, `You check this` (was uppercase PASS / TRY AGAIN / NOT CHECKED / YOU CHECKED).
 - All step flow, timers, trackers, auto-advance, self-check and engine wiring untouched.
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Practice to the dark theme`.
+
+## Dark re-skin — Pass 6 (Review, Notes, DevReplay, cleanup)
+
+- `ReviewScreen.tsx`: stat block for `Camera checks passed: X of 4` (mono teal number, mono mute label; full sentence kept for screen readers in `sr-only` + visible label). Guided line kept. Six steps as ruled rows with mono numbers and chips (Seen teal, Needs practice amber, Not checked neutral, You checked neutral) in 720px column. One correction block in amber tint, or `No corrections this time.` Last-five camera tries as mono rows; `Clear history` is a secondary button and turns `danger` red only in the confirm step (escape/focus return untouched). Limits as ruled list; `SafetyNotice`; quiet `Back to home`; footer.
+- `src/app/notes/page.tsx`: 900px frame, mono `Notes` eyebrow, ruled limits list, numbered sections `01` What it does check, `02` Steps differ by brand, `03` Privacy, `SafetyNotice`; all copy unchanged.
+- `DevReplay.tsx`: classes moved to the dark tokens (surface cards, box inputs, teal selected radio, amber `Development only`, red error panel, mono report pre). Logic untouched.
+- Cleanup: removed the temporary old-token mapping from `@theme` in `globals.css`; `Button` now has only primary/secondary/quiet/danger; `Chip` only neutral/you-checked/teal/amber/red.
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Review, Notes, and DevReplay to the dark theme`.

@@ -57,24 +57,6 @@
   --color-amber-text: var(--amber-text);
   --color-amber-bg: var(--amber-bg);
   --color-focus: var(--focus);
-
-  /* Temporary aliases for the old light-theme names. Removed after Pass 6. */
-  --color-paper: var(--bg);
-  --color-card: var(--surface);
-  --color-muted: var(--mute);
-  --color-line-strong: var(--line2);
-  --color-pass: var(--teal);
-  --color-pass-soft: var(--teal-bg);
-  --color-pass-bright: var(--teal-bright);
-  --color-retry: var(--amber);
-  --color-retry-ink: var(--amber-text);
-  --color-retry-soft: var(--amber-bg);
-  --color-error: var(--red);
-  --color-error-soft: var(--red-bg);
-  --color-emergency: var(--red-text);
-  --color-paper-deep: var(--box);
-  --shadow-card: 0 0 #0000;
-  --shadow-lift: 0 0 #0000;
 }
 
 @layer base {

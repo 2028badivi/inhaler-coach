@@ -1,24 +1,13 @@
 import type { ReactNode } from "react";
 
-export type ChipTone =
-  | "neutral"
-  | "you-checked"
-  | "teal"
-  | "amber"
-  | "red"
-  | "pass"
-  | "retry"
-  | "error";
+export type ChipTone = "neutral" | "you-checked" | "teal" | "amber" | "red";
 
 const TONES: Record<ChipTone, string> = {
   neutral: "border-line2 bg-box text-mute",
   "you-checked": "border-line2 bg-box text-mute",
   teal: "border-teal-line bg-teal-bg text-teal",
-  pass: "border-teal-line bg-teal-bg text-teal",
   amber: "border-amber bg-amber-bg text-amber-text",
-  retry: "border-amber bg-amber-bg text-amber-text",
   red: "border-red bg-red-bg text-red-text",
-  error: "border-red bg-red-bg text-red-text",
 };
 
 export function Chip({
