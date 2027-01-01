@@ -279,3 +279,10 @@ User feedback: the light pass looked like plain white pages. Changes:
 - Under hero: stat strip (6 steps / 4 camera checks / 0 uploads with teal `0`) and the six steps as mono ticks `01 Shake — …` using `railName`.
 - Numbered sections with `Reveal` (Home only): `01 — What it checks` ruled tables `The camera checks` / `It cannot check`; `02 — How a try works` with bordered `See how the checks work` disclosure (six step rows, mono numbers); `03 — Limits and safety` with the full `SafetyNotice`.
 - Gate: typecheck, lint, build pass. Commit `Re-skin Home to the dark teal hero layout`.
+
+## Dark re-skin — Pass 4 (Setup)
+
+- `SetupScreen.tsx`: dark viewfinder panel (`.viewfinder` 20px radius, `--line2` border, 8px padding ring, near-black inner, teal corner brackets), camera-off state with mono `CAMERA OFF` eyebrow, 22px ink title `Start the camera`, 16px body helper and faint head-and-shoulders guide; loading state mono `Loading the camera checks…` with indeterminate teal bar; error title in `--red-text`; corner pill `Preview stays on this device` and mic pill in mono.
+- Controls panel: surface card 18px radius with hairline rows; device radio cards with teal border + `--teal-bg` when chosen, spacer card in `--box` marked Later; Camera and Microphone rows with chips (teal Ready / red Blocked / neutral) and 48px mic switch (teal when on); Setup checks with mono status `Waiting` / `OK` / `Fix` / `Off` (prompt 4.9 wording) and 6px dots; one-fix block (teal / amber / neutral tint); error panel in `--red-bg` with `--red-text`; primary `Start practice`, quiet `Use guided mode instead`, `Stop camera`.
+- Kept all live-engine wiring, stable hold, auto-start path and `live.stop()` calls.
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Re-skin Setup to the dark viewfinder layout`.
