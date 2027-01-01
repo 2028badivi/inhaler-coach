@@ -31,7 +31,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--warmup", type=int, default=5)
     parser.add_argument("--runs", type=int, default=30)
+    parser.add_argument("--threads", type=int, default=0, help="ONNX Runtime intra-op threads (0 = runtime default)")
     parser.add_argument("--out", default="training/artifacts/onnx_metrics.json")
+    parser.add_argument("--manifest", default=None, help="Optional manifest.json to merge measured latency into")
     return parser.parse_args()
 
 
@@ -70,7 +72,12 @@ def main() -> int:
     except ImportError as exc:  # pragma: no cover
         raise SystemExit("Install requirements first: pip install -r training/requirements.txt") from exc
 
-    session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
+    session_options = ort.SessionOptions()
+    if args.threads > 0:
+        session_options.intra_op_num_threads = args.threads
+    session = ort.InferenceSession(
+        str(model_path), sess_options=session_options, providers=["CPUExecutionProvider"]
+    )
     input_name = session.get_inputs()[0].name
     input_tensor = letterbox(Image.open(files[0]), args.imgsz)
 
@@ -107,6 +114,23 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
+    if args.manifest:
+        manifest_path = Path(args.manifest)
+        manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+        manifest["onnxLatency"] = {
+            "measuredAt": report.get("platform"),
+            "provider": report["provider"],
+            "inputSize": report["inputSize"],
+            "warmupRuns": report["warmupRuns"],
+            "measuredRuns": report["measuredRuns"],
+            "latencyMeanMs": report["latencyMeanMs"],
+            "latencyMedianMs": report["latencyMedianMs"],
+            "latencyP95Ms": report["latencyP95Ms"],
+            "fpsSingleStream": report["fpsSingleStream"],
+            "note": report["note"],
+        }
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+        print(f"Merged ONNX latency into {manifest_path}")
     return 0
 
 

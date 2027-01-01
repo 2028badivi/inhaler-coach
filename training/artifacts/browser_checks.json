@@ -1,0 +1,110 @@
+{
+  "date": "2027-01-01",
+  "workerCheck": {
+    "browser": "headless Chromium via preview browser on the test VM (preview hostname, dev server)",
+    "modelVersion": "inhaler-yolo11n-cdc-clean-20270101",
+    "inputSize": 640,
+    "thresholdsFromManifest": {
+      "inhaler_body": 0.4,
+      "canister_top": 0.15
+    },
+    "testImages": [
+      {
+        "file": "cdc_ci_027.jpg",
+        "source": "CDC girl video, held-out test split, 640x480",
+        "roundTripMs": [
+          281.0,
+          259.4,
+          261.9
+        ],
+        "boxes": [
+          {
+            "label": "inhaler_body",
+            "score": 0.696,
+            "x": 0.491,
+            "y": 0.274,
+            "w": 0.088,
+            "h": 0.155
+          },
+          {
+            "label": "canister_top",
+            "score": 0.443,
+            "x": 0.493,
+            "y": 0.273,
+            "w": 0.053,
+            "h": 0.064
+          },
+          {
+            "label": "canister_top",
+            "score": 0.296,
+            "x": 0.515,
+            "y": 0.257,
+            "w": 0.039,
+            "h": 0.062
+          }
+        ],
+        "bodyIoU": 0.738,
+        "canisterIoU": 0.453
+      },
+      {
+        "file": "cdc_ci_030.jpg",
+        "source": "CDC girl video, held-out test split, 640x480",
+        "roundTripMs": [
+          265.5,
+          256.3,
+          257.4
+        ],
+        "boxes": [
+          {
+            "label": "inhaler_body",
+            "score": 0.691,
+            "x": 0.504,
+            "y": 0.258,
+            "w": 0.076,
+            "h": 0.139
+          },
+          {
+            "label": "canister_top",
+            "score": 0.396,
+            "x": 0.501,
+            "y": 0.261,
+            "w": 0.056,
+            "h": 0.063
+          },
+          {
+            "label": "canister_top",
+            "score": 0.301,
+            "x": 0.524,
+            "y": 0.247,
+            "w": 0.04,
+            "h": 0.051
+          }
+        ],
+        "bodyIoU": 0.878,
+        "canisterIoU": 0.603
+      },
+      {
+        "file": "commons_090.jpg",
+        "source": "Wikimedia Commons test split, 1280x1707",
+        "roundTripMs": [
+          264.7,
+          273.6,
+          266.4
+        ],
+        "boxes": [
+          {
+            "label": "canister_top",
+            "score": 0.197,
+            "x": 0.662,
+            "y": 0.729,
+            "w": 0.128,
+            "h": 0.098
+          }
+        ],
+        "bodyIoU": null,
+        "canisterIoU": 0
+      }
+    ],
+    "note": "The shipped worker loaded manifest and model (ready, version inhaler-yolo11n-cdc-clean-20270101, input size 640, thresholds body 0.40 / canister 0.15) and returned boxes on three runs per image in 0.26-0.28 s per bitmap-to-result round trip. On CDC girl test frames body boxes matched hand labels at IoU 0.74 and 0.88. Canister IoU was 0.45 on cdc_ci_027 (below the 0.5 match rule) and 0.60 on cdc_ci_030; both frames also returned a second canister box above 0.15 that did not match. On commons_090.jpg the worker returned no body box above 0.40 and only one low-score canister box (0.197, IoU 0). Headless VM numbers are not live-camera FPS."
+  }
+}

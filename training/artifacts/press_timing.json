@@ -1,0 +1,306 @@
+{
+  "description": "Press timing check on a real inhaler-use clip. Hand-labeled press moment compared with the exported ONNX detector and the app's real geometry/DeviceTracker/PressTracker replay at the evaluator's FPS. Offline replay has no hand/face landmarks and no audio.",
+  "clip": {
+    "title": "C\u00f3mo usar un inhalador de dosis fija (inhalador de boca).webm",
+    "author": "Centers for Disease Control and Prevention",
+    "license": "Public domain",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:C%C3%B3mo_usar_un_inhalador_de_dosis_fija_(inhalador_de_boca).webm",
+    "videoFile": "cdc_mouth.webm",
+    "videoSha256": "5a97ade9a2a8226b7ca3e588ce7642cc7c1d06e9ec4cf452a36559baa6092ec9",
+    "windowStartS": 35.0,
+    "windowEndS": 37.5,
+    "fps": 10.0,
+    "frames": 25
+  },
+  "manualLabels": {
+    "pressGestureStartS": 35.8,
+    "pressFullDownS": 36.1,
+    "pressReleaseS": 36.3,
+    "pressReleaseCompleteS": 36.5,
+    "breath": "Not labeled independently. The clip audio is music/voice with digital gaps and gives no usable breath onset; breath sync is not measured by this script.",
+    "confidence": "one reviewer, 30 FPS zoomed frames; press is a finger gesture, not canister travel"
+  },
+  "manualVisualCheck": {
+    "canisterTravelRelativeToActuator": "2 px or less through the press gesture (template tracking, 30 FPS)",
+    "note": "The demo shows the finger pressing down and lifting off, while the canister top stays almost static relative to the actuator. PressTracker needs canister travel of at least 6% of body height."
+  },
+  "girlClipCheck": {
+    "title": "C\u00f3mo usar un inhalador de dosis fija (a aproximadamente una o dos pulgadas de la boca).webm",
+    "localFile": "cdc_inches.webm",
+    "visiblePress": false,
+    "note": "Reviewed 33.0-41.9 s at 10 and 30 FPS: the girl keeps the inhaler at her open mouth, the canister stays within about 2 px of the actuator, and the video repeats frames from 37.5 to 39.4 s. No press event exists to label in this clip."
+  },
+  "trackerReplay": {
+    "modelVersion": "inhaler-yolo11n-cdc-clean-20270101",
+    "inputSize": 640,
+    "thresholds": {
+      "inhaler_body": 0.4,
+      "canister_top": 0.15
+    },
+    "frames": 25,
+    "framesWithBody": 25,
+    "framesWithCanister": 25,
+    "framesWithBodyAndCanister": 25,
+    "outcome": {
+      "state": "none"
+    },
+    "firstDetectedAtMs": null,
+    "labelPressAtMs": 36100,
+    "timingErrorMs": null,
+    "maxTravelRatio": 0.0429,
+    "maxTravelAtS": 35.3,
+    "travelSignal": "PressTracker.getTravelSignal()",
+    "trace": [
+      {
+        "t": 35,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.14731,
+        "rel": -0.8512,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0
+      },
+      {
+        "t": 35.1,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.14872,
+        "rel": -0.8677,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0
+      },
+      {
+        "t": 35.2,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.15109,
+        "rel": -0.9044,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0
+      },
+      {
+        "t": 35.3,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.14322,
+        "rel": -0.9088,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0429
+      },
+      {
+        "t": 35.4,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.14876,
+        "rel": -0.9017,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0166
+      },
+      {
+        "t": 35.5,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.15058,
+        "rel": -0.8963,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0111
+      },
+      {
+        "t": 35.6,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.1562,
+        "rel": -0.9041,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0003
+      },
+      {
+        "t": 35.7,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16309,
+        "rel": -0.903,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0014
+      },
+      {
+        "t": 35.8,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16586,
+        "rel": -0.9021,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0022
+      },
+      {
+        "t": 35.9,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16554,
+        "rel": -0.9067,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0
+      },
+      {
+        "t": 36,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16513,
+        "rel": -0.8971,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0118
+      },
+      {
+        "t": 36.1,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16578,
+        "rel": -0.8987,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0066
+      },
+      {
+        "t": 36.2,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16545,
+        "rel": -0.8989,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0083
+      },
+      {
+        "t": 36.3,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16489,
+        "rel": -0.8992,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.011
+      },
+      {
+        "t": 36.4,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16333,
+        "rel": -0.8947,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0239
+      },
+      {
+        "t": 36.5,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16626,
+        "rel": -0.8967,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0083
+      },
+      {
+        "t": 36.6,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16805,
+        "rel": -0.8878,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0171
+      },
+      {
+        "t": 36.7,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16887,
+        "rel": -0.8797,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0252
+      },
+      {
+        "t": 36.8,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16922,
+        "rel": -0.875,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0299
+      },
+      {
+        "t": 36.9,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16889,
+        "rel": -0.8788,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0279
+      },
+      {
+        "t": 37,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16881,
+        "rel": -0.8764,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0307
+      },
+      {
+        "t": 37.1,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16576,
+        "rel": -0.8948,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0218
+      },
+      {
+        "t": 37.2,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16353,
+        "rel": -0.8969,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0316
+      },
+      {
+        "t": 37.3,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.1618,
+        "rel": -0.8963,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0397
+      },
+      {
+        "t": 37.4,
+        "body": true,
+        "canister": true,
+        "bodyH": 0.16144,
+        "rel": -0.897,
+        "state": "none",
+        "pressAt": null,
+        "travelRatio": 0.0409
+      }
+    ]
+  }
+}

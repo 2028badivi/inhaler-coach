@@ -1,0 +1,941 @@
+{
+  "description": "Hand-labeled visible canister/top-cap boxes on CDC inhaler-use video frames (640x480). Class 1 = canister_top; class 0 = inhaler_body labels are stored in the dataset. Boxes use pixel xyxy measured on the 640x480 frame; a single labeler checked each box on a zoomed grid. These are weak labels, not clinical ground truth.",
+  "labelRule": "Box the visible metal canister and top cap that stick out above the actuator body. If a hand hides the canister or motion blur makes it unclear, do not label it; keep the frame body-only and list it in canister_ignore.txt so the training loss masks canister_top for that image.",
+  "sourceVideos": {
+    "boy_train_val": {
+      "title": "C\u00f3mo usar un inhalador de dosis fija (inhalador de boca).webm",
+      "author": "Centers for Disease Control and Prevention",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B3mo_usar_un_inhalador_de_dosis_fija_(inhalador_de_boca).webm",
+      "localFile": "cdc_mouth.webm",
+      "frames": "cdc_cm_*.jpg"
+    },
+    "girl_test": {
+      "title": "C\u00f3mo usar un inhalador de dosis fija (a aproximadamente una o dos pulgadas de la boca).webm",
+      "author": "Centers for Disease Control and Prevention",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B3mo_usar_un_inhalador_de_dosis_fija_(a_aproximadamente_una_o_dos_pulgadas_de_la_boca).webm",
+      "localFile": "cdc_inches.webm",
+      "frames": "cdc_ci_*.jpg"
+    }
+  },
+  "splitPolicy": "Boy-video frames are used for training and validation only (no copies of validation frames are in train). Girl-video frames are held out for test only. The same person does not appear in train and test.",
+  "imageSize": [
+    640,
+    480
+  ],
+  "labeledFrames": {
+    "train": [
+      "cdc_cm_003.jpg",
+      "cdc_cm_004.jpg",
+      "cdc_cm_005.jpg",
+      "cdc_cm_006.jpg",
+      "cdc_cm_008.jpg",
+      "cdc_cm_009.jpg",
+      "cdc_cm_014.jpg",
+      "cdc_cm_017.jpg",
+      "cdc_cm_018.jpg",
+      "cdc_cm_019.jpg",
+      "cdc_cm_020.jpg",
+      "cdc_cm_021.jpg",
+      "cdc_cm_023.jpg",
+      "cdc_cm_024.jpg",
+      "cdc_cm_025.jpg",
+      "cdc_cm_026.jpg",
+      "cdc_cm_027.jpg",
+      "cdc_cm_028.jpg",
+      "cdc_cm_030.jpg",
+      "cdc_cm_031.jpg",
+      "cdc_cm_032.jpg",
+      "cdc_cm_033.jpg",
+      "cdc_cm_034.jpg",
+      "cdc_cm_036.jpg",
+      "cdc_cm_037.jpg",
+      "cdc_cm_038.jpg",
+      "cdc_cm_039.jpg",
+      "cdc_cm_041.jpg",
+      "cdc_cm_042.jpg",
+      "cdc_cm_043.jpg",
+      "cdc_cm_044.jpg",
+      "cdc_cm_t0145.jpg",
+      "cdc_cm_t0175.jpg",
+      "cdc_cm_t0184.jpg",
+      "cdc_cm_t0204.jpg",
+      "cdc_cm_t0294.jpg",
+      "cdc_cm_t0304.jpg",
+      "cdc_cm_t0324.jpg",
+      "cdc_cm_t0334.jpg",
+      "cdc_cm_t0344.jpg",
+      "cdc_cm_t0365.jpg",
+      "cdc_cm_t0375.jpg",
+      "cdc_cm_t0385.jpg",
+      "cdc_cm_t0395.jpg",
+      "cdc_cm_t0405.jpg",
+      "cdc_cm_t0415.jpg",
+      "cdc_cm_t0425.jpg",
+      "cdc_cm_t0435.jpg",
+      "cdc_cm_t0455.jpg",
+      "cdc_cm_t0465.jpg",
+      "cdc_cm_t0475.jpg",
+      "cdc_cm_t0515.jpg",
+      "cdc_cm_t0524.jpg",
+      "cdc_cm_t0544.jpg"
+    ],
+    "val": [
+      "cdc_cm_007.jpg",
+      "cdc_cm_010.jpg",
+      "cdc_cm_022.jpg",
+      "cdc_cm_029.jpg",
+      "cdc_cm_035.jpg",
+      "cdc_cm_040.jpg",
+      "cdc_cm_t0155.jpg",
+      "cdc_cm_t0194.jpg",
+      "cdc_cm_t0354.jpg",
+      "cdc_cm_t0445.jpg",
+      "cdc_cm_t0534.jpg"
+    ],
+    "test": [
+      "cdc_ci_008.jpg",
+      "cdc_ci_009.jpg",
+      "cdc_ci_010.jpg",
+      "cdc_ci_016.jpg",
+      "cdc_ci_017.jpg",
+      "cdc_ci_018.jpg",
+      "cdc_ci_019.jpg",
+      "cdc_ci_020.jpg",
+      "cdc_ci_021.jpg",
+      "cdc_ci_022.jpg",
+      "cdc_ci_023.jpg",
+      "cdc_ci_024.jpg",
+      "cdc_ci_025.jpg",
+      "cdc_ci_026.jpg",
+      "cdc_ci_027.jpg",
+      "cdc_ci_028.jpg",
+      "cdc_ci_029.jpg",
+      "cdc_ci_030.jpg",
+      "cdc_ci_031.jpg",
+      "cdc_ci_032.jpg",
+      "cdc_ci_033.jpg"
+    ]
+  },
+  "skippedBodyOnlyTrainFrames": [
+    "cdc_cm_001.jpg",
+    "cdc_cm_011.jpg",
+    "cdc_cm_013.jpg",
+    "cdc_cm_015.jpg",
+    "cdc_cm_016.jpg"
+  ],
+  "boxes": {
+    "train": {
+      "cdc_cm_003.jpg": [
+        200,
+        200,
+        230,
+        241
+      ],
+      "cdc_cm_004.jpg": [
+        188,
+        222,
+        204,
+        272
+      ],
+      "cdc_cm_005.jpg": [
+        165,
+        280,
+        199,
+        306
+      ],
+      "cdc_cm_006.jpg": [
+        218,
+        197,
+        249,
+        216
+      ],
+      "cdc_cm_008.jpg": [
+        204,
+        198,
+        231,
+        217
+      ],
+      "cdc_cm_009.jpg": [
+        208,
+        205,
+        234,
+        228
+      ],
+      "cdc_cm_014.jpg": [
+        203,
+        162,
+        228,
+        191
+      ],
+      "cdc_cm_017.jpg": [
+        121,
+        304,
+        145,
+        330
+      ],
+      "cdc_cm_018.jpg": [
+        236,
+        183,
+        260,
+        205
+      ],
+      "cdc_cm_019.jpg": [
+        216,
+        173,
+        238,
+        195
+      ],
+      "cdc_cm_020.jpg": [
+        227,
+        199,
+        252,
+        221
+      ],
+      "cdc_cm_021.jpg": [
+        261,
+        180,
+        287,
+        200
+      ],
+      "cdc_cm_023.jpg": [
+        280,
+        171,
+        306,
+        198
+      ],
+      "cdc_cm_024.jpg": [
+        280,
+        182,
+        306,
+        206
+      ],
+      "cdc_cm_025.jpg": [
+        313,
+        162,
+        336,
+        183
+      ],
+      "cdc_cm_026.jpg": [
+        305,
+        161,
+        333,
+        184
+      ],
+      "cdc_cm_027.jpg": [
+        301,
+        156,
+        327,
+        178
+      ],
+      "cdc_cm_028.jpg": [
+        300,
+        154,
+        329,
+        178
+      ],
+      "cdc_cm_030.jpg": [
+        305,
+        154,
+        334,
+        178
+      ],
+      "cdc_cm_031.jpg": [
+        301,
+        151,
+        329,
+        174
+      ],
+      "cdc_cm_032.jpg": [
+        301,
+        149,
+        328,
+        172
+      ],
+      "cdc_cm_033.jpg": [
+        302,
+        147,
+        328,
+        170
+      ],
+      "cdc_cm_034.jpg": [
+        303,
+        145,
+        329,
+        168
+      ],
+      "cdc_cm_036.jpg": [
+        306,
+        139,
+        329,
+        159
+      ],
+      "cdc_cm_037.jpg": [
+        305,
+        141,
+        328,
+        160
+      ],
+      "cdc_cm_038.jpg": [
+        314,
+        106,
+        335,
+        126
+      ],
+      "cdc_cm_039.jpg": [
+        282,
+        110,
+        305,
+        131
+      ],
+      "cdc_cm_041.jpg": [
+        279,
+        133,
+        302,
+        154
+      ],
+      "cdc_cm_042.jpg": [
+        280,
+        129,
+        303,
+        151
+      ],
+      "cdc_cm_043.jpg": [
+        277,
+        125,
+        303,
+        147
+      ],
+      "cdc_cm_044.jpg": [
+        278,
+        126,
+        303,
+        148
+      ],
+      "cdc_cm_t0145.jpg": [
+        194,
+        211,
+        217,
+        256
+      ],
+      "cdc_cm_t0175.jpg": [
+        218,
+        197,
+        248,
+        218
+      ],
+      "cdc_cm_t0184.jpg": [
+        212,
+        197,
+        240,
+        219
+      ],
+      "cdc_cm_t0204.jpg": [
+        207,
+        206,
+        234,
+        228
+      ],
+      "cdc_cm_t0294.jpg": [
+        228,
+        171,
+        252,
+        194
+      ],
+      "cdc_cm_t0304.jpg": [
+        222,
+        176,
+        246,
+        197
+      ],
+      "cdc_cm_t0324.jpg": [
+        269,
+        174,
+        295,
+        196
+      ],
+      "cdc_cm_t0334.jpg": [
+        278,
+        170,
+        304,
+        195
+      ],
+      "cdc_cm_t0344.jpg": [
+        280,
+        176,
+        306,
+        202
+      ],
+      "cdc_cm_t0365.jpg": [
+        309,
+        162,
+        334,
+        184
+      ],
+      "cdc_cm_t0375.jpg": [
+        303,
+        158,
+        330,
+        181
+      ],
+      "cdc_cm_t0385.jpg": [
+        300,
+        155,
+        328,
+        178
+      ],
+      "cdc_cm_t0395.jpg": [
+        305,
+        153,
+        332,
+        176
+      ],
+      "cdc_cm_t0405.jpg": [
+        308,
+        153,
+        335,
+        176
+      ],
+      "cdc_cm_t0415.jpg": [
+        303,
+        152,
+        332,
+        176
+      ],
+      "cdc_cm_t0425.jpg": [
+        301,
+        150,
+        328,
+        173
+      ],
+      "cdc_cm_t0435.jpg": [
+        302,
+        148,
+        328,
+        171
+      ],
+      "cdc_cm_t0455.jpg": [
+        304,
+        143,
+        328,
+        164
+      ],
+      "cdc_cm_t0465.jpg": [
+        306,
+        140,
+        328,
+        160
+      ],
+      "cdc_cm_t0475.jpg": [
+        306,
+        140,
+        328,
+        160
+      ],
+      "cdc_cm_t0515.jpg": [
+        274,
+        138,
+        298,
+        158
+      ],
+      "cdc_cm_t0524.jpg": [
+        279,
+        131,
+        302,
+        153
+      ],
+      "cdc_cm_t0544.jpg": [
+        278,
+        126,
+        303,
+        148
+      ]
+    },
+    "val": {
+      "cdc_cm_007.jpg": [
+        219,
+        197,
+        248,
+        220
+      ],
+      "cdc_cm_010.jpg": [
+        206,
+        207,
+        233,
+        229
+      ],
+      "cdc_cm_022.jpg": [
+        277,
+        168,
+        303,
+        192
+      ],
+      "cdc_cm_029.jpg": [
+        310,
+        152,
+        336,
+        175
+      ],
+      "cdc_cm_035.jpg": [
+        305,
+        141,
+        328,
+        161
+      ],
+      "cdc_cm_040.jpg": [
+        268,
+        142,
+        293,
+        162
+      ],
+      "cdc_cm_t0155.jpg": [
+        176,
+        251,
+        202,
+        289
+      ],
+      "cdc_cm_t0194.jpg": [
+        206,
+        202,
+        232,
+        222
+      ],
+      "cdc_cm_t0354.jpg": [
+        295,
+        173,
+        320,
+        196
+      ],
+      "cdc_cm_t0445.jpg": [
+        302,
+        146,
+        328,
+        169
+      ],
+      "cdc_cm_t0534.jpg": [
+        278,
+        127,
+        303,
+        149
+      ]
+    },
+    "test": {
+      "cdc_ci_008.jpg": [
+        226,
+        262,
+        258,
+        294
+      ],
+      "cdc_ci_009.jpg": [
+        213,
+        267,
+        247,
+        305
+      ],
+      "cdc_ci_010.jpg": [
+        222,
+        359,
+        244,
+        392
+      ],
+      "cdc_ci_016.jpg": [
+        210,
+        358,
+        240,
+        386
+      ],
+      "cdc_ci_017.jpg": [
+        205,
+        331,
+        231,
+        362
+      ],
+      "cdc_ci_018.jpg": [
+        197,
+        331,
+        225,
+        361
+      ],
+      "cdc_ci_019.jpg": [
+        208,
+        357,
+        236,
+        386
+      ],
+      "cdc_ci_020.jpg": [
+        231,
+        378,
+        260,
+        410
+      ],
+      "cdc_ci_021.jpg": [
+        236,
+        377,
+        264,
+        406
+      ],
+      "cdc_ci_022.jpg": [
+        278,
+        247,
+        303,
+        281
+      ],
+      "cdc_ci_023.jpg": [
+        321,
+        169,
+        344,
+        202
+      ],
+      "cdc_ci_024.jpg": [
+        321,
+        143,
+        347,
+        178
+      ],
+      "cdc_ci_025.jpg": [
+        321,
+        129,
+        348,
+        160
+      ],
+      "cdc_ci_026.jpg": [
+        329,
+        119,
+        352,
+        159
+      ],
+      "cdc_ci_027.jpg": [
+        325,
+        119,
+        348,
+        157
+      ],
+      "cdc_ci_028.jpg": [
+        324,
+        118,
+        349,
+        158
+      ],
+      "cdc_ci_029.jpg": [
+        321,
+        121,
+        346,
+        157
+      ],
+      "cdc_ci_030.jpg": [
+        325,
+        120,
+        350,
+        157
+      ],
+      "cdc_ci_031.jpg": [
+        321,
+        125,
+        347,
+        160
+      ],
+      "cdc_ci_032.jpg": [
+        324,
+        119,
+        350,
+        159
+      ],
+      "cdc_ci_033.jpg": [
+        319,
+        147,
+        342,
+        180
+      ]
+    }
+  },
+  "counts": {
+    "train": 54,
+    "val": 11,
+    "test": 21
+  },
+  "generatedAt": "2027-01-01T07:03:28+00:00",
+  "newFrames": {
+    "cdc_cm_t0145.jpg": {
+      "split": "train",
+      "videoTimeS": 14.5,
+      "sourceIndex10fps": 145,
+      "interpolatedFrom": [
+        "cm_003",
+        "cm_004"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0155.jpg": {
+      "split": "val",
+      "videoTimeS": 15.5,
+      "sourceIndex10fps": 155,
+      "interpolatedFrom": [
+        "cm_004",
+        "cm_005"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0175.jpg": {
+      "split": "train",
+      "videoTimeS": 17.5,
+      "sourceIndex10fps": 175,
+      "interpolatedFrom": [
+        "cm_006",
+        "cm_007"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0184.jpg": {
+      "split": "train",
+      "videoTimeS": 18.4,
+      "sourceIndex10fps": 184,
+      "interpolatedFrom": [
+        "cm_007",
+        "cm_008"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0194.jpg": {
+      "split": "val",
+      "videoTimeS": 19.4,
+      "sourceIndex10fps": 194,
+      "interpolatedFrom": [
+        "cm_008",
+        "cm_009"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0204.jpg": {
+      "split": "train",
+      "videoTimeS": 20.4,
+      "sourceIndex10fps": 204,
+      "interpolatedFrom": [
+        "cm_009",
+        "cm_010"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0294.jpg": {
+      "split": "train",
+      "videoTimeS": 29.4,
+      "sourceIndex10fps": 294,
+      "interpolatedFrom": [
+        "cm_018",
+        "cm_019"
+      ],
+      "canisterAdjusted": true
+    },
+    "cdc_cm_t0304.jpg": {
+      "split": "train",
+      "videoTimeS": 30.4,
+      "sourceIndex10fps": 304,
+      "interpolatedFrom": [
+        "cm_019",
+        "cm_020"
+      ],
+      "canisterAdjusted": true
+    },
+    "cdc_cm_t0324.jpg": {
+      "split": "train",
+      "videoTimeS": 32.4,
+      "sourceIndex10fps": 324,
+      "interpolatedFrom": [
+        "cm_021",
+        "cm_022"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0334.jpg": {
+      "split": "train",
+      "videoTimeS": 33.4,
+      "sourceIndex10fps": 334,
+      "interpolatedFrom": [
+        "cm_022",
+        "cm_023"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0344.jpg": {
+      "split": "train",
+      "videoTimeS": 34.4,
+      "sourceIndex10fps": 344,
+      "interpolatedFrom": [
+        "cm_023",
+        "cm_024"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0354.jpg": {
+      "split": "val",
+      "videoTimeS": 35.4,
+      "sourceIndex10fps": 354,
+      "interpolatedFrom": [
+        "cm_024",
+        "cm_025"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0365.jpg": {
+      "split": "train",
+      "videoTimeS": 36.5,
+      "sourceIndex10fps": 365,
+      "interpolatedFrom": [
+        "cm_025",
+        "cm_026"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0375.jpg": {
+      "split": "train",
+      "videoTimeS": 37.5,
+      "sourceIndex10fps": 375,
+      "interpolatedFrom": [
+        "cm_026",
+        "cm_027"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0385.jpg": {
+      "split": "train",
+      "videoTimeS": 38.5,
+      "sourceIndex10fps": 385,
+      "interpolatedFrom": [
+        "cm_027",
+        "cm_028"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0395.jpg": {
+      "split": "train",
+      "videoTimeS": 39.5,
+      "sourceIndex10fps": 395,
+      "interpolatedFrom": [
+        "cm_028",
+        "cm_029"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0405.jpg": {
+      "split": "train",
+      "videoTimeS": 40.5,
+      "sourceIndex10fps": 405,
+      "interpolatedFrom": [
+        "cm_029",
+        "cm_030"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0415.jpg": {
+      "split": "train",
+      "videoTimeS": 41.5,
+      "sourceIndex10fps": 415,
+      "interpolatedFrom": [
+        "cm_030",
+        "cm_031"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0425.jpg": {
+      "split": "train",
+      "videoTimeS": 42.5,
+      "sourceIndex10fps": 425,
+      "interpolatedFrom": [
+        "cm_031",
+        "cm_032"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0435.jpg": {
+      "split": "train",
+      "videoTimeS": 43.5,
+      "sourceIndex10fps": 435,
+      "interpolatedFrom": [
+        "cm_032",
+        "cm_033"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0445.jpg": {
+      "split": "val",
+      "videoTimeS": 44.5,
+      "sourceIndex10fps": 445,
+      "interpolatedFrom": [
+        "cm_033",
+        "cm_034"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0455.jpg": {
+      "split": "train",
+      "videoTimeS": 45.5,
+      "sourceIndex10fps": 455,
+      "interpolatedFrom": [
+        "cm_034",
+        "cm_035"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0465.jpg": {
+      "split": "train",
+      "videoTimeS": 46.5,
+      "sourceIndex10fps": 465,
+      "interpolatedFrom": [
+        "cm_035",
+        "cm_036"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0475.jpg": {
+      "split": "train",
+      "videoTimeS": 47.5,
+      "sourceIndex10fps": 475,
+      "interpolatedFrom": [
+        "cm_036",
+        "cm_037"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0515.jpg": {
+      "split": "train",
+      "videoTimeS": 51.5,
+      "sourceIndex10fps": 515,
+      "interpolatedFrom": [
+        "cm_040",
+        "cm_041"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0524.jpg": {
+      "split": "train",
+      "videoTimeS": 52.4,
+      "sourceIndex10fps": 524,
+      "interpolatedFrom": [
+        "cm_041",
+        "cm_042"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0534.jpg": {
+      "split": "val",
+      "videoTimeS": 53.4,
+      "sourceIndex10fps": 534,
+      "interpolatedFrom": [
+        "cm_042",
+        "cm_043"
+      ],
+      "canisterAdjusted": false
+    },
+    "cdc_cm_t0544.jpg": {
+      "split": "train",
+      "videoTimeS": 54.4,
+      "sourceIndex10fps": 544,
+      "interpolatedFrom": [
+        "cm_043",
+        "cm_044"
+      ],
+      "canisterAdjusted": false
+    }
+  },
+  "newFrameMethod": "Frames from the CDC boy video at half-second offsets between existing hand-labeled frames. Body and canister boxes start from linear interpolation of the two neighboring hand-labeled frames and were checked on zoomed grids; two canister boxes (cdc_cm_t0294, cdc_cm_t0304) were adjusted by hand. Four high-motion candidates were rejected."
+}

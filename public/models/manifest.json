@@ -1,14 +1,256 @@
 {
   "name": "inhaler-detector",
-  "modelVersion": "0.0.0-placeholder",
-  "status": "placeholder",
-  "trainedAt": null,
+  "modelVersion": "inhaler-yolo11n-cdc-clean-20270101",
+  "status": "trained",
+  "trainedAt": "2027-01-01T09:43:36+00:00",
   "modelFile": "/models/inhaler-detector.onnx",
   "inputSize": 640,
-  "classes": ["inhaler_body", "canister_top"],
-  "confidenceThreshold": 0.35,
+  "classes": [
+    "inhaler_body",
+    "canister_top"
+  ],
+  "confidenceThreshold": 0.28,
   "iouThreshold": 0.45,
   "hasObjectness": false,
-  "metrics": null,
-  "notes": "Placeholder graph with zero detections. The live loop falls back to hand landmarks. Replace public/models/inhaler-detector.onnx with fine-tuned weights and update this manifest with metrics measured by training/evaluate.py."
+  "metrics": {
+    "precision": 0.5269,
+    "recall": 0.5885,
+    "map50": 0.5405,
+    "map50_95": 0.3884,
+    "testSplit": "test",
+    "testImages": 165,
+    "perClass": {
+      "inhaler_body": {
+        "precision": 0.7641,
+        "recall": 0.9011,
+        "map50": 0.9349,
+        "map50_95": 0.7419
+      },
+      "canister_top": {
+        "precision": 0.2898,
+        "recall": 0.2759,
+        "map50": 0.1462,
+        "map50_95": 0.035
+      }
+    },
+    "perDomain": {
+      "all_test": {
+        "images": 165,
+        "bodyBoxes": 91,
+        "canisterBoxes": 29,
+        "precision": 0.5288,
+        "recall": 0.5885,
+        "map50": 0.5403,
+        "map50_95": 0.386,
+        "perClass": {
+          "inhaler_body": {
+            "precision": 0.7678,
+            "recall": 0.9011,
+            "map50": 0.9347,
+            "map50_95": 0.7372
+          },
+          "canister_top": {
+            "precision": 0.2898,
+            "recall": 0.2759,
+            "map50": 0.1459,
+            "map50_95": 0.0348
+          }
+        },
+        "body": {
+          "precision": 0.7678,
+          "recall": 0.9011,
+          "map50": 0.9347,
+          "map50_95": 0.7372
+        },
+        "canister": {
+          "precision": 0.2898,
+          "recall": 0.2759,
+          "map50": 0.1459,
+          "map50_95": 0.0348
+        }
+      },
+      "5ipp_test": {
+        "images": 134,
+        "bodyBoxes": 60,
+        "canisterBoxes": 0,
+        "precision": 0.9979,
+        "recall": 1.0,
+        "map50": 1.0,
+        "map50_95": 0.8744,
+        "perClass": {
+          "inhaler_body": {
+            "precision": 0.9979,
+            "recall": 1.0,
+            "map50": 1.0,
+            "map50_95": 0.8744
+          },
+          "canister_top": null
+        },
+        "body": {
+          "precision": 0.9979,
+          "recall": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.8744
+        },
+        "canister": null,
+        "canisterNote": "No canister boxes in this domain; canister scores are not valid here."
+      },
+      "commons_test": {
+        "images": 10,
+        "bodyBoxes": 10,
+        "canisterBoxes": 8,
+        "precision": 0.6476,
+        "recall": 0.2728,
+        "map50": 0.1252,
+        "map50_95": 0.0482,
+        "perClass": {
+          "inhaler_body": {
+            "precision": 0.2951,
+            "recall": 0.5456,
+            "map50": 0.2177,
+            "map50_95": 0.0876
+          },
+          "canister_top": {
+            "precision": 1.0,
+            "recall": 0.0,
+            "map50": 0.0327,
+            "map50_95": 0.0087
+          }
+        },
+        "body": {
+          "precision": 0.2951,
+          "recall": 0.5456,
+          "map50": 0.2177,
+          "map50_95": 0.0876
+        },
+        "canister": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "map50": 0.0327,
+          "map50_95": 0.0087
+        }
+      },
+      "cdc_girl_test": {
+        "images": 21,
+        "bodyBoxes": 21,
+        "canisterBoxes": 21,
+        "precision": 0.46,
+        "recall": 0.6905,
+        "map50": 0.5701,
+        "map50_95": 0.3096,
+        "perClass": {
+          "inhaler_body": {
+            "precision": 0.6274,
+            "recall": 1.0,
+            "map50": 0.9501,
+            "map50_95": 0.5732
+          },
+          "canister_top": {
+            "precision": 0.2926,
+            "recall": 0.381,
+            "map50": 0.19,
+            "map50_95": 0.046
+          }
+        },
+        "body": {
+          "precision": 0.6274,
+          "recall": 1.0,
+          "map50": 0.9501,
+          "map50_95": 0.5732
+        },
+        "canister": {
+          "precision": 0.2926,
+          "recall": 0.381,
+          "map50": 0.19,
+          "map50_95": 0.046
+        }
+      },
+      "canister_labeled_test": {
+        "images": 29,
+        "bodyBoxes": 29,
+        "canisterBoxes": 29,
+        "precision": 0.4282,
+        "recall": 0.5,
+        "map50": 0.46,
+        "map50_95": 0.2399,
+        "perClass": {
+          "inhaler_body": {
+            "precision": 0.5637,
+            "recall": 0.7241,
+            "map50": 0.7671,
+            "map50_95": 0.4431
+          },
+          "canister_top": {
+            "precision": 0.2926,
+            "recall": 0.2759,
+            "map50": 0.1529,
+            "map50_95": 0.0366
+          }
+        },
+        "body": {
+          "precision": 0.5637,
+          "recall": 0.7241,
+          "map50": 0.7671,
+          "map50_95": 0.4431
+        },
+        "canister": {
+          "precision": 0.2926,
+          "recall": 0.2759,
+          "map50": 0.1529,
+          "map50_95": 0.0366
+        }
+      }
+    },
+    "perDomainNote": "Measured by training/evaluate_domains.py on the held-out test split. 5IPP test labels annotate only inhaler_body, so canister metrics are meaningful only where test labels include canister boxes: cdc_girl_test and canister_labeled_test (Commons plus CDC canister-labelled test images)."
+  },
+  "notes": "Metrics were measured once on the held-out test split by training/train_yolo.py. 5IPP test labels annotate only inhaler_body, so canister_top scores on those body-only images count unlabeled canisters as false positives and are not a fair canister measure. Use perDomain.cdc_girl_test (CDC girl video frames with canister labels) and perDomain.canister_labeled_test (Commons plus CDC canister-labelled test images) after training/evaluate_domains.py. ONNX latency is measured separately by training/evaluate_onnx.py.",
+  "modelSizeBytes": 10575949,
+  "onnxLatency": {
+    "measuredAt": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "provider": "CPUExecutionProvider",
+    "inputSize": 640,
+    "warmupRuns": 5,
+    "measuredRuns": 30,
+    "latencyMeanMs": 33.996,
+    "latencyMedianMs": 33.812,
+    "latencyP95Ms": 34.948,
+    "fpsSingleStream": 29.42,
+    "note": "CPU ONNX Runtime numbers. Browser FPS also depends on the client and the worker schedule."
+  },
+  "dataset": {
+    "trainImages": 1190,
+    "trainBodyBoxes": 749,
+    "trainCanisterBoxes": 391,
+    "valImages": 153,
+    "valBodyBoxes": 111,
+    "valCanisterBoxes": 18,
+    "testImages": 165,
+    "testBodyBoxes": 91,
+    "testCanisterBoxes": 29,
+    "syntheticTrainImages": 210,
+    "publicSources": [
+      "5IPP (MIT)",
+      "CDC inhaler-use videos (public domain)",
+      "Wikimedia Commons photos and hard negatives (CC licenses / public domain)"
+    ]
+  },
+  "training": {
+    "startingCheckpoint": "yolo11n.pt (Ultralytics COCO-pretrained)",
+    "initialRun": "inhaler_yolo_public: 17 completed epochs on 986 images",
+    "fineTuneRuns": [
+      "inhaler_yolo_public_ft: 12 completed epochs on 1109 images",
+      "inhaler_yolo_public_ft2: 20 epochs from the best fine-tune checkpoint on 1109 images",
+      "inhaler_yolo_public_ft3: 6 of 12 planned epochs on 1128 images, with hand-labeled CDC canister boxes and a validation split that includes CDC boy frames"
+    ],
+    "selection": "best validation fitness (0.1 * mAP@50 + 0.9 * mAP@50-95); test split evaluated once at export",
+    "cleanRetrain": "inhaler_yolo_public_clean: 16 of 22 planned epochs on 1,190 images from yolo11n.pt (early stop; best epoch 8 by validation fitness 0.4935); adds 28 hand-checked CDC boy half-second frames (23 train frames x2 copies, 5 validation frames) and 16 extra copies of 8 hard-negative images",
+    "higherInputSizeExperiment": "inhaler_yolo_public_clean_800: 3 epochs at 800 px from the clean 640 checkpoint; not selected because validation fitness stayed below the 640 model (training/artifacts/exp_800px.json)",
+    "pressTimingCheck": "training/artifacts/press_timing.json: CDC boy press gesture labeled at 36.1 s; tracker returned none (body and canister boxes on 25/25 frames, peak PressTracker travel 0.043 at 35.3 s, below the 0.06 rule)"
+  },
+  "modelSha256": "4500cb052a1f00a311010b57f425b79cfea51887611d847c979ec58a8649c493",
+  "classThresholds": {
+    "inhaler_body": 0.4,
+    "canister_top": 0.15
+  },
+  "thresholdNote": "Per-class confidence thresholds chosen on the validation split at IoU 0.5 (training/calibrate_thresholds.py): within 0.01 F1 of the best validation F1, prefer the highest-recall group, then take the median threshold of its best-F1 plateau."
 }

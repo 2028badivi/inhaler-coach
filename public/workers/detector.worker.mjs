@@ -13,9 +13,32 @@ let inputName = "images";
 let outputName = "output0";
 let canvas = null;
 let ctx = null;
+let inputBuffer = null;
+let inputBufferSize = 0;
 
 function post(message, transfer) {
   self.postMessage(message, transfer || []);
+}
+
+function positiveNumber(value, fallback) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) && numeric > 0 ? numeric : fallback;
+}
+
+function thresholdFor(label) {
+  const perClass = manifest.classThresholds;
+  if (perClass && typeof perClass === "object") {
+    const value = Number(perClass[label]);
+    if (Number.isFinite(value) && value >= 0 && value <= 1) return value;
+  }
+  return manifest.confidenceThreshold;
+}
+
+async function warmUp(size) {
+  const zeros = new Float32Array(3 * size * size);
+  const tensor = new ort.Tensor("float32", zeros, [1, 3, size, size]);
+  // This catches a wrong input size or a corrupt export before the camera loop starts.
+  await session.run({ [inputName]: tensor });
 }
 
 async function init(message) {
@@ -31,10 +54,26 @@ async function init(message) {
     confidenceThreshold: 0.35,
     iouThreshold: 0.45,
     hasObjectness: false,
+    maxDetections: 12,
+    minBoxArea: 0.0002,
+    classThresholds: null,
     modelVersion: "unknown",
     ...raw,
   };
   if (!manifest.modelFile) throw new Error("Manifest has no modelFile");
+  if (!Array.isArray(manifest.classes) || manifest.classes.length === 0) {
+    throw new Error("Manifest has no classes");
+  }
+  manifest.inputSize = Math.round(
+    Math.min(1280, Math.max(160, positiveNumber(manifest.inputSize, 640))),
+  );
+  manifest.confidenceThreshold = Math.min(
+    1,
+    Math.max(0, positiveNumber(manifest.confidenceThreshold, 0.35)),
+  );
+  manifest.iouThreshold = Math.min(1, Math.max(0, Number(manifest.iouThreshold) || 0.45));
+  manifest.maxDetections = Math.round(positiveNumber(manifest.maxDetections, 12));
+  manifest.minBoxArea = Math.max(0, Number(manifest.minBoxArea) || 0);
 
   const modelUrl = new URL(manifest.modelFile, manifestUrl).href;
   const options = {
@@ -44,11 +83,14 @@ async function init(message) {
   session = await ort.InferenceSession.create(modelUrl, options);
   inputName = session.inputNames[0] || "images";
   outputName = session.outputNames[0] || "output0";
+
+  await warmUp(manifest.inputSize);
   post({
     type: "status",
     status: "ready",
     message: `Detector ready (${manifest.modelVersion})`,
     modelVersion: manifest.modelVersion,
+    inputSize: manifest.inputSize,
   });
 }
 
@@ -91,7 +133,7 @@ function decodeYolo(tensor, layout) {
     anchors = dims[1];
     channelsFirst = false;
   } else {
-    // Unknown output layout (for example, a placeholder with no classes).
+    // Unknown or unsupported output layout for the manifest class count.
     return [];
   }
   if (!anchors || anchors < 1) return [];
@@ -103,17 +145,19 @@ function decodeYolo(tensor, layout) {
   const candidates = [];
   for (let a = 0; a < anchors; a += 1) {
     const objectness = hasObjectness ? at(a, 4) : 1;
+    if (objectness <= 0) continue;
     const offset = hasObjectness ? 5 : 4;
     let bestClass = -1;
     let bestScore = 0;
     for (let c = 0; c < nc; c += 1) {
       const score = at(a, offset + c) * objectness;
+      if (score < thresholdFor(classes[c])) continue;
       if (score > bestScore) {
         bestScore = score;
         bestClass = c;
       }
     }
-    if (bestClass < 0 || bestScore < manifest.confidenceThreshold) continue;
+    if (bestClass < 0) continue;
 
     const cx = at(a, 0);
     const cy = at(a, 1);
@@ -125,7 +169,10 @@ function decodeYolo(tensor, layout) {
     const y1 = clamp01((cy - h / 2 - layout.dy) / layout.dh);
     const x2 = clamp01((cx + w / 2 - layout.dx) / layout.dw);
     const y2 = clamp01((cy + h / 2 - layout.dy) / layout.dh);
-    if (x2 - x1 <= 0 || y2 - y1 <= 0) continue;
+    const boxW = x2 - x1;
+    const boxH = y2 - y1;
+    if (boxW <= 0 || boxH <= 0) continue;
+    if (boxW * boxH < manifest.minBoxArea) continue;
 
     candidates.push({
       cls: bestClass,
@@ -133,8 +180,8 @@ function decodeYolo(tensor, layout) {
       score: bestScore,
       x: x1,
       y: y1,
-      w: x2 - x1,
-      h: y2 - y1,
+      w: boxW,
+      h: boxH,
     });
   }
 
@@ -145,9 +192,18 @@ function decodeYolo(tensor, layout) {
       (other) => other.cls === candidate.cls && iou(other, candidate) > manifest.iouThreshold,
     );
     if (!overlaps) kept.push(candidate);
-    if (kept.length >= 12) break;
+    if (kept.length >= manifest.maxDetections) break;
   }
   return kept.map(({ cls, label, score, x, y, w, h }) => ({ cls, label, score, x, y, w, h }));
+}
+
+function getInputBuffer(size) {
+  const length = 3 * size * size;
+  if (!inputBuffer || inputBufferSize !== length) {
+    inputBuffer = new Float32Array(length);
+    inputBufferSize = length;
+  }
+  return inputBuffer;
 }
 
 async function detect(message) {
@@ -165,7 +221,12 @@ async function detect(message) {
     if (!canvas || canvas.width !== inputSize || canvas.height !== inputSize) {
       canvas = new OffscreenCanvas(inputSize, inputSize);
       ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (ctx) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "medium";
+      }
     }
+    if (!ctx) throw new Error("2D canvas is not available in the detector worker");
     ctx.fillStyle = "#727272";
     ctx.fillRect(0, 0, inputSize, inputSize);
     ctx.drawImage(bitmap, dx, dy, dw, dh);
@@ -173,7 +234,7 @@ async function detect(message) {
     bitmap.close();
 
     const area = inputSize * inputSize;
-    const input = new Float32Array(3 * area);
+    const input = getInputBuffer(inputSize);
     for (let i = 0; i < area; i += 1) {
       input[i] = pixels[i * 4] / 255;
       input[area + i] = pixels[i * 4 + 1] / 255;
