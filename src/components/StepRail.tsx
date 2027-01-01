@@ -16,7 +16,7 @@ export function StepRail({
 }) {
   return (
     <nav aria-label="Practice steps" className="mt-3">
-      <ol className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+      <ol className="flex flex-nowrap gap-2 overflow-x-auto pb-1">
         {STEPS.map((step, index) => {
           const result = results[step.id];
           const done = !!result && result.outcome !== "fail";
