@@ -557,7 +557,7 @@
     margin-top: 4px;
     font-size: 14px;
     line-height: 1.5;
-    color: var(--faint);
+    color: var(--mute);
   }
 
   .story-data {
@@ -805,6 +805,11 @@
     .hero-grid {
       -webkit-mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
       mask-image: radial-gradient(ellipse at 50% 68%, black 0%, transparent 70%);
+    }
+
+    /* The small print repeats word for word in the closing call to action. */
+    .hero-small {
+      display: none;
     }
   }
 

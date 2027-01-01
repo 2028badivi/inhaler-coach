@@ -706,7 +706,7 @@ export function PracticeScreen({
           >
             {step.instruction}
           </h1>
-          <p className="mt-2 text-[14px] leading-[1.5] text-mute">
+          <p className="mt-2 text-[13px] leading-[1.45] text-mute">
             Read the step aloud. Your child does it, then taps I did it.
           </p>
 

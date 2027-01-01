@@ -493,3 +493,16 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 
 - Verified on the final Pass 3 build: 0 focusable elements inside `.home-story`; Tab walk header → closing CTA stops on buttons/links/disclosure all with the 3px `--focus` ring and ≥48px height; reduced motion: deck not armed, pin static, slides static, all three figures visible, vortex `display: none`, headings full ink on first char; no-JS: three static slides with SVG figures, hero fallback visible; DPR cap 2 and no idle rAF.
 - Optional hero-stage and CTA vortices from §4.4 were left out on purpose: the hero already redraws its canvas scene on every scroll frame, and a second vortex there competes with the story transition. The story vortex stays the only one.
+
+## Family focus — Pass 5 other screens sanity
+
+- Looked at Setup, Practice (step 1 and step 4 in guided mode), Review and Notes at 1440 and 390 after the copy edits.
+- Fixed: the longer hero lede pushed the hero small print over the inhaler on 390px, so `.hero-small` is hidden on phones (`max-width: 767px`) like the existing short-screen rule; both lines repeat word for word in the closing CTA. Practice helper line set to 13px so it stays compact on 390.
+- Everything else wrapped cleanly: Setup helper, Review helper, Notes parent line, the new step summaries. Guided walk still makes 0 `getUserMedia` calls and `SAFETY_TEXT` is exact on Home, Setup, Review and Notes.
+
+## Family focus — Taste rounds
+
+### Round 1
+- (a) Weak spots: the story helper line ("Stay in view…", "Count out loud…") used `--faint` at 14px, below 4.5:1 on the dark card; the 320 chip rows sat tight above the counter.
+- (b) Fix: `.story-helper` colour changed from `--faint` to `--mute` (same size/line-height). Tried a small chip gap bump on short screens and kept the existing 6px gap (no change).
+- (c) Keep: helper line now meets contrast, spacing unchanged.
