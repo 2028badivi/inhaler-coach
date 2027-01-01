@@ -571,3 +571,8 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spot: square dust points read as sharp pinpoints or stars in the dark, especially on the phone frames.
 - (b) Idea 2 from the menu: switch to soft filled dots (1.3–3.0 px diameter) and lower the alpha caps (ink/body 0.42–0.70, mute 0.38–0.64, teal 0.48–0.70).
 - (c) Keep: dots read as fine ash and are calmer than the squares at DPR 1; no frame looks like snow or sparkle.
+
+### Round 3
+- (a) Weak spot: the new slide arrived too quickly after the swap; the old `cubic-bezier(0.16, 1, 0.3, 1)` jumped most of the way in the first fifth of the 620 ms fade.
+- (b) Idea 7 from the menu: softer fade-in curve `cubic-bezier(0.3, 0.1, 0.2, 1)` for the incoming slide opacity and 6px rise, same 620 ms.
+- (c) Keep: at 650 ms the new slide is mid-fade and lands fully by 850 ms; the return reads as slow and soft on 1440 and 390.
