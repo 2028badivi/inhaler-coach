@@ -101,13 +101,22 @@ export function DissolveTransition({
     const slide = card?.querySelector(`.story-slide[data-scene="${run.from}"]`) ?? null;
     const figureEl = slide?.querySelector(".story-figure svg") ?? slide?.querySelector(".story-figure") ?? null;
     const copyEl = slide?.querySelector(".story-copy") ?? null;
+    const figureRect = rectInCanvas(figureEl, canvasRect);
+    // The SVG box spans the card width; its drawing is the centred square of the short side.
+    const side = Math.min(figureRect.w, figureRect.h);
+    const figureSquare: DustRect = {
+      x: figureRect.x + (figureRect.w - side) / 2,
+      y: figureRect.y + (figureRect.h - side) / 2,
+      w: side,
+      h: side,
+    };
     const count = window.innerWidth < 900 ? 170 : 320;
     const field = buildDustField({
       w: canvasRect.width,
       h: canvasRect.height,
       runId: run.id,
       duration: Math.max(200, run.duration),
-      figure: rectInCanvas(figureEl, canvasRect),
+      figure: figureSquare,
       copy: rectInCanvas(copyEl, canvasRect),
       count,
     });

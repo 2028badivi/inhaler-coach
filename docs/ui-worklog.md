@@ -559,3 +559,10 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - Pass 2: `DissolveRun { id, from, to, duration }` state machine (`shown`, `leaving`, `cycle`, `run`). Outgoing slide fades out 420ms ease-in-out, incoming fades in 620ms ease-out with a 6px rise; settle only on the active figure. 1150ms desktop / 900ms phone, 180ms guard, hidden-tab instant swap, retarget after the run.
 - Pass 3: `dissolve.ts` (seeded PRNG, particle field, per-frame draw) and `DissolveTransition.tsx` (DPR-capped canvas, one rAF loop per run, midpoint at 0.47, clear and stop at t = 1). Dust 170 phone / 320 desktop, 70% figure / 30% copy, 60/25/15 ink-body/mute/teal, upward lift with curl, alpha hold then ease out.
 - Pass 4: hidden tab finishes at once, ResizeObserver finishes the run and resizes, unmount and new-run cleanup cancel rAF and clear, dt clamped to 50ms, DPR cap 2, canvas hidden unless the deck is armed (so no stray canvas with no JS or reduced motion). Checked 8 viewport sizes (no overlap, counter inside card, no card scrollbar, no page overflow), 0 focusables inside `.home-story`, canvas `aria-hidden="true"` / `pointer-events: none` / z-index 4, all three headings in `innerText`, reduced motion static, no-JS static with 3 figures, guided walk 0 `getUserMedia`, 0 idle rAF after rapid retarget, 22 tests pass.
+
+## Dissolve — taste rounds
+
+### Round 1
+- (a) Weak spot: dust sampled the whole SVG bounding box, which spans the card width, so particles scattered like stars across the empty card margins instead of lifting off the drawing.
+- (b) Idea (own): clamp the figure sampling rect to the centred square of side `min(w, h)` inside the SVG box (the drawn viewBox area). Copy band unchanged.
+- (c) Keep: dust now concentrates over the graphic and the copy band; 1440 and 390 frames show a lifted haze rather than background specks.
