@@ -700,6 +700,7 @@ export function PracticeScreen({
 
         <main className="mt-4">
           {/* Instruction */}
+          <div key={stepIndex} className="step-enter">
           <h1
             ref={headingRef}
             tabIndex={-1}
@@ -724,6 +725,7 @@ export function PracticeScreen({
                   : "Inhaler not in view"}
               </span>
             )}
+          </div>
           </div>
 
           {/* Stage or calm placeholder */}
@@ -774,6 +776,7 @@ export function PracticeScreen({
             <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[360px]" />
           </figure>
 
+          <div key={`body-${stepIndex}`} className="step-enter">
           {/* Measurement strip, ring, or self-check line */}
           <section aria-label="Measurement" className="mt-5">
             {cameraCheck && stepIndex === 0 && (
@@ -972,6 +975,7 @@ export function PracticeScreen({
           )}
 
           <p className="mt-6 text-[16px] leading-[1.5] text-muted">{LABEL_NOTE}</p>
+          </div>
         </main>
       </div>
     </div>

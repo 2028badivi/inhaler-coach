@@ -21,7 +21,7 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[16px] font-bold leading-[1.3] ${TONES[tone]} ${className}`}
+      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[16px] font-bold leading-[1.3] transition-colors duration-[180ms] ease-out ${TONES[tone]} ${className}`}
     >
       {children}
     </span>
