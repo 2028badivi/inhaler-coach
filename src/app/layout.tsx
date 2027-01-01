@@ -35,7 +35,7 @@ const stix = STIX_Two_Text({
 export const metadata: Metadata = {
   title: "Inhaler Coach",
   description:
-    "See the step. Fix the step. A browser coach that checks your inhaler technique and gives one clear fix per try.",
+    "Inhaler practice for parents and children. A browser coach that checks what a camera can see and gives one clear fix per try.",
   applicationName: "Inhaler Coach",
 };
 

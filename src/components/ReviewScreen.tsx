@@ -124,6 +124,9 @@ export function ReviewScreen({
         <h1 className="text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
           Your practice run
         </h1>
+        <p className="mt-3 text-[16px] leading-[1.55] text-mute">
+          Read the one fix together before the next try.
+        </p>
 
         {isGuided ? (
           <p className="mt-4 text-[16px] leading-[1.55] text-body">

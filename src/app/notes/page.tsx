@@ -39,7 +39,10 @@ export default function NotesPage() {
 
         <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
           The camera sees position and movement. The microphone hears loudness. Neither can tell
-          what reaches your lungs.
+          what reaches your child&apos;s lungs.
+        </p>
+        <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.55] text-mute">
+          For parents: read the limits once before the first try.
         </p>
 
         <ul className="mt-8 overflow-hidden rounded-[14px] border border-line">
@@ -103,7 +106,7 @@ export default function NotesPage() {
             No account. No uploads. Video stays in your browser.
           </p>
           <p className="mt-2 text-[15px] leading-[1.55] text-body">
-            The last five attempts stay on this device and hold labels and short text only.
+            The last five tries stay on this device. They hold labels and short text only.
           </p>
         </section>
       </main>

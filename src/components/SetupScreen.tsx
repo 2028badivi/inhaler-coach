@@ -298,6 +298,9 @@ export function SetupScreen({
           <p className="mt-3 text-[16px] leading-[1.55] text-body sm:text-[17px]">
             Two permissions. The camera is optional.
           </p>
+          <p className="mt-2 text-[15px] leading-[1.55] text-mute">
+            Sit beside your child. Keep the inhaler upright and the face in view.
+          </p>
           {retryNote ? (
             <p className="mt-3 text-[15px] leading-[1.55] text-body">
               Next try starts at {retryNote.stepName}. The camera is starting again.

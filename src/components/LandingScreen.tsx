@@ -189,8 +189,8 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
                 {"Six steps,\none clear breath."}
               </RevealHeading>
               <p className="mt-5 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
-                A browser coach that checks your inhaler technique and gives one clear fix per
-                try.
+                A browser coach for parents and children. Your child does the steps; you both see
+                what passed and one clear fix for the next try.
               </p>
               <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
                 Do the step, then tap I did it.
@@ -234,6 +234,10 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Four camera checks, and four limits you check yourself.
             </h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
+              The camera watches your child&apos;s hands, lips, and timing. It cannot see their
+              lungs, so you check the rest.
+            </p>
             <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
               <RuledList title="The camera checks" items={CAMERA_CHECKS} marker="check" />
               <RuledList title="It cannot check" items={LIMITS} marker="dash" />
@@ -266,6 +270,9 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Do the step, then tap I did it.
             </h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
+              Read each step aloud. Your child does it, then taps I did it.
+            </p>
 
             <ol className="mt-8 overflow-hidden rounded-[14px] border border-line">
               {STEPS.map((step, index) => (
@@ -329,6 +336,9 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
             <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               These limits stay the same on every try.
             </h2>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
+              The same limits apply to every child and every try.
+            </p>
             <ul className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2">
               {LIMITS.map((item) => (
                 <li

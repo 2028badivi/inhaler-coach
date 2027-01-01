@@ -7,9 +7,9 @@ import { drawHeroScene, sizeHeroCanvas } from "./HeroScene";
 import { RevealHeading } from "./RevealHeading";
 
 const CAPTIONS = [
-  "Step 1 of 6 · Shake the inhaler.",
-  "Step 2 of 6 · Breathe out, away from the inhaler.",
-  "Step 3 of 6 · Position it: lips sealed, inhaler upright.",
+  "Step 1 of 6 · Shake the inhaler together.",
+  "Step 2 of 6 · Your child breathes out, away from the inhaler.",
+  "Step 3 of 6 · Lips sealed, inhaler upright.",
   "Step 4 of 6 · Press and breathe in slowly.",
 ];
 
@@ -266,20 +266,21 @@ export function HomeHero({ onStart }: { onStart: () => void }) {
           <div className="hero-copy">
             <p className="mono-label inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-              Inhaler technique coach
+              For parents and children
             </p>
 
             <RevealHeading
               as="h1"
-              accent="Fix the step."
+              accent="Get the step right."
               className="hero-title mt-5 text-[clamp(38px,6.4vw,60px)] font-medium leading-[1.02] tracking-[-0.035em] text-ink"
             >
-              {"See the step.\nFix the step."}
+              {"Learn it together.\nGet the step right."}
             </RevealHeading>
 
             <p className="hero-lede mt-5 max-w-[52ch] text-[17px] leading-[1.55] text-body sm:text-[18px]">
-              A browser coach that checks your inhaler technique and gives{" "}
-              <em className="stix-em text-ink">one clear fix</em> per try.
+              A practice coach for parents and children. Your child does the steps; the coach
+              checks what the camera and microphone can see and gives you{" "}
+              <em className="stix-em text-ink">one clear fix</em> to practise together.
             </p>
 
             <div className="hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -56,6 +56,9 @@ export function HomeCta({ onStart }: { onStart: () => void }) {
             <em className="display-em">one breath.</em>
           </h2>
           <p className="mt-6 max-w-[52ch] text-[18px] leading-[1.55] text-body">
+            Sit beside your child. Take one try together.
+          </p>
+          <p className="mt-2 max-w-[52ch] text-[18px] leading-[1.55] text-body">
             About 2 minutes. Placebo or empty inhaler. Guided mode. No camera.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

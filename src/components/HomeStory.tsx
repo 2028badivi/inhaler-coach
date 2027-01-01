@@ -177,7 +177,7 @@ export function HomeStory() {
           <div className="min-w-0">
             <p className="mono-label inline-flex items-center gap-2">
               <span>01</span>
-              <span className="text-mute">— What it sees</span>
+              <span className="text-mute">— What the camera sees</span>
             </p>
             <RevealHeading
               as="h2"
@@ -187,7 +187,11 @@ export function HomeStory() {
               {"Face the camera,\nnot your lungs."}
             </RevealHeading>
             <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              The camera checks four things while you practise.
+              Your child faces the camera while they practise. It checks four things a camera can
+              see.
+            </p>
+            <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.5] text-faint">
+              Stay in view and guide them if they need help.
             </p>
             <div className="mt-6 overflow-hidden rounded-[14px] border border-line">
               <div className="flex items-center justify-between bg-box px-4 py-2.5 font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
@@ -227,8 +231,11 @@ export function HomeStory() {
               {"Press as you breathe in,\nthen hold."}
             </RevealHeading>
             <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              Timing comes from the microphone. The threshold below is the starting value for a
+              The microphone hears the breath and times the press. These starting values decide a
               pass.
+            </p>
+            <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.5] text-faint">
+              Count out loud with your child.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4">
               {[
@@ -264,7 +271,8 @@ export function HomeStory() {
               {"Every step gets a verdict,\none fix at a time."}
             </RevealHeading>
             <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-              After each try you see what passed and what needs practice. Work on one clear fix.
+              After each try, you and your child see what passed and what needs practice. Pick one
+              fix for the next try, not all of them.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <Chip tone="teal">Pass</Chip>
