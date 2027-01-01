@@ -7,6 +7,13 @@ import { RevealHeading } from "./RevealHeading";
 const MONO = 'var(--font-mono), "Geist Mono", monospace';
 const SANS = 'var(--font-sans), "Geist", sans-serif';
 
+export interface DissolveRun {
+  id: number;
+  from: number;
+  to: number;
+  duration: number;
+}
+
 const CAMERA_CHECKS = ["Shake", "Mouthpiece at your lips", "A breath while you press", "Hold time"];
 
 const STATS = [
@@ -174,10 +181,13 @@ export function HomeStory() {
   const shownRef = useRef(0);
   const runningRef = useRef(false);
   const lastStartRef = useRef(-Infinity);
+  const runIdRef = useRef(0);
   const gapTimerRef = useRef<number | null>(null);
   const syncRef = useRef<() => void>(() => {});
   const [shown, setShown] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
   const [cycle, setCycle] = useState(0);
+  const [run, setRun] = useState<DissolveRun | null>(null);
 
   const showSlide = useCallback((target: number) => {
     if (target === shownRef.current) return;
@@ -203,14 +213,49 @@ export function HomeStory() {
       }
       return;
     }
+    const from = shownRef.current;
+    if (from === target) return;
     runningRef.current = true;
     lastStartRef.current = performance.now();
-    showSlide(target);
+    runIdRef.current += 1;
+    setLeaving(from);
+    setRun({
+      id: runIdRef.current,
+      from,
+      to: target,
+      duration: window.innerWidth < 900 ? 900 : 1150,
+    });
   }, [showSlide]);
 
   useEffect(() => {
     syncRef.current = sync;
   }, [sync]);
+
+  const handleMid = useCallback((target: number) => {
+    setLeaving(null);
+    showSlide(target);
+  }, [showSlide]);
+
+  const handleDone = useCallback(() => {
+    runningRef.current = false;
+    setRun(null);
+    setLeaving(null);
+    // If the scroll index moved during the run, run one more to the newest slide.
+    if (desiredRef.current !== shownRef.current) {
+      window.setTimeout(() => syncRef.current(), 0);
+    }
+  }, []);
+
+  // Without the dust canvas the fade still swaps and finishes on time.
+  useEffect(() => {
+    if (!run) return;
+    const mid = window.setTimeout(() => handleMid(run.to), Math.round(run.duration * 0.47));
+    const done = window.setTimeout(() => handleDone(), run.duration);
+    return () => {
+      window.clearTimeout(mid);
+      window.clearTimeout(done);
+    };
+  }, [run, handleMid, handleDone]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -272,8 +317,13 @@ export function HomeStory() {
   return (
     <div ref={rootRef} className="home-story" aria-label="How a try works">
       <div className="story-pin">
-        <div className="story-card">
-          <article className="story-slide" data-scene="0" data-active={shown === 0 ? "true" : undefined}>
+        <div className="story-card" data-dissolve={run ? "true" : undefined}>
+          <article
+            className="story-slide"
+            data-scene="0"
+            data-active={shown === 0 ? "true" : undefined}
+            data-leaving={leaving === 0 ? "true" : undefined}
+          >
             <div className="story-figure">
               <StageCamera />
             </div>
@@ -309,7 +359,12 @@ export function HomeStory() {
             <SlideFoot index={0} />
           </article>
 
-          <article className="story-slide" data-scene="1" data-active={shown === 1 ? "true" : undefined}>
+          <article
+            className="story-slide"
+            data-scene="1"
+            data-active={shown === 1 ? "true" : undefined}
+            data-leaving={leaving === 1 ? "true" : undefined}
+          >
             <div className="story-figure">
               <StageTimer />
             </div>
@@ -343,7 +398,12 @@ export function HomeStory() {
             <SlideFoot index={1} />
           </article>
 
-          <article className="story-slide" data-scene="2" data-active={shown === 2 ? "true" : undefined}>
+          <article
+            className="story-slide"
+            data-scene="2"
+            data-active={shown === 2 ? "true" : undefined}
+            data-leaving={leaving === 2 ? "true" : undefined}
+          >
             <div className="story-figure">
               <StageVerdict />
             </div>
