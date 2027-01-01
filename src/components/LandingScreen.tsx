@@ -229,7 +229,7 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[8%] right-0 flex items-center gap-2.5 rounded-[12px] border border-teal-line bg-[rgba(16,22,22,0.72)] px-3.5 py-2.5 backdrop-blur-[12px]"
+                  className="pointer-events-none mx-auto mt-3 flex w-fit items-center gap-2.5 rounded-[12px] border border-teal-line bg-[rgba(16,22,22,0.72)] px-3.5 py-2.5 backdrop-blur-[12px] sm:absolute sm:bottom-[8%] sm:right-0 sm:mx-0 sm:mt-0"
                 >
                   <span className="h-2 w-2 rounded-full bg-teal" />
                   <span className="text-[15px] leading-[1.3] text-ink">

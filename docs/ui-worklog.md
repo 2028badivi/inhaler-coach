@@ -318,3 +318,18 @@ Screens looked at (production server `next start` on 127.0.0.1:3001, fresh scree
 
 Fixes: countdown ring tone teal; StepRail tighter gaps and 11/12px type so all six items fit at 560px (still scrolls on narrow); preview pill moved to top-centre; framing guide enlarged to 88% at 25% opacity.
 - Gate: typecheck, lint, test (22/22), build pass. Commit `Dark taste round 1: teal countdown ring, fitted step rail, and clear viewfinder labels`.
+
+## Dark pass — round 2
+
+Screens looked at (production server on 127.0.0.1:3001, fresh screenshots in `/tmp/inhaler-ui-shots/dark-r2/`, 390×844 and 1440×900): Home top/checks/safety/full, Setup, Practice step 1 (guided), timer running, Review, Notes. Console events `[]`, no horizontal overflow at 320/390/640/768/1280/1440. Round 1 fixes verified: countdown ring is teal, all six rail items fit at 560px, preview pill clear of the brackets, camera-off guide faint.
+
+(a) Still reads wrong:
+- At 390px the teal `Pass · Breath lasted 3.4 s` bubble sat over the inhaler mouthpiece.
+- Notes had bare `01` / `02` / `03` eyebrows with no label, unlike the labelled numbered heads on Home; they looked unfinished.
+
+(b) Leftover cream/white box, pill button, or old colour: none found.
+
+(c) Good and kept: the hero at 1440 (flat inhaler, dotted ring, breath arcs, two glass bubbles, teal `0` stat) and the Review ruled list with mono numbers and chips.
+
+Fixes: the Pass bubble is static under the illustration below `sm` and absolute at `sm+`; removed the bare numeric eyebrows on Notes.
+- Gate: typecheck, lint, test (22/22), build pass. Commit `Dark taste round 2: keep the hero bubble off the mouthpiece and tidy Notes heads`.

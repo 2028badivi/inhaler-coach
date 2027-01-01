@@ -60,8 +60,7 @@ export default function NotesPage() {
         </ul>
 
         <section className="mt-12 border-t border-line pt-8">
-          <p className="mono-label">01</p>
-          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+          <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
             What it does check
           </h2>
           <ul className="mt-4 overflow-hidden rounded-[14px] border border-line">
@@ -83,8 +82,7 @@ export default function NotesPage() {
         </section>
 
         <section className="mt-12 border-t border-line pt-8">
-          <p className="mono-label">02</p>
-          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+          <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
             Steps differ by brand
           </h2>
           <p className="mt-3 text-[16px] leading-[1.55] text-ink">{LABEL_NOTE}</p>
@@ -98,8 +96,7 @@ export default function NotesPage() {
         </section>
 
         <section className="mt-12 border-t border-line pt-8">
-          <p className="mono-label">03</p>
-          <h2 className="mt-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+          <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
             Privacy
           </h2>
           <p className="mt-3 text-[16px] leading-[1.55] text-ink">
