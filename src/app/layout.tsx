@@ -1,18 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible, Instrument_Sans } from "next/font/google";
+import { Geist, Geist_Mono, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 
-const instrument = Instrument_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist",
   display: "swap",
 });
 
-const atkinson = Atkinson_Hyperlegible({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal"],
-  variable: "--font-atkinson",
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const stix = STIX_Two_Text({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-stix",
   display: "swap",
 });
 
@@ -27,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f4f6f1",
+  themeColor: "#070A0A",
 };
 
 export default function RootLayout({
@@ -36,8 +44,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${atkinson.variable} ${instrument.variable} font-sans`}>{children}</body>
+    <html lang="en" className="bg-bg">
+      <body className={`${geist.variable} ${geistMono.variable} ${stix.variable} font-sans`}>
+        {children}
+      </body>
     </html>
   );
 }

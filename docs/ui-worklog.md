@@ -247,3 +247,12 @@ User feedback: the light pass looked like plain white pages. Changes:
 - Setup: camera box is now a dark viewfinder panel with light text and pills.
 - Practice: guided placeholder is a slim ink bar, demo card has depth and a larger drawing, ring is 240px with a thicker stroke and visible track, verdict block drops its empty 184px height when idle.
 - Checks: typecheck, lint, test (22/22), build all pass. Screens checked in the browser at 1280 and 390: Home, Setup, Practice step 1.
+
+## Dark re-skin — Pass 1 (foundation)
+
+- `src/app/layout.tsx`: Geist (400–700), Geist_Mono (400–500), STIX_Two_Text italic; themeColor `#070A0A`; body font Geist.
+- `src/app/globals.css`: dark tokens from prompt 3.1 only; `@theme inline` colour names; `.btn` (8px radius; primary, secondary, quiet, danger), `.card`, `.mono-label`, `.hero-panel` (the one allowed linear gradient), `.hero-glow` (teal radial at .10), `.viewfinder`, `.reveal-armed`, `.scan-bar`, 3px `--focus` ring; shadow tokens deleted. Old light-theme colour names are mapped to the new tokens temporarily until Pass 6.
+- `src/components/Button.tsx`: variants primary, secondary, quiet, danger; temporary `text`→quiet and `light`→secondary aliases until screens are rewritten.
+- `src/components/Chip.tsx`: mono 12px, 6px radius, tones neutral, you-checked, teal, amber, red; temporary pass/retry/error aliases until Pass 6.
+- Grep: no old hex or font names left in `src/` except two canvas fallback hex values in `CameraStage.tsx` (fixed in Pass 2).
+- Gate: typecheck, lint, build pass. Commit `Set the dark teal palette, Geist fonts, and rectangle buttons`.

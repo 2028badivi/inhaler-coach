@@ -1,13 +1,24 @@
 import type { ReactNode } from "react";
 
-export type ChipTone = "neutral" | "pass" | "retry" | "error" | "you-checked";
+export type ChipTone =
+  | "neutral"
+  | "you-checked"
+  | "teal"
+  | "amber"
+  | "red"
+  | "pass"
+  | "retry"
+  | "error";
 
 const TONES: Record<ChipTone, string> = {
-  neutral: "border-line bg-card text-muted",
-  pass: "border-pass-soft bg-pass-soft text-pass",
-  retry: "border-retry-soft bg-retry-soft text-retry-ink",
-  error: "border-error-soft bg-error-soft text-error",
-  "you-checked": "border-line-strong bg-card text-ink",
+  neutral: "border-line2 bg-box text-mute",
+  "you-checked": "border-line2 bg-box text-mute",
+  teal: "border-teal-line bg-teal-bg text-teal",
+  pass: "border-teal-line bg-teal-bg text-teal",
+  amber: "border-amber bg-amber-bg text-amber-text",
+  retry: "border-amber bg-amber-bg text-amber-text",
+  red: "border-red bg-red-bg text-red-text",
+  error: "border-red bg-red-bg text-red-text",
 };
 
 export function Chip({
@@ -21,7 +32,7 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[16px] font-bold leading-[1.3] transition-colors duration-[180ms] ease-out ${TONES[tone]} ${className}`}
+      className={`inline-flex min-h-[28px] items-center gap-1.5 rounded-[6px] border px-2.5 py-1 font-mono text-[12px] font-medium uppercase leading-[1.3] tracking-[0.06em] transition-colors duration-150 ${TONES[tone]} ${className}`}
     >
       {children}
     </span>
