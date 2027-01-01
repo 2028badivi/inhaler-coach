@@ -521,3 +521,24 @@ Vortex state machine: idle → pull-in (t 0..0.5, easeInCubic radius, spiral ang
 - (a) Weak spots: at the end of the vortex the new slide landed flat; the swap to the new graphic had no small settle.
 - (b) Idea 3 from the menu: `story-settle` 220ms scale 0.96 → 1 on the active `.story-figure`, matched only when `.story-card` is not running a vortex and the user has no reduced-motion preference. Checked: starts right after `data-vortex` clears, ends at scale 1, zero animations under reduced motion.
 - (c) Keep: the settle; subtle, starts under the clearing canvas and reads as the new slide arriving.
+
+### Round 5
+- (a) Weak spots: None. Checked fresh 1440, 900, 390, 320 story slides: centred graphic, centred copy band at the bottom, progress bars and counter inside the card, no overlap or clipping.
+- (b) None added.
+- (c) Keep: centred copy column, progress bars, settle.
+
+### Round 6
+- (a) Weak spots: None. Fresh 1440, 900, 390, 320 story slides after the round 4 settle: slide 1, 2 and 3 all balanced; 320×640 keeps the chips and footer inside the card.
+- (b) None added.
+- (c) Keep: everything from rounds 1–4. Two clean rounds in a row (5 and 6); taste rounds stop.
+
+## Family focus — Pass 7 final gate
+
+- Gates on the final build: `npm run typecheck` pass, `npm run lint` pass, `npm test` 22 pass / 0 fail, `npm run build` pass (routes `/`, `/_not-found`, `/dev/replay`, `/notes`).
+- Copy exactness: `SAFETY_TEXT` `innerText` equals the source word for word on Home, Setup, Review and Notes; `LABEL_NOTE`, the four limits, the four camera checks, the six step names, the verdict words, `About 2 minutes. Placebo or empty inhaler.`, `No account. No uploads. Video stays in your browser.`, `Preview stays on this device`, `Camera off`, `Guided mode. No camera.`, `Start practice`, `Start camera`, `Use guided mode instead`, `Clear history`, `See how the checks work`, `Camera checks passed` and `I did it` present and unchanged.
+- Guided mode: Home → Setup → Guided → 6 steps → Review makes 0 `getUserMedia` calls on the final build.
+- Story: 1440×900, 1280×720, 1100×800, 900×700, 768×1024, 390×844, 360×740, 320×640 checked for all three slides. Graphic centred, copy centred at the bottom, figure-to-copy gap 4–12px, no overlap, counter inside the card, no card scrollbar, no page overflow.
+- Vortex: Phase A / 50% / Phase B frames captured at 1440 and 390; swap at the midpoint; canvas cleared after the run; 0 rAF callbacks while idle after a transition and after a rapid retarget; rapid back/forward ends on the newest slide; `aria-hidden="true"`, `pointer-events: none`, z-index 4; all three slide headings in `innerText` in every state.
+- Reduced motion: deck not armed, pin static, slides static, three figures visible, vortex `display: none`, headings full ink on the first char, settle animation `none`. No-JS: three static slides with SVG figures, hero fallback visible, h1 ink.
+- Keyboard: Tab walk header → closing CTA; ring on every stop; 0 focusable elements inside `.home-story`; no trap.
+- Hygiene: no `console.log`, no `TODO`, no `dark:` variants (only the `dark` palette key in `HeroScene.ts`); no new hex values outside the tokens (`#0b1010` and palette rgba values only); only `src/app/**`, `src/components/**`, `src/content/steps.ts` `summary` lines and `docs/**` touched; temp server on 3001 stopped; `git status` clean; nothing pushed.
