@@ -357,3 +357,22 @@ No files changed; round is clean.
 - Camera mode in headless Chrome is still unverified (models never finish loading, no real inhaler view).
 - Server on port 3001 stopped. `git status` clean on `ui/screens`. Not pushed.
 - Final commit: `Finish the dark re-skin: rounds, cleanup, and final report`.
+
+## Home rebuild — Pass 0 audit
+
+Fetched AfterShock with curl (`/tmp/as.html`, `/tmp/as-main.css`, `/tmp/as-main.js`). Verified devices:
+
+1. Pinned hero: `.pano { height: 440vh; position: relative }` with `.pano .pin { position: sticky; top: 72px; height: calc(100vh - 84px); min-height: 560px; padding: 0 12px }`. Mobile: `top: 56px; height: calc(100svh - 68px); min-height: 520px; padding: 0 8px`.
+2. Hero card + canvas + fade: `.pano .card { border-radius: 24px; overflow: hidden; height: 100%; background: var(--box) }`, `#p3` absolute inset 0. `.fade { background: linear-gradient(90deg, var(--box) 0%, var(--box) 30%, transparent 50%) }`.
+3. Scroll progress drives everything: JS `r = -rect.top / (rect.height - innerHeight)`, clamped 0..1, passive scroll listener, resize recalc; stage by thresholds `.3 / .62 / .88`.
+4. Glass caption bubble: `.bub { position: absolute; top: 40px; right: 40px; border-radius: 18px; padding: 16px 22px 16px 16px; backdrop-filter: blur(10px); 1px border; box-shadow: 0 18px 40px -24px }`, 40px icon `i`, `span` 20px with `transition: opacity .35s, transform .35s` and `.out { opacity: 0; transform: translateY(6px) }`, `aria-live="polite"`.
+5. Progress bars: `.prog { bottom: 18px; gap: 6px }`, `b { width: 22px; height: 3px; border-radius: 2px; background: var(--line) }`, active `.on { background: var(--ink) }`.
+6. Char reveal: JS splits `.rv` text nodes into `span.ch` with `transitionDelay = i * 18ms`; CSS `.rv .ch { color: var(--line2); transition: color .5s cubic-bezier(.16,1,.3,1) }`, `.rv.in .ch { color: inherit }`, `em` from `--acc-soft` to `--acc`; IntersectionObserver `threshold: .6`, unobserves after add; reduced motion adds `.in` immediately and sets `transition: none; color: inherit`.
+7. Pin-and-swap story: `.story { display: grid; grid-template-columns: minmax(0,600px) minmax(0,1fr); gap: 40px }`, `.story .sc { min-height: 100vh; display: flex; align-items: center; padding: 12vh 0 }`, `.stage { position: sticky; top: 72px; height: calc(100vh - 72px) }`. Observer reads `article.dataset.s` on scroll into the middle and sets `stage.dataset.s`; layered `.ov { opacity: 0; transition: opacity .45s }` swap by attribute.
+8. Mobile story: `.story { grid-template-columns: 1fr; gap: 0 }`, `.story .stage { position: sticky; top: 64px; order: -1; height: 42vh; background: var(--bg); z-index: 2 }`, `.sc { min-height: auto; padding: 28px 0 }`; stage `36vh; top: 56px` on small phones.
+9. Type rhythm: `h1 { font-size: clamp(38px,6.4vw,60px); font-weight: 500; line-height: 1.02; letter-spacing: -.035em }`, `h2 { clamp(28px,4.6vw,36px); 500; tracking -.025em }`, `.lede { font-size: 18px }`, paragraphs max ~52ch.
+10. Kickers and data: `.kick { display: flex; gap: 10px; font: 500 12px Geist Mono; text-transform: uppercase; letter-spacing: .06em; color: var(--mute) }` with accent index `span`; `.kick-lead { font-size: clamp(20px,2.2vw,26px); letter-spacing: -.015em; color: var(--ink) }`; `.eqr .e { font: italic 21px STIX Two Text }` with bold non-italic symbol and 13px mono note; `.eqr .g` 13.5px mute.
+11. Buttons: `.pill { border-radius: 2px; padding: 10px 18px; font-size: 14px; font-weight: 500 }`, one solid `.dk` and one outlined.
+12. Closing CTA: `.close { text-align: center; padding: 140px 0 120px }`, `h2 { clamp(38px,6.4vw,60px); tracking -.035em; line-height 1.02 }`, one big sentence and a button — a closing block, not a footer.
+
+Will NOT copy: San Francisco street canvas and photo frames, earthquake content, cream palette, red accent, theme toggle, address input, marquee/ticker auto-cycling screens, any numbers or copy. Palette stays dark teal (`docs/ui-direction.md`); only mechanics and craft are copied.
