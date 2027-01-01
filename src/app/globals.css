@@ -708,6 +708,11 @@
     transform: none;
   }
 
+  /* The vortex hides the swap, so slides switch instantly while it runs. */
+  .home-story.armed .story-card[data-vortex="true"] .story-slide {
+    transition: none;
+  }
+
   .home-story.armed .story-figure svg {
     width: 100%;
     height: 100%;

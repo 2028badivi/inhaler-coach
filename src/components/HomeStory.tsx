@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Chip } from "./Chip";
 import { RevealHeading } from "./RevealHeading";
+import { VortexTransition, type VortexRun } from "./VortexTransition";
 
 const MONO = 'var(--font-mono), "Geist Mono", monospace';
 const SANS = 'var(--font-sans), "Geist", sans-serif';
@@ -155,9 +156,67 @@ function StageVerdict() {
 
 export function HomeStory() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const activeRef = useRef(0);
-  const [active, setActive] = useState(0);
+  const desiredRef = useRef(0);
+  const shownRef = useRef(0);
+  const runningRef = useRef(false);
+  const lastStartRef = useRef(-Infinity);
+  const runIdRef = useRef(0);
+  const gapTimerRef = useRef<number | null>(null);
+  const syncRef = useRef<() => void>(() => {});
+  const [shown, setShown] = useState(0);
   const [cycle, setCycle] = useState(0);
+  const [run, setRun] = useState<VortexRun | null>(null);
+
+  const showSlide = useCallback((target: number) => {
+    if (target === shownRef.current) return;
+    shownRef.current = target;
+    setShown(target);
+    setCycle((value) => value + 1);
+  }, []);
+
+  const sync = useCallback(() => {
+    const target = desiredRef.current;
+    if (runningRef.current || target === shownRef.current) return;
+    if (document.hidden) {
+      showSlide(target);
+      return;
+    }
+    const wait = 180 - (performance.now() - lastStartRef.current);
+    if (wait > 0) {
+      if (gapTimerRef.current === null) {
+        gapTimerRef.current = window.setTimeout(() => {
+          gapTimerRef.current = null;
+          syncRef.current();
+        }, wait);
+      }
+      return;
+    }
+    runningRef.current = true;
+    lastStartRef.current = performance.now();
+    runIdRef.current += 1;
+    setRun({
+      id: runIdRef.current,
+      target,
+      duration: window.innerWidth < 900 ? 560 : 700,
+    });
+  }, [showSlide]);
+
+  useEffect(() => {
+    syncRef.current = sync;
+  }, [sync]);
+
+  const handleMid = useCallback((target: number) => {
+    showSlide(target);
+  }, [showSlide]);
+
+  const handleDone = useCallback(() => {
+    runningRef.current = false;
+    setRun(null);
+    // If the scroll index moved during the flight, run one more to the newest slide.
+    if (desiredRef.current !== shownRef.current) {
+      window.setTimeout(() => syncRef.current(), 0);
+    }
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -186,10 +245,9 @@ export function HomeStory() {
           ? Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollable))
           : 0;
       const next = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
-      if (next !== activeRef.current) {
-        activeRef.current = next;
-        setActive(next);
-        setCycle((value) => value + 1);
+      if (next !== desiredRef.current) {
+        desiredRef.current = next;
+        syncRef.current();
       }
     };
 
@@ -211,6 +269,7 @@ export function HomeStory() {
     return () => {
       stopped = true;
       if (rafId) cancelAnimationFrame(rafId);
+      if (gapTimerRef.current !== null) window.clearTimeout(gapTimerRef.current);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", onResize);
     };
@@ -219,8 +278,8 @@ export function HomeStory() {
   return (
     <div ref={rootRef} className="home-story" aria-label="How a try works">
       <div className="story-pin">
-        <div className="story-card">
-          <article className="story-slide" data-scene="0" data-active={active === 0 ? "true" : undefined}>
+        <div className="story-card" data-vortex={run ? "true" : undefined}>
+          <article className="story-slide" data-scene="0" data-active={shown === 0 ? "true" : undefined}>
             <div className="story-figure">
               <StageCamera />
             </div>
@@ -233,7 +292,7 @@ export function HomeStory() {
                 as="h2"
                 accent="not your lungs."
                 className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`0-${active === 0 ? cycle : "off"}`}
+                key={`0-${shown === 0 ? cycle : "off"}`}
               >
                 {"Face the camera,\nnot your lungs."}
               </RevealHeading>
@@ -258,7 +317,7 @@ export function HomeStory() {
             </div>
           </article>
 
-          <article className="story-slide" data-scene="1" data-active={active === 1 ? "true" : undefined}>
+          <article className="story-slide" data-scene="1" data-active={shown === 1 ? "true" : undefined}>
             <div className="story-figure">
               <StageTimer />
             </div>
@@ -271,7 +330,7 @@ export function HomeStory() {
                 as="h2"
                 accent="then hold."
                 className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`1-${active === 1 ? cycle : "off"}`}
+                key={`1-${shown === 1 ? cycle : "off"}`}
               >
                 {"Press as you breathe in,\nthen hold."}
               </RevealHeading>
@@ -294,7 +353,7 @@ export function HomeStory() {
             </div>
           </article>
 
-          <article className="story-slide" data-scene="2" data-active={active === 2 ? "true" : undefined}>
+          <article className="story-slide" data-scene="2" data-active={shown === 2 ? "true" : undefined}>
             <div className="story-figure">
               <StageVerdict />
             </div>
@@ -307,7 +366,7 @@ export function HomeStory() {
                 as="h2"
                 accent="one fix at a time."
                 className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`2-${active === 2 ? cycle : "off"}`}
+                key={`2-${shown === 2 ? cycle : "off"}`}
               >
                 {"Every step gets a verdict,\none fix at a time."}
               </RevealHeading>
@@ -327,7 +386,7 @@ export function HomeStory() {
             </div>
           </article>
 
-          <canvas className="story-vortex" aria-hidden="true" />
+          <VortexTransition run={run} onMid={handleMid} onDone={handleDone} />
         </div>
       </div>
     </div>
