@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Chip } from "./Chip";
 import { RevealHeading } from "./RevealHeading";
-import { VortexTransition, type VortexRun } from "./VortexTransition";
 
 const MONO = 'var(--font-mono), "Geist Mono", monospace';
 const SANS = 'var(--font-sans), "Geist", sans-serif';
@@ -175,12 +174,10 @@ export function HomeStory() {
   const shownRef = useRef(0);
   const runningRef = useRef(false);
   const lastStartRef = useRef(-Infinity);
-  const runIdRef = useRef(0);
   const gapTimerRef = useRef<number | null>(null);
   const syncRef = useRef<() => void>(() => {});
   const [shown, setShown] = useState(0);
   const [cycle, setCycle] = useState(0);
-  const [run, setRun] = useState<VortexRun | null>(null);
 
   const showSlide = useCallback((target: number) => {
     if (target === shownRef.current) return;
@@ -208,30 +205,12 @@ export function HomeStory() {
     }
     runningRef.current = true;
     lastStartRef.current = performance.now();
-    runIdRef.current += 1;
-    setRun({
-      id: runIdRef.current,
-      target,
-      duration: window.innerWidth < 900 ? 560 : 700,
-    });
+    showSlide(target);
   }, [showSlide]);
 
   useEffect(() => {
     syncRef.current = sync;
   }, [sync]);
-
-  const handleMid = useCallback((target: number) => {
-    showSlide(target);
-  }, [showSlide]);
-
-  const handleDone = useCallback(() => {
-    runningRef.current = false;
-    setRun(null);
-    // If the scroll index moved during the flight, run one more to the newest slide.
-    if (desiredRef.current !== shownRef.current) {
-      window.setTimeout(() => syncRef.current(), 0);
-    }
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -293,7 +272,7 @@ export function HomeStory() {
   return (
     <div ref={rootRef} className="home-story" aria-label="How a try works">
       <div className="story-pin">
-        <div className="story-card" data-vortex={run ? "true" : undefined}>
+        <div className="story-card">
           <article className="story-slide" data-scene="0" data-active={shown === 0 ? "true" : undefined}>
             <div className="story-figure">
               <StageCamera />
@@ -394,8 +373,6 @@ export function HomeStory() {
             </div>
             <SlideFoot index={2} />
           </article>
-
-          <VortexTransition run={run} onMid={handleMid} onDone={handleDone} />
         </div>
       </div>
     </div>
