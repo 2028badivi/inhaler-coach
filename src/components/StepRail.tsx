@@ -4,7 +4,7 @@ import { STEPS } from "../content/steps";
 import type { StepId, StepResults } from "../lib/types";
 
 /**
- * Six step marks in one horizontal row: mono number plus short name.
+ * Six step marks in one horizontal row: number plus short name.
  * Display only, so the marks are not focusable.
  */
 export function StepRail({
@@ -16,20 +16,20 @@ export function StepRail({
 }) {
   return (
     <nav aria-label="Practice steps" className="mt-4">
-      <ol className="flex flex-nowrap gap-x-3 overflow-x-auto border-b border-line">
+      <ol className="flex flex-nowrap gap-x-4 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {STEPS.map((step, index) => {
           const result = results[step.id];
           const failed = result?.outcome === "fail";
           const done = !!result && !failed;
           const active = step.id === currentStep;
-          const numberColor = active || done ? "text-teal" : failed ? "text-red-text" : "text-faint";
+          const numberColor = active || done ? "text-accent" : failed ? "text-danger-text" : "text-faint";
           const nameColor = active
             ? "text-ink"
             : failed
-              ? "text-red-text"
+              ? "text-danger-text"
               : done
                 ? "text-body"
-                : "text-faint";
+                : "text-mute";
           return (
             <li
               key={step.id}
@@ -37,17 +37,14 @@ export function StepRail({
               aria-current={active ? "step" : undefined}
             >
               <span
-                className={`-mb-px inline-flex items-center gap-1 border-b-2 pb-2 leading-[1.3] ${
-                  active ? "border-teal" : "border-transparent"
+                className={`-mb-px inline-flex items-center gap-1.5 border-b-2 pb-2.5 leading-[1.3] ${
+                  active ? "border-accent" : "border-transparent"
                 }`}
               >
-                <span className={`font-mono text-[11px] tabular-nums ${numberColor}`}>
+                <span className={`text-[12px] tabular-nums ${numberColor}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={`text-[12px] font-medium ${nameColor}`}>{step.railName}</span>
-                {done ? (
-                  <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-teal" />
-                ) : null}
+                <span className={`text-[13px] font-medium ${nameColor}`}>{step.railName}</span>
               </span>
             </li>
           );

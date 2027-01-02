@@ -1,8 +1,8 @@
 export type VerdictTone = "pass" | "retry" | "unchecked" | "you-checked" | "idle" | "error";
 
 const STRIPE: Record<VerdictTone, string> = {
-  pass: "border-l-teal",
-  retry: "border-l-amber",
+  pass: "border-l-accent",
+  retry: "border-l-warn",
   unchecked: "border-l-line2",
   "you-checked": "border-l-line2",
   idle: "border-l-line2",
@@ -10,8 +10,8 @@ const STRIPE: Record<VerdictTone, string> = {
 };
 
 const WORD_COLOR: Record<VerdictTone, string> = {
-  pass: "text-teal",
-  retry: "text-amber-text",
+  pass: "text-accent",
+  retry: "text-warn-text",
   unchecked: "text-ink",
   "you-checked": "text-ink",
   idle: "text-ink",
@@ -40,25 +40,25 @@ export function VerdictBlock({
 }) {
   return (
     <div
-      className={`rounded-[14px] border border-l-4 border-line bg-surface p-5 sm:p-6 ${STRIPE[tone]} ${className}`}
+      className={`rounded-md border border-l-4 border-line bg-surface p-5 sm:p-6 ${STRIPE[tone]} ${className}`}
     >
       <div role="status" aria-live="polite" aria-atomic="true">
         {word ? (
           <>
             <p
-              className={`text-[clamp(26px,4vw,32px)] font-semibold leading-[1.1] tracking-[-0.02em] ${WORD_COLOR[tone]}`}
+              className={`font-display text-[clamp(30px,4.2vw,38px)] leading-[1.05] tracking-[-0.02em] ${WORD_COLOR[tone]}`}
             >
               {word}
             </p>
             {fix ? (
-              <p className="mt-2 text-[18px] font-semibold leading-[1.4] text-ink">{fix}</p>
+              <p className="mt-2 text-[18px] font-semibold leading-[1.45] text-ink">{fix}</p>
             ) : null}
           </>
         ) : (
           <p className="text-[15px] leading-[1.5] text-mute">{waiting ?? "Waiting for the check."}</p>
         )}
         {detail ? (
-          <p className="mt-3 border-t border-line pt-3 font-mono text-[14px] leading-[1.4] tabular-nums text-mute">
+          <p className="mt-3 border-t border-line pt-3 text-[14px] leading-[1.55] tabular-nums text-mute">
             {detail}
           </p>
         ) : null}

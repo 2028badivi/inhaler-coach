@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { STEPS } from "../content/steps";
+import { LIMITS, STEPS } from "../content/steps";
 import { Button } from "./Button";
 import { AppFooter } from "./Footer";
 import { AppHeader } from "./Header";
@@ -9,34 +9,15 @@ import { HomeCta } from "./HomeCta";
 import { HomeHero } from "./HomeHero";
 import { HomeStory } from "./HomeStory";
 import { Reveal } from "./Reveal";
-import { RevealHeading } from "./RevealHeading";
 import { SafetyNotice } from "./SafetyNotice";
 
-const CAMERA_CHECKS = [
-  "Shake",
-  "Mouthpiece at your lips",
-  "A breath while you press",
-  "Hold time",
-];
-
-const LIMITS = [
-  "Lip seal around the mouthpiece",
-  "A silent breath through the nose",
-  "Lung volume, breath depth, or dose",
-  "Whether you shook hard enough",
-];
-
-const FACTS = [
-  { value: "6", label: "Steps checked", note: "From shake to after-care." },
-  { value: "4", label: "Camera checks", note: "Position, press, breath, hold." },
-  { value: "0", label: "Uploads", note: "Nothing is uploaded or saved." },
-];
+const CAMERA_CHECKS = ["Shake", "Mouthpiece at lips", "Press during breath", "Hold time"];
 
 function StepGlyph({ index }: { index: number }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5 text-teal"
+      className="h-5 w-5 text-accent"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.6"
@@ -94,25 +75,21 @@ function RuledList({
   marker,
 }: {
   title: string;
-  items: string[];
+  items: readonly string[];
   marker: "check" | "dash";
 }) {
   return (
-    <div className="overflow-hidden rounded-[14px] border border-line">
-      <div className="bg-box px-4 py-2.5 font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
-        {title}
-      </div>
+    <div className="overflow-hidden rounded-md border border-line bg-surface">
+      <p className="border-b border-line px-5 py-3 text-[14px] font-medium text-mute">{title}</p>
       <ul>
         {items.map((item) => (
           <li
             key={item}
-            className="flex items-baseline gap-3 border-t border-line bg-surface px-4 py-3 text-[16px] leading-[1.5] text-body"
+            className="flex items-baseline gap-3 border-t border-line px-5 py-3.5 text-[16px] leading-[1.5] text-body first:border-t-0"
           >
             <span
               aria-hidden="true"
-              className={`shrink-0 font-mono text-[13px] ${
-                marker === "check" ? "text-teal" : "text-mute"
-              }`}
+              className={`shrink-0 text-[14px] ${marker === "check" ? "text-accent" : "text-faint"}`}
             >
               {marker === "check" ? "✓" : "–"}
             </span>
@@ -124,50 +101,31 @@ function RuledList({
   );
 }
 
+const NAV_LINK = "inline-flex min-h-[48px] items-center text-[14px] text-body no-underline transition-colors duration-150 hover:text-ink";
+
 export function LandingScreen({ onStart }: { onStart: () => void }) {
   return (
     <div className="min-h-dvh">
       <AppHeader
         right={
           <>
-            <nav aria-label="Page sections" className="hidden items-center gap-x-5 lg:flex">
-              <a
-                href="#what-it-checks"
-                className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
-              >
-                What it checks
+            <nav aria-label="Page sections" className="hidden items-center gap-x-6 lg:flex">
+              <a href="#how-it-works" className={NAV_LINK}>
+                How it works
               </a>
-              <a
-                href="#one-try"
-                className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
-              >
-                One try
+              <a href="#what-it-checks" className={NAV_LINK}>
+                Checks
               </a>
-              <a
-                href="#limits"
-                className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
-              >
-                Limits
+              <a href="#steps" className={NAV_LINK}>
+                Steps
               </a>
-              <a
-                href="#safety"
-                className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
-              >
+              <a href="#safety" className={NAV_LINK}>
                 Safety
               </a>
-              <Link
-                href="/notes"
-                className="inline-flex min-h-[48px] items-center text-[14px] text-body no-underline hover:text-teal-bright"
-              >
+              <Link href="/notes" className={NAV_LINK}>
                 Notes
               </Link>
             </nav>
-            <a
-              href="#what-it-checks"
-              className="btn btn-secondary hidden min-h-[44px] sm:inline-flex sm:min-h-[48px]"
-            >
-              See how the checks work
-            </a>
             <Button onClick={onStart} className="min-h-[44px] sm:min-h-[48px]">
               Start practice
             </Button>
@@ -178,115 +136,49 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
       <HomeHero onStart={onStart} />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-4 sm:px-8 md:px-10">
-        <section className="py-16 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div>
-              <RevealHeading
-                as="h2"
-                accent="one clear breath."
-                className="text-[clamp(32px,4.6vw,48px)] font-medium leading-[1.02] tracking-[-0.03em] text-ink"
-              >
-                {"Six steps,\none clear breath."}
-              </RevealHeading>
-              <p className="mt-5 max-w-[52ch] text-[clamp(20px,2.2vw,26px)] leading-[1.3] tracking-[-0.015em] text-ink">
-                A browser coach for parents and children. Your child does the steps; you both see
-                what passed and one clear fix for the next try.
-              </p>
-              <p className="mt-4 max-w-[52ch] text-[18px] leading-[1.55] text-mute">
-                Do the step, then tap I did it.
-              </p>
-            </div>
-            <div>
-              <ol
-                aria-label="The six steps"
-                className="step-strip grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3 lg:grid-cols-2"
-              >
-                {STEPS.map((step, index) => (
-                  <li
-                    key={step.id}
-                    className="flex items-center gap-3 bg-surface px-4 py-3.5 font-mono text-[12px] leading-[1.4]"
-                  >
-                    <span className="tabular-nums text-teal">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-ink">{step.railName}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="step-ruler" aria-hidden="true">
-                {Array.from({ length: 25 }).map((_, index) => (
-                  <span key={index} className={index % 4 === 0 ? "major" : undefined} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line py-10 lg:py-16" aria-label="How a try works">
+        <section
+          id="how-it-works"
+          aria-label="How a try works"
+          className="scroll-mt-24 border-t border-line py-10 lg:py-16"
+        >
           <HomeStory />
         </section>
 
         <Reveal className="border-t border-line py-16 lg:py-24">
           <section id="what-it-checks" className="scroll-mt-24">
-            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
-              <span className="text-teal">01</span> — What it checks
+            <p className="text-[14px] font-medium text-mute">
+              <span className="text-accent">01</span> · What it checks
             </p>
-            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
-              Four camera checks, and four limits you check yourself.
+            <h2 className="mt-3 max-w-[24ch] text-[clamp(32px,3.8vw,46px)] leading-[1.06] tracking-[-0.02em] text-ink">
+              Four camera checks. Four <em className="display-em">limits.</em>
             </h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
-              The camera watches your child&apos;s hands, lips, and timing. It cannot see their
-              lungs, so you check the rest.
-            </p>
-            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-6">
               <RuledList title="The camera checks" items={CAMERA_CHECKS} marker="check" />
               <RuledList title="It cannot check" items={LIMITS} marker="dash" />
-            </div>
-            <div className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3">
-              {FACTS.map((fact, index) => (
-                <div key={fact.label} className="bg-surface px-5 py-5">
-                  <p
-                    className={`font-mono text-[clamp(34px,4vw,54px)] font-medium leading-none tracking-[-0.03em] tabular-nums ${
-                      index === 2 ? "text-teal" : "text-ink"
-                    }`}
-                  >
-                    {fact.value}
-                  </p>
-                  <p className="mt-3 font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-mute">
-                    {fact.label}
-                  </p>
-                  <p className="mt-1 text-[13px] leading-[1.5] text-mute">{fact.note}</p>
-                </div>
-              ))}
             </div>
           </section>
         </Reveal>
 
         <Reveal className="border-t border-line py-16 lg:py-24">
-          <section id="one-try" className="scroll-mt-24">
-            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
-              <span className="text-teal">02</span> — One try, step by step
+          <section id="steps" className="scroll-mt-24">
+            <p className="text-[14px] font-medium text-mute">
+              <span className="text-accent">02</span> · Six steps
             </p>
-            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
-              Do the step, then tap I did it.
+            <h2 className="mt-3 max-w-[24ch] text-[clamp(32px,3.8vw,46px)] leading-[1.06] tracking-[-0.02em] text-ink">
+              Do the step, then tap <em className="display-em">I did it.</em>
             </h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
-              Read each step aloud. Your child does it, then taps I did it.
-            </p>
 
-            <ol className="mt-8 overflow-hidden rounded-[14px] border border-line">
+            <ol className="mt-8 overflow-hidden rounded-md border border-line bg-surface">
               {STEPS.map((step, index) => (
                 <li
                   key={step.id}
-                  className="flex items-start gap-4 border-t border-line bg-surface px-4 py-4 first:border-t-0 sm:px-5"
+                  className="flex items-start gap-4 border-t border-line px-4 py-4 first:border-t-0 sm:px-5"
                 >
-                  <span className="mt-0.5 font-mono text-[12px] leading-[1.6] tabular-nums text-teal">
+                  <span className="mt-1 text-[14px] leading-[1.6] tabular-nums text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[18px] font-medium leading-[1.35] tracking-[-0.01em] text-ink">
-                      {step.name}
-                    </p>
+                    <p className="text-[17px] font-semibold leading-[1.35] text-ink">{step.name}</p>
                     <p className="mt-1 text-[15px] leading-[1.55] text-body">{step.summary}</p>
                   </div>
                   <span className="mt-0.5 shrink-0">
@@ -295,75 +187,15 @@ export function LandingScreen({ onStart }: { onStart: () => void }) {
                 </li>
               ))}
             </ol>
-
-            <details className="group mt-8 rounded-[14px] border border-line bg-surface">
-              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                See how the checks work
-                <span aria-hidden="true" className="font-mono text-[16px] leading-none text-teal group-open:hidden">
-                  +
-                </span>
-                <span aria-hidden="true" className="hidden font-mono text-[16px] leading-none text-teal group-open:inline">
-                  −
-                </span>
-              </summary>
-              <ol className="border-t border-line px-5">
-                {STEPS.map((step) => (
-                  <li key={step.id} className="flex gap-4 border-b border-line py-4 last:border-b-0">
-                    <span className="mt-0.5 font-mono text-[12px] tabular-nums leading-[1.6] text-teal">
-                      {String(step.id + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[16px] font-semibold leading-[1.4] text-ink">{step.name}</p>
-                      <p className="mt-1 text-[15px] leading-[1.55] text-body">{step.checkSummary}</p>
-                      {step.cannotCheck ? (
-                        <p className="mt-1 text-[14px] leading-[1.5] text-mute">
-                          Not checked: {step.cannotCheck}
-                        </p>
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </section>
-        </Reveal>
-
-        <Reveal className="border-t border-line py-16 lg:py-24">
-          <section id="limits" className="scroll-mt-24">
-            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
-              <span className="text-teal">03</span> — What it cannot check
-            </p>
-            <h2 className="mt-3 max-w-[30ch] text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
-              These limits stay the same on every try.
-            </h2>
-            <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.55] text-body">
-              The same limits apply to every child and every try.
-            </p>
-            <ul className="mt-8 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2">
-              {LIMITS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-baseline gap-3 bg-box px-5 py-4 text-[16px] leading-[1.5] text-body"
-                >
-                  <span aria-hidden="true" className="shrink-0 font-mono text-[13px] text-mute">
-                    –
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
           </section>
         </Reveal>
 
         <Reveal className="border-t border-line py-16 lg:py-24">
           <section id="safety" className="scroll-mt-24">
-            <p className="font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] text-mute">
-              <span className="text-teal">04</span> — Safety
+            <p className="text-[14px] font-medium text-mute">
+              <span className="text-accent">03</span> · Safety
             </p>
-            <h2 className="mt-3 text-[clamp(24px,3.2vw,32px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
-              Limits and safety
-            </h2>
-            <div className="mt-8 max-w-[760px]">
+            <div className="mt-6 max-w-[760px]">
               <SafetyNotice />
             </div>
           </section>

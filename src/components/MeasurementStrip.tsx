@@ -13,8 +13,8 @@ function Marker({ leftPct }: { leftPct: number }) {
       className="absolute top-0 flex h-full -translate-x-1/2 flex-col items-center"
       style={{ left: `${leftPct}%` }}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-teal-bright" />
-      <span className="w-0.5 flex-1 bg-teal-bright" />
+      <span className="h-2 w-2 rounded-full bg-accent-strong" />
+      <span className="w-0.5 flex-1 bg-accent-strong" />
     </span>
   );
 }
@@ -22,17 +22,15 @@ function Marker({ leftPct }: { leftPct: number }) {
 function HeadingRow({ left, right }: { left: string; right: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
-        {left}
-      </span>
-      <span className="font-mono text-[11px] leading-[1.4] tabular-nums text-ink">{right}</span>
+      <span className="text-[14px] font-medium leading-[1.4] text-mute">{left}</span>
+      <span className="text-[13px] leading-[1.4] tabular-nums text-ink">{right}</span>
     </div>
   );
 }
 
 function ScaleRow({ items }: { items: { at: number; label: string }[] }) {
   return (
-    <div className="relative mt-1 h-4 font-mono text-[11px] leading-[1.4] text-mute">
+    <div className="relative mt-1.5 h-4 text-[12px] leading-[1.4] tabular-nums text-mute">
       {items.map((item) => (
         <span
           key={item.label}
@@ -61,10 +59,10 @@ export function ShakeStrip({ changes, waiting }: { changes: number; waiting: boo
         left="Up-and-down changes"
         right={waiting ? "Waiting for the camera" : "4 in 5 seconds"}
       />
-      <div className="relative mt-2 h-3 w-full overflow-hidden rounded-[6px] border border-line2 bg-box">
-        <div className={`absolute inset-0 ${passed ? "bg-teal-bg" : "bg-amber-bg"}`} />
+      <div className="relative mt-2.5 h-2.5 w-full overflow-hidden rounded-full border border-line2 bg-surface-2">
+        <div className={`absolute inset-0 ${passed ? "bg-accent-soft" : "bg-warn-soft"}`} />
         <div
-          className="absolute inset-y-0 left-0 bg-teal transition-[width] duration-[180ms] ease-out"
+          className="absolute inset-y-0 left-0 bg-accent transition-[width] duration-[180ms] ease-out"
           style={{ width: `${waiting ? 0 : fillPct}%` }}
         />
         {[25, 50, 75, 100].map((at) => (
@@ -98,10 +96,10 @@ export function PositionStrip({ valueSec, waiting }: { valueSec: number; waiting
         left="At your lips"
         right={waiting ? "Waiting for the camera" : "0.5 seconds"}
       />
-      <div className="relative mt-2 h-3 w-full rounded-[6px] border border-line2 bg-box">
+      <div className="relative mt-2.5 h-2.5 w-full rounded-full border border-line2 bg-surface-2">
         <div
-          className={`absolute inset-y-0 rounded-[6px] ${
-            waiting ? "bg-box" : inBand ? "bg-teal-bg" : "bg-amber-bg"
+          className={`absolute inset-y-0 rounded-full ${
+            waiting ? "bg-surface-2" : inBand ? "bg-accent-soft" : "bg-warn-soft"
           }`}
           style={{ left: `${(bandStart / max) * 100}%`, width: `${((max - bandStart) / max) * 100}%` }}
         />
@@ -167,41 +165,37 @@ export function PressBreatheStrip({
         left="Press timing"
         right={waiting ? "Waiting for the microphone" : "Within 0.5 seconds"}
       />
-      <div className="mt-2 grid grid-cols-[52px_minmax(0,1fr)] items-center gap-x-2 gap-y-2">
-        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
-          Breath
-        </span>
-        <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
+      <div className="mt-3 grid grid-cols-[48px_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5">
+        <span className="text-[13px] leading-[1.4] text-mute">Breath</span>
+        <div className="relative h-2.5 w-full rounded-full border border-line2 bg-surface-2">
           <div
-            className={`absolute inset-y-0 rounded-[6px] ${
-              waiting ? "bg-box" : breathPassed ? "bg-teal-bg" : "bg-amber-bg"
+            className={`absolute inset-y-0 rounded-full ${
+              waiting ? "bg-surface-2" : breathPassed ? "bg-accent-soft" : "bg-warn-soft"
             }`}
             style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
           />
           {hasBreath && (
             <div
-              className={`absolute inset-y-0 rounded-[6px] transition-[width] duration-[110ms] ease-linear ${
-                breathPassed ? "bg-teal" : "bg-amber"
+              className={`absolute inset-y-0 rounded-full transition-[width] duration-[110ms] ease-linear ${
+                breathPassed ? "bg-accent" : "bg-warn"
               }`}
               style={{ left: `${breathLeft}%`, width: `${breathWidth}%` }}
             />
           )}
         </div>
 
-        <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
-          Press
-        </span>
+        <span className="text-[13px] leading-[1.4] text-mute">Press</span>
         {pressNotChecked ? (
-          <span className="font-mono text-[12px] leading-[1.4] text-mute">Not checked</span>
+          <span className="text-[13px] leading-[1.4] text-mute">Not checked</span>
         ) : (
-          <div className="relative h-3 w-full rounded-[6px] border border-line2 bg-box">
+          <div className="relative h-2.5 w-full rounded-full border border-line2 bg-surface-2">
             <div
-              className="absolute inset-y-0 rounded-[6px] border border-line2 bg-box"
+              className="absolute inset-y-0 rounded-full border border-line2 bg-surface-2"
               style={{ left: `${pct(-tolerance)}%`, width: `${pct(tolerance) - pct(-tolerance)}%` }}
             />
             {pressMarkerPct !== null && (
               <span
-                className="absolute top-1/2 h-2.5 w-2 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-teal-bright"
+                className="absolute top-1/2 h-3.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-strong"
                 style={{ left: `${pressMarkerPct}%` }}
               />
             )}

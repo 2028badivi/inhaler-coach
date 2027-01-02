@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "./Brand";
 
-/** Sticky 64px dark glass nav: brand left, links and actions right. */
+/** Sticky 64px header: brand left, links and actions right. */
 export function AppHeader({
   right,
   showBrandLink = false,
@@ -20,7 +20,7 @@ export function AppHeader({
     <button
       type="button"
       onClick={onBrandClick}
-      className="inline-flex min-h-[48px] items-center rounded-lg text-left"
+      className="inline-flex min-h-[48px] items-center rounded-sm text-left"
       aria-label="Back to the Inhaler Coach home screen"
     >
       <Brand />
@@ -30,7 +30,7 @@ export function AppHeader({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[rgba(7,10,10,0.78)] backdrop-blur-[12px]">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex min-h-[64px] w-full max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8 md:px-10">
         {brand}
         {right ? (

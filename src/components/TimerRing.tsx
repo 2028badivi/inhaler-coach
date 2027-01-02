@@ -13,8 +13,8 @@ function tick(p: number): { x1: number; y1: number; x2: number; y2: number } {
 }
 
 /**
- * A determinate progress ring. Track is --line; the fill is --teal (good) or
- * --amber (retry tone). It only moves when the parent gives it a new value, so
+ * A determinate progress ring. Track is --line; the fill is --accent (good) or
+ * --warn (retry tone). It only moves when the parent gives it a new value, so
  * no CSS animation runs.
  */
 export function TimerRing({
@@ -32,13 +32,13 @@ export function TimerRing({
   label?: string;
   ariaLabel?: string;
   size?: number;
-  tone?: "good" | "amber";
+  tone?: "good" | "warn";
   /** Hide the ring from screen readers when a parent already names the value. */
   silent?: boolean;
   className?: string;
 }) {
   const clamped = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
-  const fill = tone === "good" ? "var(--teal)" : "var(--amber)";
+  const fill = tone === "good" ? "var(--accent)" : "var(--warn)";
   const spoken = ariaLabel ?? `${value}${label ? ` ${label}` : ""}`;
   const passTick = tick(PASS_PROGRESS);
   const goalTick = tick(1);
@@ -52,7 +52,7 @@ export function TimerRing({
       style={{
         width: size,
         height: size,
-        boxShadow: halo ? "0 0 0 6px var(--teal-bg)" : undefined,
+        boxShadow: halo ? "0 0 0 6px var(--accent-soft)" : undefined,
       }}
     >
       <svg viewBox="0 0 120 120" aria-hidden="true" className="h-full w-full -rotate-90">
@@ -75,7 +75,7 @@ export function TimerRing({
           y1={passTick.y1}
           x2={passTick.x2}
           y2={passTick.y2}
-          stroke="var(--teal-bright)"
+          stroke="var(--accent-strong)"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -91,13 +91,13 @@ export function TimerRing({
       </svg>
       <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="whitespace-nowrap font-mono font-medium text-ink"
-          style={{ fontSize: Math.round(size * 0.28), lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
+          className="whitespace-nowrap font-sans font-medium tracking-[-0.02em] text-ink"
+          style={{ fontSize: Math.round(size * 0.26), lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
         >
           {value}
         </span>
         {label && (
-          <span className="mt-1.5 font-mono text-[12px] uppercase leading-none tracking-[0.08em] text-mute">
+          <span className="mt-2 text-[13px] leading-none text-mute">
             {label}
           </span>
         )}

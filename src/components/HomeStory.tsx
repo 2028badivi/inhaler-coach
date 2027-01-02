@@ -1,12 +1,4 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
 import { Chip } from "./Chip";
-import { RevealHeading } from "./RevealHeading";
-import { DissolveTransition, type DissolveRun } from "./DissolveTransition";
-
-const MONO = 'var(--font-mono), "Geist Mono", monospace';
-const SANS = 'var(--font-sans), "Geist", sans-serif';
 
 const CAMERA_CHECKS = ["Shake", "Mouthpiece at your lips", "A breath while you press", "Hold time"];
 
@@ -17,11 +9,14 @@ const STATS = [
   { value: "10 s", label: "Hold goal" },
 ];
 
+const SANS = { fontFamily: "var(--font-sans)" } as const;
+const DISPLAY = { fontFamily: "var(--font-display)" } as const;
+
 function StageCamera() {
   return (
-    <svg viewBox="0 0 460 460" className="h-full w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 460 460" className="h-auto w-full" aria-hidden="true" focusable="false">
       {/* Corner brackets */}
-      <g fill="none" stroke="var(--teal)" strokeWidth="2">
+      <g fill="none" stroke="var(--accent)" strokeWidth="2">
         <path d="M64 120V80h40" />
         <path d="M356 80h40v40" />
         <path d="M396 340v40h-40" />
@@ -33,19 +28,19 @@ function StageCamera() {
         <path d="M150 330c0-44 36-78 80-78s80 34 80 78" />
       </g>
       {/* Scanning hairline */}
-      <g stroke="var(--teal)" strokeWidth="1.5">
+      <g stroke="var(--accent)" strokeWidth="1.5">
         <line x1="96" y1="238" x2="364" y2="238" opacity="0.8" />
         <line x1="96" y1="238" x2="96" y2="246" />
         <line x1="364" y1="238" x2="364" y2="246" />
       </g>
-      <text x="86" y="112" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.08em">
-        CAMERA CHECKS
+      <text x="86" y="114" fill="var(--mute)" style={SANS} fontSize="18">
+        Camera checks
       </text>
-      <text x="86" y="340" fill="var(--ink)" fontFamily={MONO} fontSize="48" fontWeight="500">
+      <text x="82" y="342" fill="var(--ink)" style={DISPLAY} fontSize="88">
         4
       </text>
-      <text x="86" y="358" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
-        CHECKS
+      <text x="86" y="370" fill="var(--mute)" style={SANS} fontSize="16">
+        checks
       </text>
     </svg>
   );
@@ -56,7 +51,7 @@ function StageTimer() {
   const circumference = 2 * Math.PI * radius;
   const filled = circumference * 0.62;
   return (
-    <svg viewBox="0 0 460 460" className="h-full w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 460 460" className="h-auto w-full" aria-hidden="true" focusable="false">
       <circle
         cx="230"
         cy="230"
@@ -71,31 +66,31 @@ function StageTimer() {
         cy="230"
         r={radius}
         fill="none"
-        stroke="var(--teal)"
+        stroke="var(--accent)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeDasharray={`${filled} ${circumference}`}
         transform="rotate(-90 230 230)"
       />
       {/* Pass tick at 12 o'clock */}
-      <line x1="230" y1="98" x2="230" y2="112" stroke="var(--teal-bright)" strokeWidth="2.5" />
+      <line x1="230" y1="98" x2="230" y2="112" stroke="var(--accent-strong)" strokeWidth="2.5" />
       {/* Breath arcs */}
-      <g fill="none" stroke="var(--teal-bright)" strokeWidth="2" strokeLinecap="round">
+      <g fill="none" stroke="var(--accent-strong)" strokeWidth="2" strokeLinecap="round">
         <path d="M274 218c22-14 42-14 60-2" />
         <path d="M276 232c18-4 34 0 46 10" />
         <path d="M272 246c13 4 24 10 31 20" />
       </g>
-      <text x="230" y="236" textAnchor="middle" fill="var(--ink)" fontFamily={MONO} fontSize="32" fontWeight="500">
+      <text x="230" y="244" textAnchor="middle" fill="var(--ink)" style={DISPLAY} fontSize="60">
         3.0
       </text>
-      <text x="230" y="258" textAnchor="middle" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.08em">
-        SECONDS
+      <text x="230" y="270" textAnchor="middle" fill="var(--mute)" style={SANS} fontSize="16">
+        seconds
       </text>
-      <text x="86" y="86" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.08em">
-        PRESS &amp; BREATHE
+      <text x="86" y="88" fill="var(--mute)" style={SANS} fontSize="18">
+        Press &amp; breathe
       </text>
-      <text x="86" y="394" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
-        PRESS ±0.5 s · BREATH ≥ 3 s
+      <text x="86" y="396" fill="var(--mute)" style={SANS} fontSize="16">
+        Press ±0.5 s · Breath ≥ 3 s
       </text>
     </svg>
   );
@@ -103,7 +98,7 @@ function StageTimer() {
 
 function StageVerdict() {
   return (
-    <svg viewBox="0 0 460 460" className="h-full w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 460 460" className="h-auto w-full" aria-hidden="true" focusable="false">
       <rect
         x="70"
         y="128"
@@ -114,313 +109,127 @@ function StageVerdict() {
         stroke="var(--line2)"
         strokeWidth="1.5"
       />
-      <line x1="70" y1="132" x2="70" y2="328" stroke="var(--teal)" strokeWidth="4" />
+      <line x1="71" y1="142" x2="71" y2="318" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
       <rect
         x="98"
-        y="152"
-        width="72"
-        height="28"
-        rx="6"
-        fill="var(--teal-bg)"
-        stroke="var(--teal-line)"
+        y="150"
+        width="94"
+        height="34"
+        rx="17"
+        fill="var(--accent-soft)"
+        stroke="var(--accent-line)"
         strokeWidth="1"
       />
       <path
-        className="verdict-tick"
-        d="M110 166l5 5 10-11"
+        d="M111 167l5 5 10-11"
         fill="none"
-        stroke="var(--teal-bright)"
+        stroke="var(--accent-strong)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <text x="132" y="171" fill="var(--teal-bright)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
-        PASS
+      <text x="136" y="173" fill="var(--accent-strong)" style={SANS} fontSize="18" fontWeight="500">
+        Pass
       </text>
-      <text x="98" y="216" fill="var(--ink)" fontFamily={SANS} fontSize="18" fontWeight="600">
+      <text x="98" y="222" fill="var(--ink)" style={SANS} fontSize="24" fontWeight="600">
         Press as the breath starts.
       </text>
-      <text x="98" y="242" fill="var(--mute)" fontFamily={SANS} fontSize="13">
+      <text x="98" y="250" fill="var(--mute)" style={SANS} fontSize="18">
         One fix at a time.
       </text>
-      <line x1="98" y1="266" x2="362" y2="266" stroke="var(--line)" strokeWidth="1" />
-      <text x="98" y="292" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.06em">
-        BREATH ≥ 3 s · PRESS ±0.5 s
+      <line x1="98" y1="270" x2="362" y2="270" stroke="var(--line)" strokeWidth="1" />
+      <text x="98" y="298" fill="var(--mute)" style={SANS} fontSize="17">
+        Breath ≥ 3 s · Press ±0.5 s
       </text>
-      <text x="70" y="112" fill="var(--mute)" fontFamily={MONO} fontSize="11" letterSpacing="0.08em">
-        ONE FIX AT A TIME
+      <text x="70" y="110" fill="var(--mute)" style={SANS} fontSize="18">
+        One fix at a time
       </text>
     </svg>
   );
 }
 
-function SlideFoot({ index }: { index: number }) {
-  return (
-    <div className="story-foot">
-      <div className="story-prog" aria-hidden="true">
-        {[0, 1, 2].map((dot) => (
-          <b key={dot} className={dot === index ? "on" : undefined} />
-        ))}
-      </div>
-      <div className="story-counter" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")} / 03
-      </div>
-    </div>
-  );
-}
-
 export function HomeStory() {
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const desiredRef = useRef(0);
-  const shownRef = useRef(0);
-  const runningRef = useRef(false);
-  const lastStartRef = useRef(-Infinity);
-  const runIdRef = useRef(0);
-  const gapTimerRef = useRef<number | null>(null);
-  const syncRef = useRef<() => void>(() => {});
-  const [shown, setShown] = useState(0);
-  const [leaving, setLeaving] = useState<number | null>(null);
-  const [cycle, setCycle] = useState(0);
-  const [run, setRun] = useState<DissolveRun | null>(null);
-
-  const showSlide = useCallback((target: number) => {
-    if (target === shownRef.current) return;
-    shownRef.current = target;
-    setShown(target);
-    setCycle((value) => value + 1);
-  }, []);
-
-  const sync = useCallback(() => {
-    const target = desiredRef.current;
-    if (runningRef.current || target === shownRef.current) return;
-    if (document.hidden) {
-      showSlide(target);
-      return;
-    }
-    const wait = 180 - (performance.now() - lastStartRef.current);
-    if (wait > 0) {
-      if (gapTimerRef.current === null) {
-        gapTimerRef.current = window.setTimeout(() => {
-          gapTimerRef.current = null;
-          syncRef.current();
-        }, wait);
-      }
-      return;
-    }
-    const from = shownRef.current;
-    if (from === target) return;
-    runningRef.current = true;
-    lastStartRef.current = performance.now();
-    runIdRef.current += 1;
-    setLeaving(from);
-    setRun({
-      id: runIdRef.current,
-      from,
-      to: target,
-      duration: window.innerWidth < 900 ? 900 : 1150,
-    });
-  }, [showSlide]);
-
-  useEffect(() => {
-    syncRef.current = sync;
-  }, [sync]);
-
-  const handleMid = useCallback((target: number) => {
-    setLeaving(null);
-    showSlide(target);
-  }, [showSlide]);
-
-  const handleDone = useCallback(() => {
-    runningRef.current = false;
-    setRun(null);
-    setLeaving(null);
-    // If the scroll index moved during the run, run one more to the newest slide.
-    if (desiredRef.current !== shownRef.current) {
-      window.setTimeout(() => syncRef.current(), 0);
-    }
-  }, []);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    root.classList.add("armed");
-
-    let sectionTop = 0;
-    let sectionHeight = 1;
-    let rafId = 0;
-    let stopped = false;
-
-    const measure = () => {
-      const rect = root.getBoundingClientRect();
-      sectionTop = rect.top + window.scrollY;
-      sectionHeight = rect.height;
-    };
-
-    const update = () => {
-      rafId = 0;
-      if (stopped) return;
-      const scrollable = sectionHeight - window.innerHeight;
-      const p =
-        scrollable > 0
-          ? Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollable))
-          : 0;
-      const next = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
-      if (next !== desiredRef.current) {
-        desiredRef.current = next;
-        syncRef.current();
-      }
-    };
-
-    const schedule = () => {
-      if (stopped || rafId) return;
-      rafId = requestAnimationFrame(update);
-    };
-
-    const onResize = () => {
-      measure();
-      schedule();
-    };
-
-    measure();
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      stopped = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      if (gapTimerRef.current !== null) window.clearTimeout(gapTimerRef.current);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
-
   return (
-    <div ref={rootRef} className="home-story" aria-label="How a try works">
-      <div className="story-pin">
-        <div ref={cardRef} className="story-card" data-dissolve={run ? "true" : undefined}>
-          <article
-            className="story-slide"
-            data-scene="0"
-            data-active={shown === 0 ? "true" : undefined}
-            data-leaving={leaving === 0 ? "true" : undefined}
-          >
-            <div className="story-figure">
-              <StageCamera />
-            </div>
-            <div className="story-copy">
-              <p className="mono-label story-kicker inline-flex items-center gap-2">
-                <span>01</span>
-                <span className="text-mute">— What the camera sees</span>
-              </p>
-              <RevealHeading
-                as="h2"
-                accent="not your lungs."
-                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`0-${shown === 0 ? cycle : "off"}`}
-              >
-                {"Face the camera,\nnot your lungs."}
-              </RevealHeading>
-              <p className="story-para">
-                Your child faces the camera while they practise. It checks four things a camera
-                can see.
-              </p>
-              <p className="story-helper">Stay in view and guide them if they need help.</p>
-              <ul className="story-ticks story-data" aria-label="The camera checks">
-                {CAMERA_CHECKS.map((item) => (
-                  <li key={item} className="story-tick">
-                    <span aria-hidden="true" className="story-tick-mark">
-                      ✓
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <SlideFoot index={0} />
-          </article>
-
-          <article
-            className="story-slide"
-            data-scene="1"
-            data-active={shown === 1 ? "true" : undefined}
-            data-leaving={leaving === 1 ? "true" : undefined}
-          >
-            <div className="story-figure">
-              <StageTimer />
-            </div>
-            <div className="story-copy">
-              <p className="mono-label story-kicker inline-flex items-center gap-2">
-                <span>02</span>
-                <span className="text-mute">— What it hears</span>
-              </p>
-              <RevealHeading
-                as="h2"
-                accent="then hold."
-                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`1-${shown === 1 ? cycle : "off"}`}
-              >
-                {"Press as you breathe in,\nthen hold."}
-              </RevealHeading>
-              <p className="story-para">
-                The microphone hears the breath and times the press. These starting values decide
-                a pass.
-              </p>
-              <p className="story-helper">Count out loud with your child.</p>
-              <dl className="story-stats story-data">
-                {STATS.map((stat) => (
-                  <div key={stat.label} className="story-stat">
-                    <dt>{stat.label}</dt>
-                    <dd>{stat.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <SlideFoot index={1} />
-          </article>
-
-          <article
-            className="story-slide"
-            data-scene="2"
-            data-active={shown === 2 ? "true" : undefined}
-            data-leaving={leaving === 2 ? "true" : undefined}
-          >
-            <div className="story-figure">
-              <StageVerdict />
-            </div>
-            <div className="story-copy">
-              <p className="mono-label story-kicker inline-flex items-center gap-2">
-                <span>03</span>
-                <span className="text-mute">— One clear fix</span>
-              </p>
-              <RevealHeading
-                as="h2"
-                accent="one fix at a time."
-                className="story-title mt-2 font-medium leading-[1.08] tracking-[-0.025em] text-ink"
-                key={`2-${shown === 2 ? cycle : "off"}`}
-              >
-                {"Every step gets a verdict,\none fix at a time."}
-              </RevealHeading>
-              <p className="story-para">
-                After each try, you and your child see what passed and what needs practice. Pick
-                one fix for the next try, not all of them.
-              </p>
-              <div className="story-verdicts story-data">
-                <Chip tone="teal">Pass</Chip>
-                <Chip tone="amber">Retry</Chip>
-                <Chip tone="neutral">Not checked</Chip>
-                <Chip tone="neutral">You check this</Chip>
-              </div>
-            </div>
-            <SlideFoot index={2} />
-          </article>
-
-          <DissolveTransition run={run} cardRef={cardRef} onMid={handleMid} onDone={handleDone} />
+    <div className="home-story" aria-label="How a try works">
+      <article className="grid gap-6 border-t border-line py-10 first:border-t-0 first:pt-2 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-12">
+        <div className="mx-auto w-full max-w-[320px] rounded-lg border border-line bg-surface p-4 md:max-w-none">
+          <StageCamera />
         </div>
-      </div>
+        <div>
+          <p className="text-[14px] font-medium text-mute">
+            <span className="text-accent">Camera</span>
+          </p>
+          <h2 className="mt-2 text-[clamp(30px,3.4vw,40px)] leading-[1.05] tracking-[-0.02em] text-ink">
+            Face the camera, <em className="display-em">not your lungs.</em>
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-body">
+            It checks four things a camera can see.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="The camera checks">
+            {CAMERA_CHECKS.map((item) => (
+              <li
+                key={item}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] leading-[1.4] text-body"
+              >
+                <span aria-hidden="true" className="text-accent">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <article className="grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-12">
+        <div className="mx-auto w-full max-w-[320px] rounded-lg border border-line bg-surface p-4 md:max-w-none">
+          <StageTimer />
+        </div>
+        <div>
+          <p className="text-[14px] font-medium text-mute">
+            <span className="text-accent">Timing</span>
+          </p>
+          <h2 className="mt-2 text-[clamp(30px,3.4vw,40px)] leading-[1.05] tracking-[-0.02em] text-ink">
+            Press as you breathe in, <em className="display-em">then hold.</em>
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-body">
+            The microphone times your press and breath.
+          </p>
+          <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-4">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="bg-surface px-4 py-3">
+                <dt className="text-[13px] leading-[1.4] text-mute">{stat.label}</dt>
+                <dd className="mt-1 text-[22px] font-medium leading-none tracking-[-0.01em] text-ink tabular-nums">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+
+      <article className="grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-12">
+        <div className="mx-auto w-full max-w-[320px] rounded-lg border border-line bg-surface p-4 md:max-w-none">
+          <StageVerdict />
+        </div>
+        <div>
+          <p className="text-[14px] font-medium text-mute">
+            <span className="text-accent">Verdict</span>
+          </p>
+          <h2 className="mt-2 text-[clamp(30px,3.4vw,40px)] leading-[1.05] tracking-[-0.02em] text-ink">
+            One fix <em className="display-em">at a time.</em>
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-body">
+            See what passed, then pick one fix for the next try.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <Chip tone="accent">Pass</Chip>
+            <Chip tone="warn">Retry</Chip>
+            <Chip tone="neutral">Not checked</Chip>
+            <Chip tone="neutral">You check this</Chip>
+          </div>
+        </div>
+      </article>
     </div>
   );
 }

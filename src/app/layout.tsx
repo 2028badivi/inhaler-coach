@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, STIX_Two_Text } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-geist",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -21,14 +14,6 @@ const instrumentSerif = Instrument_Serif({
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const stix = STIX_Two_Text({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["italic"],
-  variable: "--font-stix",
   display: "swap",
 });
 
@@ -43,7 +28,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070A0A",
+  themeColor: "#0A0E11",
 };
 
 export default function RootLayout({
@@ -53,9 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-bg">
-      <body
-        className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${stix.variable} font-sans`}
-      >
+      <body className={`${geist.variable} ${instrumentSerif.variable} font-sans`}>
         {children}
       </body>
     </html>

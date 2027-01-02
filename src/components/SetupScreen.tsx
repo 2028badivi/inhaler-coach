@@ -60,25 +60,25 @@ function buildChecks(live: LiveEngineApi, quality: LiveQuality | null): CheckIte
     {
       key: "face",
       label: "Face and shoulders",
-      detail: "One face and both shoulders in view.",
+      detail: "One face, both shoulders.",
       state: faceState,
     },
     {
       key: "inhaler",
       label: "Inhaler in view",
-      detail: "Hold it near your face, in one hand.",
+      detail: "Near your face, in one hand.",
       state: inhalerState,
     },
     {
       key: "light",
       label: "Enough light",
-      detail: "Face a window or a room light.",
+      detail: "Face a window or light.",
       state: lightState,
     },
     {
       key: "quiet",
       label: micOn ? "Quiet room" : "Microphone off",
-      detail: micOn ? "Low room noise." : "Timing uses a timer and your own check.",
+      detail: micOn ? "Low room noise." : "Timing not checked.",
       state: quietState,
     },
   ];
@@ -87,106 +87,45 @@ function buildChecks(live: LiveEngineApi, quality: LiveQuality | null): CheckIte
 function getFix(
   live: LiveEngineApi,
   quality: LiveQuality | null,
-): { tone: "neutral" | "amber" | "good"; tag: string; title: string; detail: string } {
+): { tone: "neutral" | "amber" | "good"; title: string } {
   if (live.status === "idle") {
-    return {
-      tone: "neutral",
-      tag: "One fix at a time",
-      title: "Start the camera when you are ready.",
-      detail: "We check framing, inhaler, light, and room noise.",
-    };
+    return { tone: "neutral", title: "Start the camera when you are ready." };
   }
   if (live.status === "loading") {
-    return {
-      tone: "neutral",
-      tag: "Getting ready",
-      title: "Checking your setup…",
-      detail: "Keep your face and inhaler in the camera view.",
-    };
+    return { tone: "neutral", title: "Checking your setup…" };
   }
   if (live.status === "error") {
-    return {
-      tone: "amber",
-      tag: "Camera not available",
-      title: "Use guided mode, or try the camera again.",
-      detail: "Guided mode uses demos, timers, and self-checks.",
-    };
+    return { tone: "amber", title: "Camera not available." };
   }
   if (!quality) {
-    return {
-      tone: "neutral",
-      tag: "Getting ready",
-      title: "Checking your setup…",
-      detail: "This takes a moment.",
-    };
+    return { tone: "neutral", title: "Checking your setup…" };
   }
   if (!quality.face) {
-    return {
-      tone: "amber",
-      tag: "One fix at a time",
-      title: "Move into the frame.",
-      detail: "Center your face and both shoulders.",
-    };
+    return { tone: "amber", title: "Move into the frame." };
   }
   if (!quality.shoulders) {
-    return {
-      tone: "amber",
-      tag: "One fix at a time",
-      title: "Move back a little.",
-      detail: "Show both shoulders in the camera view.",
-    };
+    return { tone: "amber", title: "Move back a little." };
   }
   if (!quality.inhaler) {
-    return {
-      tone: "amber",
-      tag: "One fix at a time",
-      title: "Hold the inhaler where the camera can see it.",
-      detail: "Hold it beside or below your face, in one hand.",
-    };
+    return { tone: "amber", title: "Hold the inhaler in view." };
   }
   if (!quality.lightOk) {
     const dark = quality.lightLevel < COACH_CONFIG.quality.goodLightMin;
     return {
       tone: "amber",
-      tag: "One fix at a time",
       title: dark ? "Move to a brighter spot." : "Turn away from the bright light.",
-      detail: dark
-        ? "Face a window or turn on a room light."
-        : "A bright light behind you hides your face.",
     };
   }
   if (quality.micOn && !quality.micUsable) {
     if (live.audio.enabled === false) {
-      return {
-        tone: "amber",
-        tag: "Microphone",
-        title: "Microphone is not available.",
-        detail: "Turn the mic off to use timers only.",
-      };
+      return { tone: "amber", title: "Microphone is not available." };
     }
     if (quality.calibrating || quality.quiet === null) {
-      return {
-        tone: "neutral",
-        tag: "One moment",
-        title: "Stay quiet while we check the room.",
-        detail: "Listening for room noise only. Audio is never recorded.",
-      };
+      return { tone: "neutral", title: "Stay quiet for a moment." };
     }
-    return {
-      tone: "amber",
-      tag: "One fix at a time",
-      title: "Find a quieter room.",
-      detail: "Or turn the mic off to use timers only.",
-    };
+    return { tone: "amber", title: "Find a quieter room, or turn the mic off." };
   }
-  return {
-    tone: "good",
-    tag: "Ready",
-    title: "You're set.",
-    detail: quality.micOn
-      ? "The camera sees you and the inhaler. Room noise is low."
-      : "The camera sees you and the inhaler. Timing is not checked.",
-  };
+  return { tone: "good", title: "You're set." };
 }
 
 const CHECK_STATE_TEXT: Record<CheckState, string> = {
@@ -197,15 +136,15 @@ const CHECK_STATE_TEXT: Record<CheckState, string> = {
 };
 
 const CHECK_STATE_COLOR: Record<CheckState, string> = {
-  pass: "text-teal",
-  attention: "text-amber-text",
+  pass: "text-accent",
+  attention: "text-warn-text",
   pending: "text-mute",
   off: "text-faint",
 };
 
 const CHECK_DOT_COLOR: Record<CheckState, string> = {
-  pass: "bg-teal",
-  attention: "bg-amber",
+  pass: "bg-accent",
+  attention: "bg-warn",
   pending: "bg-line2",
   off: "bg-faint",
 };
@@ -257,29 +196,29 @@ export function SetupScreen({
   const cameraChip: { label: string; tone: ChipTone } =
     status === "streaming"
       ? live.quality?.ready
-        ? { label: "Ready", tone: "teal" }
+        ? { label: "Ready", tone: "accent" }
         : { label: "Not started", tone: "neutral" }
       : status === "error"
-        ? { label: "Blocked", tone: "red" }
+        ? { label: "Blocked", tone: "danger" }
         : { label: "Not started", tone: "neutral" };
 
   const micChip: { label: string; tone: ChipTone } = !micOn
     ? { label: "Off", tone: "neutral" }
     : status === "streaming" && (live.audio.error || live.audio.enabled === false)
-      ? { label: "Blocked", tone: "red" }
+      ? { label: "Blocked", tone: "danger" }
       : status === "streaming" && live.quality?.micUsable
-        ? { label: "Ready", tone: "teal" }
+        ? { label: "Ready", tone: "accent" }
         : { label: "Not started", tone: "neutral" };
 
   const fixBlock =
     fix.tone === "good"
-      ? "border-teal-line bg-teal-bg"
+      ? "border-accent-line bg-accent-soft"
       : fix.tone === "amber"
-        ? "border-amber bg-amber-bg"
-        : "border-line bg-box";
+        ? "border-warn-line bg-warn-soft"
+        : "border-line bg-surface-2";
 
-  const fixTagColor =
-    fix.tone === "good" ? "text-teal" : fix.tone === "amber" ? "text-amber-text" : "text-mute";
+  const fixTitleColor =
+    fix.tone === "good" ? "text-accent" : fix.tone === "amber" ? "text-warn-text" : "text-ink";
 
   const startDisabled = !(status === "streaming" && readyStable);
   const startReason =
@@ -287,35 +226,31 @@ export function SetupScreen({
 
   return (
     <div className="min-h-dvh pb-16">
-      <AppHeader onBrandClick={handleBack} />
+      <AppHeader
+        onBrandClick={handleBack}
+        right={
+          <Button variant="quiet" onClick={handleBack} className="min-h-[44px]">
+            Back
+          </Button>
+        }
+      />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 md:px-10">
-        <div className="pt-6">
-          <p className="mono-label">Setup</p>
-          <h1 className="mt-2 text-[clamp(30px,4.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
+        <div className="pt-8">
+          <h1 className="text-[clamp(36px,4.6vw,52px)] leading-[1.03] tracking-[-0.025em] text-ink">
             Setup check
           </h1>
           <p className="mt-3 text-[16px] leading-[1.55] text-body sm:text-[17px]">
             Two permissions. The camera is optional.
-          </p>
-          <p className="mt-2 text-[15px] leading-[1.55] text-mute">
-            Sit beside your child. Keep the inhaler upright and the face in view.
           </p>
           {retryNote ? (
             <p className="mt-3 text-[15px] leading-[1.55] text-body">
               Next try starts at {retryNote.stepName}. The camera is starting again.
             </p>
           ) : null}
-          <button
-            type="button"
-            onClick={handleBack}
-            className="btn btn-quiet mt-2"
-          >
-            Back
-          </button>
         </div>
 
-        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-start">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-start">
           {/* Camera preview */}
           <section aria-label="Camera setup preview" className="min-w-0">
             <div className="viewfinder w-full max-w-[420px] sm:mx-auto lg:mx-0">
@@ -330,12 +265,12 @@ export function SetupScreen({
                   <>
                     <CameraOffGuide />
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-8 pb-4 text-center">
-                      <p className="mono-label">Camera off</p>
-                      <p className="mt-2 text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">
+                      <p className="text-[14px] font-medium text-mute">Camera off</p>
+                      <p className="mt-2 font-display text-[28px] leading-[1.15] text-ink">
                         Start the camera
                       </p>
-                      <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.55] text-body">
-                        Start the camera to check your framing, light, inhaler, and room noise.
+                      <p className="mt-2 max-w-[20rem] text-[15px] leading-[1.55] text-body">
+                        To check your framing, light, inhaler, and room noise.
                       </p>
                     </div>
                   </>
@@ -347,43 +282,32 @@ export function SetupScreen({
                     aria-live="polite"
                     className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
                   >
-                    <p className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-teal">
+                    <p className="text-[15px] font-medium leading-[1.4] text-accent">
                       Loading the camera checks…
                     </p>
-                    <div aria-hidden="true" className="mt-4 h-[2px] w-48 overflow-hidden bg-line">
-                      <div className="scan-bar h-full w-1/3 bg-teal" />
+                    <div aria-hidden="true" className="mt-4 h-[2px] w-48 overflow-hidden rounded-full bg-line">
+                      <div className="scan-bar h-full w-1/3 bg-accent" />
                     </div>
                   </div>
                 )}
 
                 {status === "error" && (
-                  <div
-                    role="alert"
-                    className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
-                  >
-                    <p className="text-[20px] font-semibold leading-[1.3] text-red-text">
-                      Camera not available
-                    </p>
-                    <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.55] text-body">
-                      {live.error}
-                    </p>
+                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
+                    <CameraOffGuide />
                   </div>
                 )}
 
                 {status === "streaming" && (
-                  <div className="absolute right-4 top-4 z-20 rounded-[6px] border border-line2 bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-body">
+                  <div className="absolute right-4 top-4 z-20 rounded-full border border-line2 bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-body backdrop-blur-sm">
                     {micOn ? "Mic on" : "Mic off"}
                   </div>
                 )}
 
-                <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
+                <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-accent-line bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-accent backdrop-blur-sm">
                   Preview stays on this device
                 </div>
               </CameraStage>
             </div>
-            <p className="mt-3 text-[13px] leading-[1.5] text-mute">
-              Video stays in this tab. Nothing is uploaded or saved.
-            </p>
             <SafetyNotice className="mt-6" />
           </section>
 
@@ -391,67 +315,18 @@ export function SetupScreen({
           <div className="min-w-0">
             <aside
               aria-label="Setup controls"
-              className="rounded-[18px] border border-line bg-surface p-5 sm:p-6"
+              className="rounded-lg border border-line bg-surface p-5 sm:p-6"
             >
-              <fieldset>
-                <legend className="text-[17px] font-semibold leading-[1.3] text-ink">
-                  What are you practicing with?
-                </legend>
-                <div
-                  role="radiogroup"
-                  aria-label="Practice device"
-                  className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"
-                >
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked="true"
-                    className="flex flex-col rounded-[12px] border border-teal bg-teal-bg p-4 text-left"
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] font-semibold leading-[1.3] text-ink">
-                        Inhaler only
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-teal">
-                        Chosen
-                      </span>
-                    </span>
-                    <span className="mt-1 text-[13px] leading-[1.4] text-body">
-                      Press-and-breathe inhaler
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked="false"
-                    disabled
-                    className="flex flex-col rounded-[12px] border border-line bg-box p-4 text-left"
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] font-semibold leading-[1.3] text-mute">
-                        With a spacer
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-faint">
-                        Later
-                      </span>
-                    </span>
-                    <span className="mt-1 text-[13px] leading-[1.4] text-mute">
-                      Spacer mode is not in this version.
-                    </span>
-                  </button>
-                </div>
-              </fieldset>
-
               {/* Permission rows */}
-              <ul className="mt-5 border-t border-line">
-                <li className="grid gap-3 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
+              <ul>
+                <li className="grid gap-3 pb-4 sm:grid-cols-[1fr_auto] sm:items-center">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-[16px] font-semibold leading-[1.3] text-ink">Camera</p>
                       <Chip tone={cameraChip.tone}>{cameraChip.label}</Chip>
                     </div>
                     <p className="mt-1 text-[14px] leading-[1.5] text-body">
-                      Checks your hand position and the inhaler.
+                      Checks your hands and the inhaler.
                     </p>
                   </div>
                   <div className="sm:justify-self-end">
@@ -467,7 +342,7 @@ export function SetupScreen({
                     )}
                     {status === "error" && (
                       <Button variant="secondary" onClick={() => void live.start()}>
-                        Try the camera again
+                        Try again
                       </Button>
                     )}
                     {status === "streaming" && (
@@ -487,15 +362,15 @@ export function SetupScreen({
                       <Chip tone={micChip.tone}>{micChip.label}</Chip>
                     </div>
                     <p id="mic-help" className="mt-1 text-[14px] leading-[1.5] text-body">
-                      Times your breath. Audio is never recorded.
+                      Times your breath. Never recorded.
                     </p>
                     {!micOn ? (
                       <p className="mt-1 text-[14px] leading-[1.5] text-mute">
-                        Timing steps will use a timer and your own check.
+                        Timing will not be checked.
                       </p>
                     ) : null}
                     {micNote ? (
-                      <p role="status" className="mt-1 text-[14px] leading-[1.5] text-red-text">
+                      <p role="status" className="mt-1 text-[14px] leading-[1.5] text-danger-text">
                         {micNote}
                       </p>
                     ) : null}
@@ -509,17 +384,17 @@ export function SetupScreen({
                       aria-describedby="mic-help"
                       disabled={status === "loading"}
                       onClick={() => void live.toggleMic(!micOn)}
-                      className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-[8px] px-1 disabled:opacity-50"
+                      className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-sm px-1 disabled:opacity-50"
                     >
                       <span
                         aria-hidden="true"
                         className={`relative inline-flex h-8 w-14 items-center rounded-full border transition-colors ${
-                          micOn ? "border-teal bg-teal" : "border-line2 bg-box"
+                          micOn ? "border-accent bg-accent" : "border-line2 bg-surface-2"
                         }`}
                       >
                         <span
                           className={`absolute left-1 top-1 h-6 w-6 rounded-full transition-transform ${
-                            micOn ? "translate-x-6 bg-bg" : "translate-x-0 bg-mute"
+                            micOn ? "translate-x-6 bg-accent-ink" : "translate-x-0 bg-mute"
                           }`}
                         />
                       </span>
@@ -539,7 +414,7 @@ export function SetupScreen({
                         <p className="mt-0.5 text-[13px] leading-[1.4] text-mute">{item.detail}</p>
                       </div>
                       <span
-                        className={`inline-flex shrink-0 items-center gap-2 font-mono text-[12px] uppercase leading-[1.3] tracking-[0.06em] ${CHECK_STATE_COLOR[item.state]}`}
+                        className={`inline-flex shrink-0 items-center gap-2 text-[13px] font-medium leading-[1.3] ${CHECK_STATE_COLOR[item.state]}`}
                       >
                         <span
                           aria-hidden="true"
@@ -553,29 +428,28 @@ export function SetupScreen({
               </div>
 
               {/* One fix at a time */}
-              <div role="status" aria-live="polite" className={`mt-4 rounded-[14px] border p-4 ${fixBlock}`}>
-                <p className={`font-mono text-[11px] uppercase leading-[1.3] tracking-[0.08em] ${fixTagColor}`}>
-                  {fix.tag}
+              <div
+                role={status === "error" ? "alert" : "status"}
+                aria-live="polite"
+                className={`mt-4 rounded-md border p-4 ${fixBlock}`}
+              >
+                <p className={`text-[16px] font-semibold leading-[1.4] ${fixTitleColor}`}>
+                  {fix.title}
                 </p>
-                <p className="mt-1.5 text-[16px] font-semibold leading-[1.4] text-ink">{fix.title}</p>
-                <p className="mt-1 text-[14px] leading-[1.5] text-body">{fix.detail}</p>
-              </div>
-
-              {status === "error" && (
-                <div className="mt-4 rounded-[14px] border border-red bg-red-bg p-4">
-                  <p className="text-[15px] font-semibold leading-[1.4] text-red-text">
-                    {live.error ?? "The camera did not start."}
-                  </p>
+                {status === "error" && live.error ? (
+                  <p className="mt-1 text-[14px] leading-[1.5] text-body">{live.error}</p>
+                ) : null}
+                {status === "error" && (
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <Button variant="secondary" onClick={() => void live.start()}>
                       Try the camera again
                     </Button>
                     <Button variant="quiet" onClick={handleGuided}>
-                      Practice without the camera
+                      Use guided mode
                     </Button>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
 
               <div className="mt-5 flex flex-col gap-2">
                 <Button variant="primary" size="lg" className="w-full" disabled={startDisabled} onClick={onStart}>
@@ -593,15 +467,12 @@ export function SetupScreen({
                     <button
                       type="button"
                       onClick={() => live.stop()}
-                      className="inline-flex min-h-[48px] items-center font-mono text-[12px] uppercase tracking-[0.06em] text-mute underline decoration-line2 underline-offset-4 hover:text-ink"
+                      className="inline-flex min-h-[48px] items-center text-[13px] text-mute underline decoration-line2 underline-offset-4 transition-colors duration-150 hover:text-ink"
                     >
                       Stop camera
                     </button>
                   )}
                 </div>
-                <p className="text-[13px] leading-[1.5] text-mute">
-                  Guided mode uses demos, timers, and your own checks. No camera or microphone.
-                </p>
               </div>
             </aside>
           </div>

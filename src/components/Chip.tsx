@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
-export type ChipTone = "neutral" | "you-checked" | "teal" | "amber" | "red";
+export type ChipTone = "neutral" | "accent" | "warn" | "danger";
 
 const TONES: Record<ChipTone, string> = {
-  neutral: "border-line2 bg-box text-mute",
-  "you-checked": "border-line2 bg-box text-mute",
-  teal: "border-teal-line bg-teal-bg text-teal",
-  amber: "border-amber bg-amber-bg text-amber-text",
-  red: "border-red bg-red-bg text-red-text",
+  neutral: "border-line2 bg-surface-2 text-body",
+  accent: "border-accent-line bg-accent-soft text-accent",
+  warn: "border-warn-line bg-warn-soft text-warn-text",
+  danger: "border-danger-line bg-danger-soft text-danger-text",
 };
 
 export function Chip({
@@ -21,7 +20,7 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex min-h-[28px] items-center gap-1.5 rounded-[6px] border px-2.5 py-1 font-mono text-[12px] font-medium uppercase leading-[1.3] tracking-[0.06em] transition-colors duration-150 ${TONES[tone]} ${className}`}
+      className={`inline-flex min-h-[28px] items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-medium leading-[1.3] transition-colors duration-150 ${TONES[tone]} ${className}`}
     >
       {children}
     </span>

@@ -11,11 +11,11 @@ function readColors(canvas: HTMLCanvasElement) {
   const style = getComputedStyle(canvas);
   const value = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
   return {
-    pass: value("--teal", "#2ED3C2"),
-    retry: value("--amber", "#FBB315"),
-    lineStrong: value("--line2", "#334747"),
-    card: value("--surface", "#101616"),
-    ink: value("--ink", "#EAF2EE"),
+    pass: value("--accent", "#5FD2C6"),
+    retry: value("--warn", "#E3A13C"),
+    lineStrong: value("--line-2", "#32444F"),
+    card: value("--surface", "#121A1F"),
+    ink: value("--ink", "#EFF3F3"),
     fontFamily: style.fontFamily || "Arial, sans-serif",
   };
 }

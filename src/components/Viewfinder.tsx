@@ -8,7 +8,7 @@ export function ViewfinderCorners({ className = "" }: { className?: string }) {
       preserveAspectRatio="none"
       className={`pointer-events-none absolute inset-3 z-10 h-[calc(100%-24px)] w-[calc(100%-24px)] ${className}`}
     >
-      <g fill="none" stroke="var(--teal)" strokeWidth="2" vectorEffect="non-scaling-stroke">
+      <g fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke">
         <path d="M0 10V0h10" />
         <path d="M90 0h10v10" />
         <path d="M100 90v10h-10" />
@@ -31,7 +31,7 @@ export function CameraOffGuide() {
         <circle cx="100" cy="84" r="34" />
         <path d="M42 200c0-34 26-58 58-58s58 24 58 58" />
       </g>
-      <g fill="none" stroke="var(--teal)" strokeWidth="2">
+      <g fill="none" stroke="var(--accent)" strokeWidth="2">
         <path d="M18 44V24h22" />
         <path d="M160 24h22v20" />
         <path d="M182 196v20h-22" />

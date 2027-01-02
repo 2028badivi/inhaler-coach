@@ -62,37 +62,28 @@ function timerDurationFor(stepId: StepId): number {
 }
 
 function selfDetailFor(stepId: StepId, mode: Mode): string {
-  const guidedNote = mode === "guided" ? " Guided timer; not camera-checked." : "";
   switch (stepId) {
     case 0:
-      return "You checked: shook upright for 5 seconds." + guidedNote;
+      return "You checked: shook upright for 5 seconds.";
     case 1:
-      return "You checked: breathed out gently, away from the inhaler.";
+      return "You checked: breathed out away from the inhaler.";
     case 2:
-      return "You checked: mouthpiece at your lips and upright." + guidedNote;
+      return "You checked: mouthpiece at your lips, upright.";
     case 3:
       return mode === "guided"
-        ? "You checked: pressed as the breath started and breathed in for 3 seconds or more. Guided timer."
-        : "You checked: pressed as the breath started and breathed in for 3 seconds or more. Mic off; timing not checked.";
+        ? "You checked: pressed as the breath started, for 3 seconds or more."
+        : "You checked: pressed as the breath started. Timing not checked.";
     case 5:
-      return "You checked: breathed out, then rinsed and spat for a preventer.";
+      return "You checked: breathed out, then rinsed and spat.";
     default:
       return "You checked this step.";
   }
 }
 
 /** Guided and timer-only holds are self-checked when the timer passes. */
-function wrapHoldAsSelf(evaluation: StepEvaluation, mode: Mode): StepEvaluation {
+function wrapHoldAsSelf(evaluation: StepEvaluation): StepEvaluation {
   if (evaluation.outcome !== "pass") return evaluation;
-  const note =
-    mode === "guided"
-      ? "Guided timer; not camera-checked."
-      : "Mic off; breathing sounds not checked.";
-  return {
-    ...evaluation,
-    outcome: "self",
-    detail: `${evaluation.detail} ${note}`,
-  };
+  return { ...evaluation, outcome: "self" };
 }
 
 function overlayForStep(stepId: StepId): OverlayMode {
@@ -470,13 +461,13 @@ export function PracticeScreen({
         guidedTimerRef.current = null;
         setTimerUi({ status: "done", elapsedMs: HOLD_GOAL_MS });
         const evaluation = evaluateHold({ heldMs: HOLD_GOAL_MS, endedBy: "goal" });
-        finishStep(4, wrapHoldAsSelf(evaluation, mode));
+        finishStep(4, wrapHoldAsSelf(evaluation));
       } else {
         setTimerUi({ status: "running", elapsedMs: elapsed });
       }
     }, 50);
     return () => window.clearInterval(interval);
-  }, [finishStep, mode, timerKind, timerStep, timerUi.status]);
+  }, [finishStep, timerKind, timerStep, timerUi.status]);
 
   const startTimer = () => {
     if (phaseRef.current !== "watching" || !timerStep) return;
@@ -508,7 +499,7 @@ export function PracticeScreen({
       heldMs = Math.max(0, Math.min(t - stepStartRef.current, HOLD_GOAL_MS));
     }
     const evaluation = evaluateHold({ heldMs, endedBy: "user" });
-    finishStep(4, timerStep ? wrapHoldAsSelf(evaluation, mode) : evaluation);
+    finishStep(4, timerStep ? wrapHoldAsSelf(evaluation) : evaluation);
   };
 
   const markSelfDone = () => {
@@ -547,7 +538,7 @@ export function PracticeScreen({
   let ringValue = "";
   let ringLabel = "";
   let ringProgress = 0;
-  let ringTone: "good" | "amber" = "amber";
+  let ringTone: "good" | "warn" = "warn";
   let ringNote = "";
   if (timerStep) {
     const duration = timerDurationFor(stepIndex);
@@ -568,14 +559,14 @@ export function PracticeScreen({
       ringProgress = elapsed / HOLD_GOAL_MS;
       ringValue = `${(elapsed / 1000).toFixed(1)} s`;
       ringLabel = "of 10 s";
-      ringTone = elapsed >= COACH_CONFIG.hold.passMs ? "good" : "amber";
-      ringNote = timerUi.status === "idle" ? "5 s passes. 10 s is the goal." : "You can stop from 5 s.";
+      ringTone = elapsed >= COACH_CONFIG.hold.passMs ? "good" : "warn";
+      ringNote = timerUi.status === "idle" ? "5 s passes. 10 s is the goal." : "You can stop after 5 s.";
     }
   } else if (mode === "camera" && stepIndex === 4) {
     ringProgress = autoHoldElapsed / HOLD_GOAL_MS;
     ringValue = `${(autoHoldElapsed / 1000).toFixed(1)} s`;
     ringLabel = "of 10 s";
-    ringTone = autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "good" : "amber";
+    ringTone = autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "good" : "warn";
     ringNote = "5 s passes. 10 s is the goal.";
   }
 
@@ -689,7 +680,7 @@ export function PracticeScreen({
           <button type="button" onClick={handleExit} className="btn btn-quiet">
             Exit
           </button>
-          <span className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-mute">
+          <span className="text-[13px] font-medium tabular-nums text-mute">
             Step {stepIndex + 1} of {STEPS.length}
           </span>
         </div>
@@ -702,13 +693,10 @@ export function PracticeScreen({
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-[clamp(32px,4.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink focus:outline-none"
+            className="text-[clamp(34px,4.6vw,46px)] leading-[1.08] tracking-[-0.02em] text-ink focus:outline-none"
           >
             {step.instruction}
           </h1>
-          <p className="mt-2 text-[13px] leading-[1.45] text-mute">
-            Read the step aloud. Your child does it, then taps I did it.
-          </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Chip>
@@ -717,8 +705,8 @@ export function PracticeScreen({
             </Chip>
             {mode === "camera" && (stepIndex === 0 || stepIndex === 2) && (
               <span
-                className={`font-mono text-[12px] leading-[1.3] tabular-nums ${
-                  device ? (deviceUpright ? "text-teal" : "text-amber-text") : "text-mute"
+                className={`text-[13px] leading-[1.3] tabular-nums ${
+                  device ? (deviceUpright ? "text-accent" : "text-warn-text") : "text-mute"
                 }`}
               >
                 {device
@@ -739,11 +727,11 @@ export function PracticeScreen({
                   className="viewfinder-inner relative aspect-[4/5] w-full"
                 >
                   <ViewfinderCorners />
-                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-teal-line bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-teal">
+                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-accent-line bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-accent backdrop-blur-sm">
                     Preview stays on this device
                   </div>
                   {live.status === "streaming" ? (
-                    <div className="absolute right-4 top-4 z-20 rounded-[6px] border border-line2 bg-[rgba(5,8,8,0.7)] px-2.5 py-1 font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-body">
+                    <div className="absolute right-4 top-4 z-20 rounded-full border border-line2 bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-body backdrop-blur-sm">
                       {micOn ? "Mic on" : "Mic off"}
                     </div>
                   ) : (
@@ -756,25 +744,17 @@ export function PracticeScreen({
                 </CameraStage>
               </div>
             ) : (
-              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[12px] border border-line bg-surface px-4 py-3">
-                <p className="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.08em] text-teal">
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border border-line bg-surface px-4 py-3">
+                <p className="text-[14px] font-medium leading-[1.4] text-accent">
                   Guided mode. No camera.
                 </p>
-                <span className="font-mono text-[11px] uppercase leading-[1.4] tracking-[0.06em] text-mute">
-                  Preview stays on this device
-                </span>
               </div>
-            )}
-            {cameraCheck && step.cannotCheck && (stepIndex === 0 || stepIndex === 2) && (
-              <p className="mt-2 text-[13px] leading-[1.5] text-mute">
-                The camera cannot check: {step.cannotCheck}
-              </p>
             )}
           </section>
 
           {/* Demo */}
-          <figure className="mt-5 rounded-[18px] border border-line bg-surface p-4 sm:p-5">
-            <figcaption className="mono-label mono-label-quiet">Demonstration</figcaption>
+          <figure className="mt-5 rounded-lg border border-line bg-surface p-4 sm:p-5">
+            <figcaption className="text-[13px] font-medium text-mute">Demonstration</figcaption>
             <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[400px]" />
           </figure>
 
@@ -814,16 +794,10 @@ export function PracticeScreen({
                 )}
               </div>
             )}
-            {(stepIndex === 1 || stepIndex === 5) && (
-              <p className="text-[13px] leading-[1.5] text-mute">
-                You check this step yourself.
-              </p>
-            )}
             {phase === "watching" && hintTone === "warn" && liveHint ? (
-              <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-amber-text">{liveHint}</p>
+              <p className="mt-3 text-[15px] font-semibold leading-[1.5] text-warn-text">{liveHint}</p>
             ) : null}
           </section>
-
           {/* Verdict block */}
           <VerdictBlock
             className="mt-5"
@@ -913,11 +887,6 @@ export function PracticeScreen({
                       Restart timer
                     </Button>
                   )}
-                  {timerUi.status === "running" && (
-                    <p className="text-center text-[13px] leading-[1.5] text-mute">
-                      Stop before 5 s to retry. At 10 s the timer stops by itself.
-                    </p>
-                  )}
                 </>
               )}
 
@@ -928,14 +897,9 @@ export function PracticeScreen({
               )}
 
               {!timerStep && mode === "camera" && stepIndex === 4 && (
-                <>
-                  <Button variant="primary" size="lg" className="w-full" onClick={stopHold}>
-                    {autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
-                  </Button>
-                  <p className="text-center text-[13px] leading-[1.5] text-mute">
-                    The timer runs by itself. Stop early only if you need to.
-                  </p>
-                </>
+                <Button variant="primary" size="lg" className="w-full" onClick={stopHold}>
+                  {autoHoldElapsed >= COACH_CONFIG.hold.passMs ? "Finish hold" : "Stop hold"}
+                </Button>
               )}
             </div>
           )}
@@ -943,36 +907,24 @@ export function PracticeScreen({
           {phase !== "watching" && (
             <div className="mt-4 flex flex-col gap-2">
               {phase === "failed" ? (
-                <>
-                  <Button
-                    ref={retryRef}
-                    variant="primary"
-                    size="lg"
-                    className="w-full"
-                    onClick={retryStep}
-                  >
-                    Try again
-                  </Button>
-                  <p className="text-center text-[13px] leading-[1.5] text-mute">
-                    Only this step repeats.
-                  </p>
-                </>
+                <Button
+                  ref={retryRef}
+                  variant="primary"
+                  size="lg"
+                  className="w-full"
+                  onClick={retryStep}
+                >
+                  Try again
+                </Button>
               ) : (
-                <>
-                  <Button variant="primary" size="lg" className="w-full" onClick={advanceStep}>
-                    Next
-                  </Button>
-                  <p className="text-center text-[13px] leading-[1.5] text-mute">
-                    {stepIndex >= 5
-                      ? "Opening your review…"
-                      : `Next up: ${STEPS[stepIndex + 1].name}`}
-                  </p>
-                </>
+                <Button variant="primary" size="lg" className="w-full" onClick={advanceStep}>
+                  Next
+                </Button>
               )}
             </div>
           )}
 
-          <p className="mt-8 border-t border-line pt-5 font-mono text-[12px] leading-[1.6] text-mute">
+          <p className="mt-8 border-t border-line pt-5 text-[13px] leading-[1.6] text-mute">
             {LABEL_NOTE}
           </p>
           </div>
