@@ -1,4 +1,4 @@
-/** Teal viewfinder corner brackets. Decorative. */
+/** White viewfinder corner brackets. Decorative. */
 export function ViewfinderCorners({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -8,7 +8,7 @@ export function ViewfinderCorners({ className = "" }: { className?: string }) {
       preserveAspectRatio="none"
       className={`pointer-events-none absolute inset-3 z-10 h-[calc(100%-24px)] w-[calc(100%-24px)] ${className}`}
     >
-      <g fill="none" stroke="var(--accent)" strokeWidth="2" vectorEffect="non-scaling-stroke">
+      <g fill="none" stroke="var(--ink)" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round">
         <path d="M0 10V0h10" />
         <path d="M90 0h10v10" />
         <path d="M100 90v10h-10" />
@@ -25,13 +25,13 @@ export function CameraOffGuide() {
       aria-hidden="true"
       focusable="false"
       viewBox="0 0 200 240"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[88%] -translate-x-1/2 -translate-y-1/2 opacity-25"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[88%] -translate-x-1/2 -translate-y-1/2 opacity-40"
     >
-      <g fill="none" stroke="var(--line2)" strokeWidth="1.5">
+      <g fill="none" stroke="rgb(255 255 255 / 0.45)" strokeWidth="2">
         <circle cx="100" cy="84" r="34" />
         <path d="M42 200c0-34 26-58 58-58s58 24 58 58" />
       </g>
-      <g fill="none" stroke="var(--accent)" strokeWidth="2">
+      <g fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round">
         <path d="M18 44V24h22" />
         <path d="M160 24h22v20" />
         <path d="M182 196v20h-22" />

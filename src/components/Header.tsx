@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "./Brand";
 
-/** Sticky 64px header: brand left, links and actions right. */
+/** Arena header: brand left, links and actions right. */
 export function AppHeader({
   right,
   showBrandLink = false,
@@ -30,8 +30,8 @@ export function AppHeader({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex min-h-[64px] w-full max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8 md:px-10">
+    <header className="bg-arena text-ink">
+      <div className="mx-auto flex min-h-[68px] w-full max-w-[1200px] items-center justify-between gap-3 px-5 py-2 sm:px-8 md:px-10">
         {brand}
         {right ? (
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 sm:gap-x-5">

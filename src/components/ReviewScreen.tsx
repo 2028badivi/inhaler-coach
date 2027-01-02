@@ -110,30 +110,34 @@ export function ReviewScreen({
   };
 
   return (
-    <div className="min-h-dvh">
-      <AppHeader onBrandClick={onHome} />
+    <div className="min-h-dvh bg-bg">
+      <div className="bg-arena text-ink">
+        <AppHeader onBrandClick={onHome} />
+
+        <div className="mx-auto w-full max-w-[720px] px-5 pb-8 pt-2 sm:px-8">
+          <h1 className="text-[clamp(36px,4.6vw,56px)] leading-[1.0] tracking-[-0.025em] text-ink">
+            Your practice run
+          </h1>
+
+          {isGuided ? (
+            <p className="mt-3 text-[18px] leading-[1.45] text-body">
+              Guided mode. You checked each step.
+            </p>
+          ) : (
+            <div className="mt-4">
+              <p className="sr-only">Camera checks passed: {passed} of {totalChecks}</p>
+              <div aria-hidden="true" className="inline-flex flex-col">
+                <span className="font-display text-[clamp(48px,6vw,76px)] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-accent [font-stretch:118%]">
+                  {passed} <span className="text-[0.5em] text-body">of {totalChecks}</span>
+                </span>
+                <span className="mt-2 text-[14px] font-semibold text-body">Camera checks passed</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
 
       <main className="mx-auto w-full max-w-[720px] px-5 pb-12 pt-8 sm:px-8">
-        <h1 className="text-[clamp(36px,4.6vw,54px)] leading-[1.03] tracking-[-0.025em] text-ink">
-          Your practice run
-        </h1>
-
-        {isGuided ? (
-          <p className="mt-3 text-[16px] leading-[1.55] text-body">
-            Guided mode. You checked each step.
-          </p>
-        ) : (
-          <div className="mt-4">
-            <p className="sr-only">Camera checks passed: {passed} of {totalChecks}</p>
-            <div aria-hidden="true" className="inline-flex flex-col">
-              <span className="font-display text-[clamp(44px,5vw,64px)] leading-none tracking-[-0.02em] tabular-nums text-accent">
-                {passed} <span className="text-[0.58em] text-mute">of {totalChecks}</span>
-              </span>
-              <span className="mt-2 text-[14px] text-mute">Camera checks passed</span>
-            </div>
-          </div>
-        )}
-
         {/* The six steps */}
         <section aria-labelledby="steps-heading" className="mt-10">
           <h2
@@ -242,11 +246,11 @@ export function ReviewScreen({
         {/* One correction for the next try */}
         <section aria-label="One fix for the next try" className="mt-10">
           {hasFail && correction ? (
-            <div className="rounded-md border border-warn-line bg-warn-soft p-5">
-              <h2 className="font-sans text-[14px] font-medium leading-[1.4] tracking-normal text-warn-text">
+            <div className="rounded-[16px] border border-warn-line bg-warn-soft p-5">
+              <h2 className="font-sans text-[14px] font-bold leading-[1.4] tracking-normal text-warn-text [font-stretch:100%]">
                 One fix for the next try
               </h2>
-              <p className="mt-2 text-[19px] font-semibold leading-[1.45] text-ink">
+              <p className="mt-2 text-[19px] font-bold leading-[1.4] text-ink">
                 {correction}
               </p>
               <p className="mt-2 text-[13px] leading-[1.4] text-warn-text">

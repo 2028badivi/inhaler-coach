@@ -225,32 +225,34 @@ export function SetupScreen({
     status === "streaming" ? "Waiting for the camera checks." : "Start the camera first.";
 
   return (
-    <div className="min-h-dvh pb-16">
-      <AppHeader
-        onBrandClick={handleBack}
-        right={
-          <Button variant="quiet" onClick={handleBack} className="min-h-[44px]">
-            Back
-          </Button>
-        }
-      />
+    <div className="min-h-dvh bg-bg pb-16">
+      <div className="bg-arena text-ink">
+        <AppHeader
+          onBrandClick={handleBack}
+          right={
+            <Button variant="secondary" onClick={handleBack} className="min-h-[44px] px-5">
+              Back
+            </Button>
+          }
+        />
 
-      <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 md:px-10">
-        <div className="pt-8">
-          <h1 className="text-[clamp(36px,4.6vw,52px)] leading-[1.03] tracking-[-0.025em] text-ink">
+        <div className="mx-auto w-full max-w-[1200px] px-5 pb-8 pt-2 sm:px-8 md:px-10">
+          <h1 className="text-[clamp(36px,4.6vw,54px)] leading-[1.0] tracking-[-0.025em] text-ink">
             Setup check
           </h1>
-          <p className="mt-3 text-[16px] leading-[1.55] text-body sm:text-[17px]">
+          <p className="mt-3 max-w-[52ch] text-[18px] leading-[1.45] text-body">
             Two permissions. The camera is optional.
           </p>
           {retryNote ? (
-            <p className="mt-3 text-[15px] leading-[1.55] text-body">
+            <p className="mt-3 text-[15px] leading-[1.5] text-body">
               Next try starts at {retryNote.stepName}. The camera is starting again.
             </p>
           ) : null}
         </div>
+      </div>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-start">
+      <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 md:px-10">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-start">
           {/* Camera preview */}
           <section aria-label="Camera setup preview" className="min-w-0">
             <div className="viewfinder w-full max-w-[420px] sm:mx-auto lg:mx-0">
@@ -265,11 +267,11 @@ export function SetupScreen({
                   <>
                     <CameraOffGuide />
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-8 pb-4 text-center">
-                      <p className="text-[14px] font-medium text-mute">Camera off</p>
-                      <p className="mt-2 font-display text-[28px] leading-[1.15] text-ink">
+                      <p className="text-[14px] font-bold text-body">Camera off</p>
+                      <p className="mt-2 font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink [font-stretch:118%]">
                         Start the camera
                       </p>
-                      <p className="mt-2 max-w-[20rem] text-[15px] leading-[1.55] text-body">
+                      <p className="mt-2 max-w-[20rem] text-[15px] leading-[1.5] text-body">
                         To check your framing, light, inhaler, and room noise.
                       </p>
                     </div>
@@ -282,11 +284,11 @@ export function SetupScreen({
                     aria-live="polite"
                     className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
                   >
-                    <p className="text-[15px] font-medium leading-[1.4] text-accent">
+                    <p className="text-[15px] font-bold leading-[1.4] text-ink">
                       Loading the camera checks…
                     </p>
-                    <div aria-hidden="true" className="mt-4 h-[2px] w-48 overflow-hidden rounded-full bg-line">
-                      <div className="scan-bar h-full w-1/3 bg-accent" />
+                    <div aria-hidden="true" className="mt-4 h-[3px] w-48 overflow-hidden rounded-full bg-white/25">
+                      <div className="scan-bar h-full w-1/3 bg-ink" />
                     </div>
                   </div>
                 )}
@@ -298,12 +300,12 @@ export function SetupScreen({
                 )}
 
                 {status === "streaming" && (
-                  <div className="absolute right-4 top-4 z-20 rounded-full border border-line2 bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-body backdrop-blur-sm">
+                  <div className="absolute right-4 top-4 z-20 rounded-full border border-white/25 bg-bg/80 px-3 py-1 text-[12px] font-semibold leading-[1.4] text-ink backdrop-blur-sm">
                     {micOn ? "Mic on" : "Mic off"}
                   </div>
                 )}
 
-                <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-accent-line bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-accent backdrop-blur-sm">
+                <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-bg/85 px-3 py-1 text-[12px] font-semibold leading-[1.4] text-ink backdrop-blur-sm">
                   Preview stays on this device
                 </div>
               </CameraStage>
@@ -315,7 +317,7 @@ export function SetupScreen({
           <div className="min-w-0">
             <aside
               aria-label="Setup controls"
-              className="rounded-lg border border-line bg-surface p-5 sm:p-6"
+              className="rounded-[16px] border border-line border-t-4 border-t-ink bg-surface p-5 sm:p-6"
             >
               {/* Permission rows */}
               <ul>
@@ -410,7 +412,7 @@ export function SetupScreen({
                   {checks.map((item) => (
                     <li key={item.key} className="flex items-start justify-between gap-4 py-3">
                       <div className="min-w-0">
-                        <p className="text-[15px] font-semibold leading-[1.3] text-ink">{item.label}</p>
+                        <p className="text-[15px] font-bold leading-[1.3] text-ink">{item.label}</p>
                         <p className="mt-0.5 text-[13px] leading-[1.4] text-mute">{item.detail}</p>
                       </div>
                       <span

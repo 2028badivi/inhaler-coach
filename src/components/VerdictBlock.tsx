@@ -40,18 +40,18 @@ export function VerdictBlock({
 }) {
   return (
     <div
-      className={`rounded-md border border-l-4 border-line bg-surface p-5 sm:p-6 ${STRIPE[tone]} ${className}`}
+      className={`rounded-[16px] border border-l-4 border-line bg-surface p-5 sm:p-6 ${STRIPE[tone]} ${className}`}
     >
       <div role="status" aria-live="polite" aria-atomic="true">
         {word ? (
           <>
             <p
-              className={`font-display text-[clamp(30px,4.2vw,38px)] leading-[1.05] tracking-[-0.02em] ${WORD_COLOR[tone]}`}
+              className={`font-display text-[clamp(34px,4.6vw,46px)] font-extrabold leading-[1.02] tracking-[-0.02em] [font-stretch:118%] ${WORD_COLOR[tone]}`}
             >
               {word}
             </p>
             {fix ? (
-              <p className="mt-2 text-[18px] font-semibold leading-[1.45] text-ink">{fix}</p>
+              <p className="mt-2 text-[19px] font-bold leading-[1.4] text-ink">{fix}</p>
             ) : null}
           </>
         ) : (

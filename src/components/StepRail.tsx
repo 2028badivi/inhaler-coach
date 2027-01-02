@@ -16,17 +16,17 @@ export function StepRail({
 }) {
   return (
     <nav aria-label="Practice steps" className="mt-4">
-      <ol className="flex flex-nowrap gap-x-4 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol className="flex flex-nowrap gap-x-4 overflow-x-auto border-b border-white/20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {STEPS.map((step, index) => {
           const result = results[step.id];
           const failed = result?.outcome === "fail";
           const done = !!result && !failed;
           const active = step.id === currentStep;
-          const numberColor = active || done ? "text-accent" : failed ? "text-danger-text" : "text-faint";
+          const numberColor = active || done ? "text-accent-strong" : failed ? "text-warn-text" : "text-mute";
           const nameColor = active
             ? "text-ink"
             : failed
-              ? "text-danger-text"
+              ? "text-warn-text"
               : done
                 ? "text-body"
                 : "text-mute";
@@ -37,14 +37,14 @@ export function StepRail({
               aria-current={active ? "step" : undefined}
             >
               <span
-                className={`-mb-px inline-flex items-center gap-1.5 border-b-2 pb-2.5 leading-[1.3] ${
+                className={`-mb-px inline-flex items-center gap-1.5 border-b-[3px] pb-2.5 leading-[1.3] ${
                   active ? "border-accent" : "border-transparent"
                 }`}
               >
-                <span className={`text-[12px] tabular-nums ${numberColor}`}>
+                <span className={`text-[12px] font-bold tabular-nums ${numberColor}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className={`text-[13px] font-medium ${nameColor}`}>{step.railName}</span>
+                <span className={`text-[14px] font-semibold ${nameColor}`}>{step.railName}</span>
               </span>
             </li>
           );

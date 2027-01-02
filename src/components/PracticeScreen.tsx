@@ -673,52 +673,55 @@ export function PracticeScreen({
   };
 
   return (
-    <div className="min-h-dvh pb-16">
-      <div className="mx-auto w-full max-w-[560px] px-5 pt-4">
-        {/* Top bar */}
-        <div className="flex items-center justify-between gap-3">
-          <button type="button" onClick={handleExit} className="btn btn-quiet">
-            Exit
-          </button>
-          <span className="text-[13px] font-medium tabular-nums text-mute">
-            Step {stepIndex + 1} of {STEPS.length}
-          </span>
-        </div>
+    <div className="min-h-dvh bg-bg pb-16">
+      <div className="bg-arena text-ink">
+        <div className="mx-auto w-full max-w-[600px] px-5 pb-6 pt-4">
+          {/* Top bar */}
+          <div className="flex items-center justify-between gap-3">
+            <button type="button" onClick={handleExit} className="round">
+              Exit
+            </button>
+            <span className="text-[14px] font-bold tabular-nums text-body">
+              Step {stepIndex + 1} of {STEPS.length}
+            </span>
+          </div>
 
-        <StepRail currentStep={stepIndex} results={results} />
+          <StepRail currentStep={stepIndex} results={results} />
 
-        <main className="mt-6">
           {/* Instruction */}
-          <div key={stepIndex} className="step-enter">
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-[clamp(34px,4.6vw,46px)] leading-[1.08] tracking-[-0.02em] text-ink focus:outline-none"
-          >
-            {step.instruction}
-          </h1>
+          <div key={stepIndex} className="step-enter mt-6">
+            <h1
+              ref={headingRef}
+              tabIndex={-1}
+              className="text-[clamp(32px,4.4vw,44px)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink focus:outline-none"
+            >
+              {step.instruction}
+            </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Chip>
-              <ChipGlyph kind={chipGlyph} />
-              {chipLabel}
-            </Chip>
-            {mode === "camera" && (stepIndex === 0 || stepIndex === 2) && (
-              <span
-                className={`text-[13px] leading-[1.3] tabular-nums ${
-                  device ? (deviceUpright ? "text-accent" : "text-warn-text") : "text-mute"
-                }`}
-              >
-                {device
-                  ? `${deviceUpright ? "Upright" : "Tilted"} · ${Math.round(device.deviationDeg)}°`
-                  : "Inhaler not in view"}
-              </span>
-            )}
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Chip>
+                <ChipGlyph kind={chipGlyph} />
+                {chipLabel}
+              </Chip>
+              {mode === "camera" && (stepIndex === 0 || stepIndex === 2) && (
+                <span
+                  className={`text-[13px] font-semibold leading-[1.3] tabular-nums ${
+                    device ? (deviceUpright ? "text-accent-strong" : "text-warn-text") : "text-body"
+                  }`}
+                >
+                  {device
+                    ? `${deviceUpright ? "Upright" : "Tilted"} · ${Math.round(device.deviationDeg)}°`
+                    : "Inhaler not in view"}
+                </span>
+              )}
+            </div>
           </div>
-          </div>
+        </div>
+      </div>
 
+      <div className="mx-auto w-full max-w-[600px] px-5">
           {/* Stage or slim guided bar */}
-          <section aria-label="Camera preview" className="mt-5">
+          <section aria-label="Camera preview" className="mt-6">
             {mode === "camera" ? (
               <div className="viewfinder w-full">
                 <CameraStage
@@ -727,11 +730,11 @@ export function PracticeScreen({
                   className="viewfinder-inner relative aspect-[4/5] w-full"
                 >
                   <ViewfinderCorners />
-                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-accent-line bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-accent backdrop-blur-sm">
+                  <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-bg/85 px-3 py-1 text-[12px] font-semibold leading-[1.4] text-ink backdrop-blur-sm">
                     Preview stays on this device
                   </div>
                   {live.status === "streaming" ? (
-                    <div className="absolute right-4 top-4 z-20 rounded-full border border-line2 bg-bg/80 px-3 py-1 text-[12px] font-medium leading-[1.4] text-body backdrop-blur-sm">
+                    <div className="absolute right-4 top-4 z-20 rounded-full border border-white/25 bg-bg/85 px-3 py-1 text-[12px] font-semibold leading-[1.4] text-ink backdrop-blur-sm">
                       {micOn ? "Mic on" : "Mic off"}
                     </div>
                   ) : (
@@ -744,8 +747,8 @@ export function PracticeScreen({
                 </CameraStage>
               </div>
             ) : (
-              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border border-line bg-surface px-4 py-3">
-                <p className="text-[14px] font-medium leading-[1.4] text-accent">
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[14px] border border-line bg-surface px-4 py-3">
+                <p className="text-[14px] font-bold leading-[1.4] text-accent-strong">
                   Guided mode. No camera.
                 </p>
               </div>
@@ -753,8 +756,8 @@ export function PracticeScreen({
           </section>
 
           {/* Demo */}
-          <figure className="mt-5 rounded-lg border border-line bg-surface p-4 sm:p-5">
-            <figcaption className="text-[13px] font-medium text-mute">Demonstration</figcaption>
+          <figure className="mt-5 rounded-[16px] bg-band p-4 text-ink sm:p-5">
+            <figcaption className="text-[13px] font-bold text-body">Demonstration</figcaption>
             <StepDemo stepId={stepIndex} className="mx-auto mt-2 h-auto w-full max-w-[400px]" />
           </figure>
 
@@ -891,7 +894,7 @@ export function PracticeScreen({
               )}
 
               {!timerStep && (stepIndex === 1 || stepIndex === 5) && (
-                <Button variant="secondary" size="lg" className="w-full" onClick={markSelfDone}>
+                <Button variant="primary" size="lg" className="w-full" onClick={markSelfDone}>
                   I did it
                 </Button>
               )}
@@ -928,7 +931,6 @@ export function PracticeScreen({
             {LABEL_NOTE}
           </p>
           </div>
-        </main>
       </div>
     </div>
   );

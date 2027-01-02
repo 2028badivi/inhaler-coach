@@ -91,13 +91,13 @@ export function TimerRing({
       </svg>
       <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="whitespace-nowrap font-sans font-medium tracking-[-0.02em] text-ink"
+          className="whitespace-nowrap font-display font-extrabold tracking-[-0.02em] text-ink [font-stretch:118%]"
           style={{ fontSize: Math.round(size * 0.26), lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
         >
           {value}
         </span>
         {label && (
-          <span className="mt-2 text-[13px] leading-none text-mute">
+          <span className="mt-2 text-[13px] font-semibold leading-none text-mute">
             {label}
           </span>
         )}

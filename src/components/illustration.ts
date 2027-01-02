@@ -1,9 +1,9 @@
-/** Shared palette for the flat SVG step drawings, mapped to the dark tokens. */
+/** Shared palette for the flat SVG step drawings, mapped to the dark-blue tokens. */
 export const ILLUSTRATION_COLORS = {
   ink: "var(--ink)",
   soft: "var(--mute)",
   green: "var(--accent)",
-  greenDeep: "var(--teal-deep)",
+  greenDeep: "var(--device-deep)",
   mint: "var(--surface-2)",
   amber: "var(--warn)",
   amberSoft: "var(--warn-soft)",
@@ -16,7 +16,7 @@ export const ILLUSTRATION_COLORS = {
   paper: "var(--surface-2)",
   line: "var(--line)",
   lineStrong: "var(--line2)",
-  water: "var(--teal-deep)",
+  water: "var(--device-deep)",
 } as const;
 
 export const ILLUSTRATION_FONT = "var(--font-sans)";

@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -28,7 +20,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0A0E11",
+  themeColor: "#0A1A3B",
 };
 
 export default function RootLayout({
@@ -38,9 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-bg">
-      <body className={`${geist.variable} ${instrumentSerif.variable} font-sans`}>
-        {children}
-      </body>
+      <body className={`${archivo.variable} font-sans`}>{children}</body>
     </html>
   );
 }

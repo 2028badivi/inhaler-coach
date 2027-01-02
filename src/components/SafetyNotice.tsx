@@ -16,14 +16,14 @@ export function SafetyNotice({
     <aside
       role="note"
       aria-label="Safety notice"
-      className={`rounded-md border border-line bg-surface p-5 sm:p-6 ${className}`}
+      className={`rounded-[var(--radius-m)] border border-line border-t-4 border-t-ink bg-surface p-5 sm:p-6 ${className}`}
     >
-      <h2 className="font-sans text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+      <h2 className="font-sans text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-ink [font-stretch:100%]">
         Safety notice
       </h2>
       <p className="mt-2 text-[16px] leading-[1.6] text-body">
         {SAFETY_PREFIX}
-        <span className="font-medium text-danger-text">{EMERGENCY_SENTENCE}</span>
+        <span className="font-semibold text-danger-text">{EMERGENCY_SENTENCE}</span>
       </p>
     </aside>
   );

@@ -1,29 +1,26 @@
-export function BrandMark({ className = "h-5 w-5 text-accent" }: { className?: string }) {
+export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
-      <rect x="8.5" y="2.5" width="7" height="8" rx="1.5" fill="var(--accent)" />
-      <rect
-        x="6.5"
-        y="10.5"
-        width="11"
-        height="9"
-        rx="2"
+      <circle cx="12" cy="12" r="11" fill="var(--accent)" />
+      <path
+        d="M4.6 8.6c4-2.8 10.8-2.8 14.8 0M3.6 14.8c2.4 3.4 7 5.2 11.6 4"
         fill="none"
-        stroke="currentColor"
+        stroke="var(--ink)"
         strokeWidth="1.8"
+        strokeLinecap="round"
       />
-      <path d="M6.5 19.5h13v.5a1.5 1.5 0 0 1-1.5 1.5h-10a1.5 1.5 0 0 1-1.5-1.5Z" fill="currentColor" />
+      <circle cx="12" cy="12" r="3" fill="var(--accent-ink)" />
     </svg>
   );
 }
 
-/** Wordmark: 15px, weight 600, ink. */
+/** Wordmark: wide heavy sans, ink. */
 export function Brand({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap text-[19px] font-extrabold leading-none tracking-[-0.02em] text-ink [font-stretch:112%] sm:gap-2.5 sm:text-[22px] sm:[font-stretch:118%] ${className}`}
     >
-      <BrandMark className="h-5 w-5 text-accent" />
+      <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
       Inhaler Coach
     </span>
   );
